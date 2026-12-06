@@ -1,0 +1,38 @@
+#!/bin/sh
+# Connect to the Cisco AnyConnect VPN as a SOCKS5 proxy only.
+# No network interface is created and Windows networking is untouched.
+# Keep this window open while you need the VPN; run vpn-down.cmd (or Ctrl+C) to disconnect.
+eval "$(tr -d '\r' < /etc/vpn-box.conf)"   # tolerate Notepad (CRLF) edits
+
+if [ -z "$VPN_SERVER" ]; then
+  echo "VPN_SERVER is not set. Edit the settings first (Windows: run vpn-settings.cmd in the vpn-box folder)."
+  exit 1
+fi
+if pgrep -x openconnect >/dev/null; then
+  echo "VPN is already running. SOCKS5 proxy: 127.0.0.1:${SOCKS_PORT:-11080}"
+  exit 0
+fi
+
+OCPROXY="ocproxy -D ${SOCKS_PORT:-11080} -k 30"
+for f in $FORWARDS; do OCPROXY="$OCPROXY -L $f"; done   # local port forwards, e.g. 4450:host:445
+
+set -- --protocol="${VPN_PROTOCOL:-anyconnect}" \
+       --external-browser=/usr/local/bin/winbrowser \
+       --script-tun --script "$OCPROXY"
+[ -n "$VPN_USER" ]      && set -- "$@" --user="$VPN_USER"
+[ -n "$VPN_AUTHGROUP" ] && set -- "$@" --authgroup="$VPN_AUTHGROUP"
+
+echo "Connecting to $VPN_SERVER ..."
+echo "A browser tab will open: sign in with your Purdue account and approve MFA."
+echo "When connected, the SOCKS5 proxy is at 127.0.0.1:${SOCKS_PORT:-11080}."
+[ -n "$FORWARDS" ] && echo "Port forwards on 127.0.0.1: $FORWARDS"
+# openconnect waits for the browser's sign-in callback on [::1]:29786 only, but Chromium
+# browsers (Chrome, Comet, Brave, Edge) send "localhost" to 127.0.0.1. Relay IPv4 -> IPv6.
+pkill -f 'socat TCP4-LISTEN:29786' 2>/dev/null
+setsid socat -d -d TCP4-LISTEN:29786,bind=127.0.0.1,reuseaddr,fork 'TCP6:[::1]:29786' </dev/null >/dev/null 2>>/var/log/sso-relay.log &
+
+LOG=/var/log/vpn-up.log
+echo "=== $(date) connecting to $VPN_SERVER" > "$LOG"
+openconnect "$@" "$VPN_SERVER" 2>&1 | tee -a "$LOG"
+echo "=== $(date) openconnect exited" >> "$LOG"
+pkill -f 'socat TCP4-LISTEN:29786' 2>/dev/null

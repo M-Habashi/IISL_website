@@ -1,0 +1,14 @@
+#!/bin/sh
+# Log off the VPN cleanly (SIGINT makes openconnect end the session on the server).
+if pgrep -x openconnect >/dev/null; then
+  pkill -INT -x openconnect
+  i=0
+  while pgrep -x openconnect >/dev/null && [ $i -lt 10 ]; do sleep 1; i=$((i+1)); done
+  pgrep -x openconnect >/dev/null && pkill -KILL -x openconnect
+  pkill -x ocproxy 2>/dev/null
+  echo "VPN disconnected."
+else
+  echo "VPN is not running."
+fi
+pkill -f 'socat TCP4-LISTEN:29786' 2>/dev/null   # sign-in callback relay started by vpn-up
+true

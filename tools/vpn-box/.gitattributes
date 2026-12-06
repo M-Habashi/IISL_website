@@ -1,0 +1,4 @@
+# Linux scripts must keep LF line endings (the installer also strips CR as a safety net).
+linux/* text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf

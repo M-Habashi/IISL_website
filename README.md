@@ -19,6 +19,7 @@ Live website: https://engineering.purdue.edu/IISL/
 - `RTHS_Curriculum/`: curriculum content kept at the original IISL path because the live MECH Learning Materials page links to it directly.
 - `Publications/`: publication PDFs and related documents.
 - `bat/`: Windows helper scripts for server sync and GitHub pull/push workflows.
+- `tools/vpn-box/`: installer and scripts for vpn-box, the isolated Purdue VPN used to publish from off campus (see `SETUP_PROCEDURE.md`).
 - `unused/`: quarantined files that are not part of the live website.
 
 ## Local Preview
@@ -39,7 +40,9 @@ The live site is served from the ECN web share `\\tools.ecn.purdue.edu\web\entit
 
 ### Off campus without the Cisco client (vpn-box)
 
-`vpn-box` is a small WSL (Alpine Linux) environment on the maintainer's PC at `D:\wsl\vpn-box`. It runs OpenConnect, an open-source client for Cisco AnyConnect servers, against `webvpn.purdue.edu`. It exposes the VPN only as local ports, so Windows routing, DNS and Wi-Fi are never changed:
+Full step-by-step setup for a new machine, with troubleshooting: [`SETUP_PROCEDURE.md`](SETUP_PROCEDURE.md). Install with `powershell -ExecutionPolicy Bypass -File tools\vpn-box\install-vpn-box.ps1`.
+
+`vpn-box` is a small WSL (Alpine Linux) environment, installed by default at `D:\wsl\vpn-box`. It runs OpenConnect, an open-source client for Cisco AnyConnect servers, against `webvpn.purdue.edu`. It exposes the VPN only as local ports, so Windows routing, DNS and Wi-Fi are never changed:
 
 - `127.0.0.1:11080`: SOCKS5 proxy into the Purdue network.
 - `127.0.0.1:4450`: forwarded to `tools.ecn.purdue.edu:445` (the web share).
@@ -59,7 +62,7 @@ robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist 
 
 With the Cisco Secure Client connected (full tunnel), you can instead map `Z:` straight to `\\tools.ecn.purdue.edu\web` and skip vpn-box.
 
-Setup details and troubleshooting are in `D:\wsl\vpn-box\README.txt`.
+Setup details and troubleshooting are in [`SETUP_PROCEDURE.md`](SETUP_PROCEDURE.md).
 
 ## Prof Dyke Manuscript Link Request Instructions
 

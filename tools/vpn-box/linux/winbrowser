@@ -1,0 +1,13 @@
+#!/bin/sh
+# Called by openconnect with Purdue's sign-in URL.
+# Always records the URL in /tmp/sso-url (so an agent can open it in its own browser).
+# SSO_BROWSER=windows (default) also opens it in the Windows default browser;
+# SSO_BROWSER=capture only records it.
+# The browser's final redirect to http://localhost:29786 reaches openconnect via WSL localhost forwarding.
+case "$1" in
+  https://*) ;;
+  *) echo "winbrowser: refusing non-https URL: $1" >&2; exit 1 ;;
+esac
+printf '%s\n' "$1" > /tmp/sso-url
+[ "${SSO_BROWSER:-windows}" = capture ] && { echo "Sign-in link saved to /tmp/sso-url"; exit 0; }
+exec /mnt/c/Windows/System32/rundll32.exe url.dll,FileProtocolHandler "$1"

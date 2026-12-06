@@ -1,0 +1,10 @@
+#!/bin/sh
+# Print VPN state: running/stopped and whether the SOCKS5 port is listening.
+eval "$(tr -d '\r' < /etc/vpn-box.conf)"   # tolerate Notepad (CRLF) edits
+PORT=${SOCKS_PORT:-11080}
+if pgrep -x openconnect >/dev/null; then oc=running; else oc=stopped; fi
+if netstat -ltn 2>/dev/null | grep -q "[:.]$PORT "; then px=listening; else px=closed; fi
+echo "openconnect: $oc"
+echo "socks5 127.0.0.1:$PORT: $px"
+echo "server: ${VPN_SERVER:-<not set>}  user: ${VPN_USER:-<not set>}"
+[ "$oc" = running ] && [ "$px" = listening ]
