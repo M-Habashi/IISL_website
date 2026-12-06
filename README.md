@@ -33,6 +33,34 @@ Then open `http://localhost:8000/index.html`.
 
 For the CPS site, use `http://localhost:8000/CPS_website/index.html`.
 
+## Publishing to the Live Site
+
+The live site is served from the ECN web share `\\tools.ecn.purdue.edu\web\entities\IISL`. `bat/clone_to_server.bat` builds `publications_modern` and mirrors the repository to `Z:\entities\IISL`, so `Z:` must point at that share. The share is only reachable from the Purdue network or the Purdue VPN.
+
+### Off campus without the Cisco client (vpn-box)
+
+`vpn-box` is a small WSL (Alpine Linux) environment on the maintainer's PC at `D:\wsl\vpn-box`. It runs OpenConnect, an open-source client for Cisco AnyConnect servers, against `webvpn.purdue.edu`. It exposes the VPN only as local ports, so Windows routing, DNS and Wi-Fi are never changed:
+
+- `127.0.0.1:11080`: SOCKS5 proxy into the Purdue network.
+- `127.0.0.1:4450`: forwarded to `tools.ecn.purdue.edu:445` (the web share).
+
+Steps:
+
+1. Run `D:\wsl\vpn-box\vpn-up.cmd`. A Purdue (Microsoft) sign-in page opens. Sign in, approve the number in Microsoft Authenticator, and keep the vpn-box window open. One sign-in lasts several days.
+2. Run `bat\map_server_drive_via_vpn.bat`. It maps `Z:` to the share through port 4450 (`net use ... /TCPPORT:4450`, which needs Windows 11 24H2 or later) and asks for the ECN share login. Never commit that login to this repository.
+3. Run `bat\clone_to_server.bat` as usual.
+4. Run `bat\map_server_drive_via_vpn.bat off` to unmap `Z:`, then `D:\wsl\vpn-box\vpn-down.cmd` to disconnect.
+
+`clone_to_server.bat` uses `robocopy /PURGE`, which deletes server files that are not in the local repository. Before the first publish from a new machine, preview the changes with a dry run:
+
+```powershell
+robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern
+```
+
+With the Cisco Secure Client connected (full tunnel), you can instead map `Z:` straight to `\\tools.ecn.purdue.edu\web` and skip vpn-box.
+
+Setup details and troubleshooting are in `D:\wsl\vpn-box\README.txt`.
+
 ## Prof Dyke Manuscript Link Request Instructions
 
 Use the redirect page when a manuscript needs one stable IISL link that can first point to a local PDF and later point to the published location.
