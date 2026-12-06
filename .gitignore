@@ -11,3 +11,11 @@ __pycache__/
 # Local logs and temporary files
 *.log
 *.tmp
+
+# Secrets: never commit credentials, keys or environment files
+credential*
+*credentials*
+*.env
+.env*
+*.pem
+*.key
