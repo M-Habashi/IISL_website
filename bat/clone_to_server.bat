@@ -42,6 +42,20 @@ if not exist "%SOURCE%\.git\" (
     exit /b 18
 )
 
+echo Building site pages from data\ ...
+pushd "%SOURCE%"
+call node site\build.mjs
+if errorlevel 1 (
+    popd
+    powershell -NoProfile -Command "Write-Host 'Clone to server failed: site build failed (see the data problems above).' -ForegroundColor Red"
+    echo Fix the files in data\ and run this script again.
+    echo.
+    pause
+    exit /b 23
+)
+popd
+echo.
+
 set "PUBLICATIONS_APP=%SOURCE%\publications_modern"
 set "PUBLICATIONS_DIST=%PUBLICATIONS_APP%\dist"
 
@@ -85,7 +99,9 @@ if not exist "%PUBLICATIONS_DIST%\index.html" (
     exit /b 22
 )
 
-robocopy "%SOURCE%" "%DEST%" /E /PURGE /COPY:DT /DCOPY:T /XD .git unused node_modules dist publications_modern /R:1 /W:1 /TEE /LOG:"%LOG%"
+rem Repo-only folders and files are not part of the website. They are excluded by full path,
+rem because a bare name (e.g. "data") would also skip CPS_website\assets\data.
+robocopy "%SOURCE%" "%DEST%" /E /PURGE /COPY:DT /DCOPY:T /XD .git unused node_modules dist publications_modern "%SOURCE%\data" "%SOURCE%\site" "%SOURCE%\tools" "%SOURCE%\bat" /XF "%SOURCE%\README.md" "%SOURCE%\AGENTS.md" "%SOURCE%\SETUP_PROCEDURE.md" "%SOURCE%\.gitattributes" "%SOURCE%\.gitignore" /R:1 /W:1 /TEE /LOG:"%LOG%"
 set "ROBOCOPY_EXIT=%ERRORLEVEL%"
 
 echo.

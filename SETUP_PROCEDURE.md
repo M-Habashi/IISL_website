@@ -190,14 +190,14 @@ Seeing `assets`, `pages`, `index.html` and so on means publishing will work.
 
 Publishing changes the public website. Do it only after checking your changes locally.
 
-1. Commit and push your changes to GitHub first, so the server matches the repository.
+1. Make content changes in `data/` (see README "Updating content"), run `node site/build.mjs`, check the pages locally, then commit and push to GitHub, so the server matches the repository.
 2. With vpn-box connected, run `bat\map_server_drive_via_vpn.bat`. It checks that vpn-box is up, asks for the ECN share username and password (the password is not shown or saved), and maps `Z:` to `\\127.0.0.1\web` on port 4450. You can preset the username with `set IISL_SERVER_USER=<username>`.
 3. **Dry run** (lists changes, copies and deletes nothing):
    ```powershell
-   robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern
+   robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern "$PWD\data" "$PWD\site" "$PWD\tools" "$PWD\bat" /XF "$PWD\README.md" "$PWD\AGENTS.md" "$PWD\SETUP_PROCEDURE.md" "$PWD\.gitattributes" "$PWD\.gitignore"
    ```
    Check the `*EXTRA` lines: those are server files that the real run would **delete** (`/PURGE`). On 2026-12-06 there were none. A fresh clone lists every file as "Newer" because cloning sets today's dates, so the first publish from a new machine re-uploads everything (about 1 GB).
-4. Run `bat\clone_to_server.bat`. It builds `publications_modern`, mirrors the site and prints a summary.
+4. Run `bat\clone_to_server.bat`. It rebuilds the pages from `data/` (stopping if the data has errors), builds `publications_modern`, mirrors the site and prints a summary. Repository-only files (`data/`, `site/`, `tools/`, `bat/`, the root `.md` files) are not copied.
 5. Check https://engineering.purdue.edu/IISL/ in a browser (a hard refresh may be needed).
 6. Unmap: `bat\map_server_drive_via_vpn.bat off`.
 
