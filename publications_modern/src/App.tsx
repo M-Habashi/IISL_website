@@ -31,6 +31,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import {
   loadPublications,
+  yearValue,
   type Publication,
   type PublicationType,
   typeLabel,
@@ -98,7 +99,7 @@ function PublicationIcon({ type }: { type: PublicationType }) {
 function comparePublications(sort: SortMode) {
   return (a: Publication, b: Publication) => {
     if (sort === "oldest") {
-      return Number(a.year || 0) - Number(b.year || 0) || a.title.localeCompare(b.title)
+      return yearValue(a) - yearValue(b) || a.title.localeCompare(b.title)
     }
 
     if (sort === "type") {
@@ -112,7 +113,7 @@ function comparePublications(sort: SortMode) {
       return a.title.localeCompare(b.title)
     }
 
-    return Number(b.year || 0) - Number(a.year || 0) || a.title.localeCompare(b.title)
+    return yearValue(b) - yearValue(a) || a.title.localeCompare(b.title)
   }
 }
 

@@ -13,6 +13,8 @@ export default defineConfig({
     },
   },
   server: {
+    // publications are imported from ../data (shared with the classic pages)
+    fs: { allow: ['..'] },
     proxy: {
       '/pages': 'http://localhost:8000',
       '/Publications': 'http://localhost:8000',
