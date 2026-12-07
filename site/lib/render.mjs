@@ -1,6 +1,6 @@
 // Turns data records into HTML. One function per kind of content.
 // The look comes from assets/site/site.css; behaviour from assets/site/site.js.
-import { AREAS_LAYOUT, AREAS_PREVIEW, NEWS_CATEGORIES, PUBLICATION_TYPES } from '../config.mjs';
+import { NEWS_CATEGORIES, PUBLICATION_TYPES } from '../config.mjs';
 import { esc, sentence, url, rebase, formatDate, plain } from './html.mjs';
 
 const ARROW = '<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -348,15 +348,6 @@ ${body}
 
 // ---------------------------------------------------------------- homepage
 
-// Line drawings for the research areas (one colour; used by layout A).
-const AREA_ICONS = {
-  rths: svg('<rect x="3" y="12" width="8" height="9" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke-dasharray="2.2 2.2"/><path d="M7 12V9a2 2 0 0 1 2-2h4M17 11v3a2 2 0 0 1-2 2h-4"/>', 22),
-  control: svg('<path d="M3 4v16M21 4v16"/><path d="M3 12h3l1.5-4 3 8 3-8 3 8 1.5-4h3"/>', 22),
-  monitoring: svg('<path d="M2.5 13h3.5l2-6 3.5 11 3-8 1.8 3h5.2"/><circle cx="19.5" cy="6" r="1.6"/>', 22),
-  benchmarks: svg('<path d="M3 21h18M6 21V4h12v17M6 9.7h12M6 15.3h12"/><path d="M6 15.3 18 9.7" stroke-dasharray="2 2"/>', 22),
-  impacts: svg('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3.5 19.5c.8-3.3 3-5.2 5.5-5.2s4.7 1.9 5.5 5.2M15 14.4c.6-.3 1.3-.4 2-.4 2.1 0 3.6 1.5 4 4"/>', 22),
-};
-
 // The hero: the lab's name on the left, its photographs on the right (a fixed frame, so nothing
 // moves when the photo changes), the caption and the circles under the photo.
 function hero(d, o) {
@@ -382,37 +373,26 @@ function hero(d, o) {
 </section>`;
 }
 
-// Research areas. One markup, three layouts (site.css): A photo cards, B an index with a photo
-// preview that follows the pointer, C a showcase (list on the left, the chosen area on the right).
+// Research areas: an index in two columns. Each area: number, name, a photograph or figure that
+// shows the work, and its projects.
 function researchAreas(d, o) {
   const items = d.projects.map((p, i) => {
-    const pic = o.images.exists(p.image) ? o.images.img(p.image, { root: '', alt: '', sizes: '(min-width: 1000px) 640px, 92vw' }).replace(' loading="lazy"', '') : '';
+    const pic = o.images.exists(p.image) ? o.images.img(p.image, { root: '', alt: '', sizes: '(min-width: 1000px) 600px, (min-width: 760px) 46vw, 92vw' }) : '';
     const topics = p.sections.map((s) => `<li>${keep(esc(s.heading))}</li>`).join('');
-    return `<li class="area-item" data-reveal style="--d:${i}"${i === 0 ? ' data-active' : ''}><a class="area" href="pages/${p.page}">
+    return `<li class="area-item" data-reveal style="--d:${i % 2}"><a class="area" href="pages/${p.page}">
 	<span class="area__num">${String(i + 1).padStart(2, '0')}</span>
-	<span class="area__media">${pic}</span>
-	<span class="area__icon">${AREA_ICONS[p.id] ?? ''}</span>
 	<span class="area__title">${keep(esc(p.title))}</span>
-	<ul class="area__topics">${topics}</ul>
 	<span class="area__go">${ARROW}</span>
+	<span class="area__media">${pic}</span>
+	<ul class="area__topics">${topics}</ul>
 </a></li>`;
   }).join('\n');
-  const panels = d.projects.map((p, i) => {
-    const pic = o.images.exists(p.image) ? o.images.img(p.image, { root: '', alt: '', sizes: '(min-width: 1000px) 680px, 92vw' }) : '';
-    return `<div class="area-panel${i === 0 ? ' is-active' : ''}" data-panel="${i}"><a class="area-panel__media" href="pages/${p.page}" tabindex="-1" aria-hidden="true">${pic}</a><ul>${p.sections.map((s) => `<li><a class="link" href="pages/${p.page}#${slugify(s.heading)}">${keep(esc(s.heading))}</a></li>`).join('')}</ul><a class="area-panel__go" href="pages/${p.page}">Explore ${esc(p.title)} ${ARROW}</a></div>`;
-  }).join('');
-  const pick = AREAS_PREVIEW
-    ? `<div class="areas-pick" role="group" aria-label="Compare layouts"><span>Layout</span>${['a', 'b', 'c'].map((k) => `<button type="button" data-areas-pick="${k}" aria-pressed="${k === AREAS_LAYOUT}">${k.toUpperCase()}</button>`).join('')}</div>`
-    : '';
-  return `<section class="section research" id="research" aria-labelledby="research-h" data-areas="${AREAS_LAYOUT}">
+  return `<section class="section research" id="research" aria-labelledby="research-h">
 	<div class="wrap">
-		<div class="section__head" data-reveal><h2 id="research-h">Research areas</h2>${pick}</div>
-		<div class="areas-c">
-			<ul class="areas">
+		<div class="section__head" data-reveal><h2 id="research-h">Research areas</h2></div>
+		<ul class="areas">
 ${items}
-			</ul>
-			<div class="areas__panel">${panels}</div>
-		</div>
+		</ul>
 	</div>
 </section>`;
 }

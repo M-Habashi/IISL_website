@@ -280,61 +280,6 @@
 		return () => { alive = false; made.forEach((c) => c?.destroy()); };
 	}
 
-	/* research areas on the homepage: the layout preview switch, the pointer preview (B) and the showcase (C) */
-	function areas() {
-		const sec = $('[data-areas]');
-		if (!sec) return null;
-		const picks = $$('[data-areas-pick]', sec);
-		const set = (k, remember) => {
-			if (!/^[abc]$/.test(k)) return;
-			sec.dataset.areas = k;
-			picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.areasPick === k)));
-			if (remember) {
-				try { localStorage.setItem('iisl-areas', k); } catch { /* private mode */ }
-				const u = new URL(location.href);
-				u.searchParams.set('areas', k);
-				setAddress(u);
-			}
-		};
-		if (picks.length) {
-			let saved = null;
-			try { saved = localStorage.getItem('iisl-areas'); } catch { /* private mode */ }
-			set(new URL(location.href).searchParams.get('areas') || saved || sec.dataset.areas, false);
-			on(sec, 'click', (e) => { const b = e.target.closest('[data-areas-pick]'); if (b) set(b.dataset.areasPick, true); });
-		}
-		const items = $$('.area-item', sec), panels = $$('.area-panel', sec);
-		const activate = (i) => {
-			items.forEach((it, k) => it.toggleAttribute('data-active', k === i));
-			panels.forEach((p, k) => p.classList.toggle('is-active', k === i));
-			showPanel(i);
-		};
-		panels.forEach((p, k) => { p.inert = k !== 0; });
-		const showPanel = (i) => panels.forEach((p, k) => { p.inert = k !== i; });
-		on(sec, 'keydown', (e) => {
-			if (e.key !== 'Tab' || sec.dataset.areas !== 'c' || !finePointer) return;
-			const area = e.target.closest('.area'), panel = e.target.closest('.area-panel');
-			if (area && !e.shiftKey) {
-				const i = items.indexOf(area.closest('.area-item'));
-				const first = panels[i]?.querySelector('ul a');
-				if (first && first.offsetParent) { e.preventDefault(); first.focus(); }
-			} else if (area && e.shiftKey) {
-				const i = items.indexOf(area.closest('.area-item'));
-				if (i > 0 && panels[i - 1]?.offsetParent) { e.preventDefault(); activate(i - 1); panels[i - 1].querySelector('.area-panel__go')?.focus(); }
-			} else if (panel) {
-				const links = [...panel.querySelectorAll('ul a, .area-panel__go')];
-				const i = panels.indexOf(panel);
-				if (e.shiftKey && e.target === links[0]) { e.preventDefault(); $('.area', items[i])?.focus(); }
-				else if (!e.shiftKey && e.target === links.at(-1) && items[i + 1]) { e.preventDefault(); $('.area', items[i + 1]).focus(); }
-			}
-		});
-		items.forEach((it, i) => {
-			on(it, 'pointerenter', () => { if (!panels.some((p) => p.contains(document.activeElement))) activate(i); it.classList.add('is-hover'); });
-			on(it, 'pointerleave', () => it.classList.remove('is-hover'));
-			on(it, 'focusin', () => activate(i));
-		});
-		return null;
-	}
-
 	/* publications: kind, topics (several at once) and search, all in place */
 	function pubs() {
 		const box = $('[data-pubs]');
@@ -525,7 +470,7 @@
 		for (const el of $$('[data-reveal].pending')) if (el.getBoundingClientRect().top < innerHeight) el.classList.remove('pending');
 	}
 
-	const features = [tabsInView, reveal, slideshow, statement, particles, areas, pubs, people, news];
+	const features = [tabsInView, reveal, slideshow, statement, particles, pubs, people, news];
 	let cleanups = [];
 	function mount() {
 		life = new AbortController();
@@ -629,6 +574,7 @@
 			if (icon && here) here.href = new URL(icon.getAttribute('href'), u).href;
 			$('header.site-header')?.replaceWith(document.adoptNode(next.header));
 			$('main')?.replaceWith(document.adoptNode(next.main));
+			for (const v of $$('video, audio', next.main)) v.load();   // media parsed off-screen failed to load; try again here
 			if (next.footer) $('footer.site-footer')?.replaceWith(document.adoptNode(next.footer));
 			shown = keyOf(u);
 			shownSearch = u.search;

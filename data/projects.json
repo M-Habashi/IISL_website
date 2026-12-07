@@ -3,7 +3,8 @@
     "id": "rths",
     "page": "RTHT.html",
     "title": "Real-Time Hybrid Simulation",
-    "image": "assets/images/research/rths-control-room.jpg",
+    "image": "assets/images/research/rths-substructures.jpg",
+    "imageSource": "Figure from the lab's CPS project: a physical substructure on a shake table coupled to a numerical substructure.",
     "sections": [
       {
         "heading": "Cyber-Physical Instrument for Real-time Hybrid Structural Testing (MRI)",
@@ -35,7 +36,8 @@
     "id": "control",
     "page": "control.html",
     "title": "Vibration Control",
-    "image": "assets/videos/CIRST_Video-poster.jpg",
+    "image": "assets/images/research/control-damped-frame.jpg",
+    "imageSource": "Frame from the lab's video on large-scale real-time hybrid simulation of MR dampers (Lehigh University).",
     "sections": [
       {
         "heading": "Structural Vibration Control and Magnetorheological Dampers in Civil Structures",
@@ -66,7 +68,8 @@
     "id": "monitoring",
     "page": "smonitoring.html",
     "title": "Structural Monitoring",
-    "image": "assets/images/facility/HWY-Truss.jpg",
+    "image": "assets/images/research/monitoring-uav-facade.jpg",
+    "imageSource": "Figure 5 of Choi, Yeum, Dyke and Jahanshahi (2018), Sensors 18(9) 3017, open access (CC BY 4.0).",
     "sections": [
       {
         "heading": "Automating Image Analysis to Learn from Hazard Events",
@@ -88,7 +91,8 @@
     "id": "benchmarks",
     "page": "benchmark.html",
     "title": "Benchmark Problems",
-    "image": "assets/images/facility/bridge.jpg",
+    "image": "assets/images/research/benchmark-marths-setup.jpg",
+    "imageSource": "Figure 12 of Condori Uribe et al. (2023), Frontiers in Built Environment 9:1270996, open access (CC BY 4.0).",
     "sections": [
       {
         "heading": "Benchmark Problems on NEESHUB",
@@ -103,7 +107,8 @@
     "id": "impacts",
     "page": "broader.html",
     "title": "Broader Impacts",
-    "image": "assets/images/facility/ShakeTable-Wincon.jpg",
+    "image": "assets/images/research/impacts-shake-table.jpg",
+    "imageSource": "Instructional shake table (UCIST), cropped from assets/images/facility/ShakeTable-Wincon.jpg.",
     "sections": [
       {
         "heading": "University Consortium for Instructional Shake Tables (UCIST)",

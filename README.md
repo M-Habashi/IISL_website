@@ -97,7 +97,7 @@ Optional `"linkNote": "full text available from May 2027"` prints a short note a
 
 **Homepage:** `data/home.json`. `lead` is the line under the lab name, `about` the text below it (a list of paragraphs), `photos` the hero photos (`src`, `alt`, a short `caption` shown under the photo, and an optional `trimBottom`, the fraction of the height to cut off the bottom, for photos that have a caption printed on them; run the photo tool after changing it), `involved` the "Join the lab" blocks and `visit` the address lines.
 
-**Research pages:** `data/projects.json`. Each page has `title` and `sections`; a section is `{"heading", "text": [paragraphs], "video"?, "poster"?}` (`poster`: the still image shown before the video plays). Each research area also has an `image` (shown in the homepage research section; run the photo tool after changing it).
+**Research pages:** `data/projects.json`. Each page has `title` and `sections`; a section is `{"heading", "text": [paragraphs], "video"?, "poster"?}` (`poster`: the still image shown before the video plays). Each research area also has an `image` (shown in the homepage research section, cropped to 16:10, Broader Impacts to 4:3; pick one that shows the work, such as a labelled test setup; run the photo tool after changing it) and `imageSource`, a note on where the image came from (not shown on the site).
 
 **Facilities page:** `data/facilities.json`: groups (`title`) of items `{"name", "image", "text": [paragraphs]}`. Optional: `"poster"` (an image opened from a "Facility overview poster" link) `"ignoreOrientation": true` for a photo that the camera's orientation tag turns sideways, and `"trimSides"` (a fraction of the width) to cut lines off a photo's left and right edges (run the photo tool after changing either). The homepage shows the first photo of each group.
 
@@ -113,7 +113,7 @@ node site/build.mjs
 
 Commit the new files in `assets/opt/` and `data/image-manifest.json` together with the photo. A photo that has no copies yet still works: the page then loads the original file.
 
-**Menus:** `site/config.mjs`. There too: `AREAS_LAYOUT` (`a`, `b` or `c`), the layout of the homepage research section, and `AREAS_PREVIEW`, which shows a small switch to compare the three layouts; set it to `false` once one is chosen.
+**Menus:** `site/config.mjs`.
 
 **How pages behave:** `assets/site/site.js` moves between the site's own pages without reloading them (it fetches the next page, often already while the pointer rests on its link, and swaps the header, main part and footer in place; Back and Forward keep the reader's place). Filters keep their state in the address (`publications.html?type=dissertations&topics=shm`, `news.html?cat=awards&q=housner`), so a filtered view can be shared or bookmarked. `pages/publications.html` lists everything; the older publication addresses still work and open with their own filter. Without JavaScript every page still works as a plain page.
 
