@@ -80,12 +80,25 @@ export function loadData(root) {
 
   const news = readJson(join(dataDir, 'news.json'));
   news.forEach((n, i) => {
-    if (!ISO_DATE.test(n.date ?? '')) problems.add(`data/news.json [item ${i + 1}]`, '"date" must look like 2026-12-06');
-    if (!n.html) problems.add(`data/news.json [item ${i + 1}]`, 'needs "html"');
+    const at = `data/news.json [item ${i + 1}]`;
+    if (!ISO_DATE.test(n.date ?? '')) problems.add(at, '"date" must look like 2026-12-06');
+    if (!Array.isArray(n.text) || !n.text.length) problems.add(at, 'needs "text": a list of paragraphs');
+    for (const im of n.images ?? []) if (!im.src) problems.add(at, 'each image needs a "src"');
   });
 
   const home = readJson(join(dataDir, 'home.json'));
+  for (const key of ['lead', 'about', 'photos', 'involved', 'visit']) if (!home[key]) problems.add('data/home.json', `needs "${key}"`);
+
+  const projects = readJson(join(dataDir, 'projects.json'));
+  projects.forEach((p) => {
+    for (const key of ['id', 'page', 'title', 'sections']) if (!p[key]) problems.add(`data/projects.json [${p.id ?? '?'}]`, `needs "${key}"`);
+  });
+
+  const facilities = readJson(join(dataDir, 'facilities.json'));
+  facilities.forEach((g) => {
+    if (!g.title || !Array.isArray(g.items)) problems.add('data/facilities.json', 'each group needs a "title" and "items"');
+  });
 
   problems.throwIfAny();
-  return { publications, other, byId, topics, people, news, home };
+  return { publications, other, byId, topics, people, news, home, projects, facilities };
 }

@@ -1,6 +1,54 @@
 {
-  "latestNewsCount": 10,
-  "slideshow": [
+  "latestNewsCount": 4,
+  "lead": "Headed by Dr. Shirley J. Dyke at Purdue University, the lab works to bring technological advances to infrastructure design and implementation.",
+  "about": "The Intelligent Infrastructure Systems Laboratory works to bring technological advances to infrastructure design and implementation. Headed by Dr. Shirley J. Dyke, the lab joins the fields of Mechanical and Civil Engineering for the betterment of our building systems. Our projects range widely through the interconnections of these two fields. One of the primary focuses of the group is the development of the Real Time Hybrid Simulation technique, which couples physical and numerical systems to produce a full structural experiment. Several students also study structural control techniques, particularly methods incorporating base isolation devices and magneto-rheological dampers. Vision based monitoring strategies are also a focus of the group, as students develop and improve methods to detect and report structural damage.",
+  "youtube": "https://www.youtube.com/channel/UCfPzbZDaMfjJmax22v6GCDg",
+  "facilityPoster": "assets/images/homepage/CIRST.png",
+  "involved": [
+    {
+      "title": "Graduate students",
+      "text": "The IISL welcomes new researchers and visiting scholars! We seek to broaden our horizons by incorporating new ideas into our focus. For information on how to apply to the graduate program, please see the following links:",
+      "links": [
+        {
+          "label": "Program Requirements",
+          "url": "https://engineering.purdue.edu/CE/Academics/Graduate/Current"
+        },
+        {
+          "label": "Application",
+          "url": "https://engineering.purdue.edu/CE/Academics/Graduate/Future"
+        },
+        {
+          "label": "FAQs",
+          "url": "https://engineering.purdue.edu/CE/Academics/Graduate/Future/FAQ"
+        }
+      ]
+    },
+    {
+      "title": "Undergraduate students",
+      "text": "Undergraduates are encouraged to join the group as well. Applications are taken yearly through the Summer Undergraduate Research Fellowship (SURF) program. For opportunities to get involved during the semester, please contact Prof. Dyke.",
+      "links": [
+        {
+          "label": "Program Requirements",
+          "url": "https://engineering.purdue.edu/Engr/Research/SURF/Programs/Campus/program_requirements"
+        },
+        {
+          "label": "Application",
+          "url": "https://engineering.purdue.edu/Engr/Research/SURF/Programs"
+        },
+        {
+          "label": "FAQs",
+          "url": "https://engineering.purdue.edu/Engr/Research/SURF/Programs/Campus"
+        }
+      ]
+    }
+  ],
+  "visit": [
+    "Intelligent Infrastructure Systems Laboratory",
+    "Bowen Laboratories",
+    "1040 South River Road",
+    "West Lafayette, IN 47907"
+  ],
+  "photos": [
     {
       "src": "assets/images/homepage/MSSC_2025_Purdue.jpg",
       "alt": "Midwest Smart Structures Colloquium 2025 at Purdue"
@@ -14,11 +62,11 @@
       "alt": "The IISL team in 2023"
     },
     {
-      "src": "assets/images/homepage/Farewell%20Party%20for%20Alana%20and%20Ingrid.jpg",
+      "src": "assets/images/homepage/Farewell Party for Alana and Ingrid.jpg",
       "alt": "Farewell party for Alana and Ingrid"
     },
     {
-      "src": "assets/images/homepage/EMI%202022_resize.jpg",
+      "src": "assets/images/homepage/EMI 2022_resize.jpg",
       "alt": "IISL at the EMI 2022 conference"
     },
     {

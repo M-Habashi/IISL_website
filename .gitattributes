@@ -17,3 +17,6 @@
 # Keep LFS off there so they do not show up as permanently modified.
 unused/** -filter -diff -merge
 *.mjs text
+
+# Optimized photo copies made by tools/optimize-images
+assets/opt/** filter=lfs diff=lfs merge=lfs -text

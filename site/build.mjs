@@ -5,76 +5,78 @@
 //   node site/build.mjs --check   fail if any generated page is out of date (nothing is written)
 //
 // Needs only Node.js (no npm packages).
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { CONTENT_PAGES, PUBLICATION_TYPES } from './config.mjs';
+import { PUBLICATION_TYPES, SITE_DESCRIPTION, SITE_NAME } from './config.mjs';
 import { loadData } from './lib/data.mjs';
+import { createImages } from './lib/html.mjs';
 import { layout } from './lib/layout.mjs';
-import {
-  byNewest, renderEntry, publicationsPage, projectsSidebar,
-  currentPeople, formerPeople, newsPage, latestNews, slideshow,
-} from './lib/render.mjs';
+import { homePage, publicationsPage, peoplePage, newsPage, facilitiesPage, projectPage } from './lib/render.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
 
-const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
-const cssVersion = createHash('md5').update(read('assets/css/style.css')).digest('hex').slice(0, 8);
-
-function content(name) {
-  return read(join('site', 'content', name));
-}
-
-function fill(html, slots) {
-  return html.replace(/<!-- @([a-z-]+) -->/g, (all, name) => {
-    if (!(name in slots)) throw new Error(`Unknown placeholder <!-- @${name} -->`);
-    return slots[name];
-  });
+// One token for all of the site's CSS and JS, so browsers fetch new files after a change.
+// Line endings are ignored, so a Windows checkout (CRLF) gives the same token as a Unix one.
+function assetVersion() {
+  const dir = join(ROOT, 'assets', 'site');
+  const hash = createHash('md5');
+  for (const f of readdirSync(dir).sort()) hash.update(readFileSync(join(dir, f), 'utf8').replaceAll('\r\n', '\n'));
+  return hash.digest('hex').slice(0, 8);
 }
 
 function build() {
   const data = loadData(ROOT);
+  const images = createImages(ROOT);
+  const ver = assetVersion();
   const pages = new Map(); // output path -> html
-  const page = (out, opts) => pages.set(out, layout({ cssVersion, root: out.startsWith('pages/') ? '../' : '', ...opts }));
+  const page = (out, opts) => pages.set(out, layout({ ver, images, home: data.home, root: out.startsWith('pages/') ? '../' : '', ...opts }));
+  const inner = { root: '../', images };
 
-  // Homepage
+  const counts = Object.fromEntries(PUBLICATION_TYPES.map((t) => [t.id, data.publications[t.id].length]));
   page('index.html', {
-    title: 'Intelligent Infrastructure Systems Laboratory (IISL) | Purdue University',
+    title: `${SITE_NAME} (IISL) | Purdue University`,
     fullTitle: true,
-    description: 'The Intelligent Infrastructure Systems Laboratory (IISL) at Purdue University: real-time hybrid simulation, structural control, structural health monitoring and resilient infrastructure research.',
-    slideshow: true,
-    beforeBody: slideshow(data.home.slideshow, ''),
-    body: fill(content('index.html'), { 'latest-news': latestNews(data.news, '', data.home.latestNewsCount ?? 10) }),
+    description: SITE_DESCRIPTION,
+    pageType: 'home',
+    main: homePage(data, { root: '', images }),
   });
 
-  // Free-form pages
-  for (const p of CONTENT_PAGES) {
-    page(p.out, { title: p.title, body: fill(content(p.content), { 'projects-sidebar': projectsSidebar() }) });
-  }
+  page('pages/facility.html', { title: 'Facilities', section: 'facilities', main: facilitiesPage({ facilities: data.facilities, o: inner }) });
 
-  // Publication lists by type
-  for (const type of PUBLICATION_TYPES) {
-    const list = type.kind === 'report' ? data.publications[type.id] : byNewest(data.publications[type.id]);
-    page(`pages/${type.page}`, {
-      title: type.heading,
-      body: publicationsPage(type.heading, list.map((e) => renderEntry(e, type)), data.topics),
+  for (const project of data.projects) {
+    page(`pages/${project.page}`, {
+      title: project.title, section: 'research',
+      main: projectPage({ project, projects: data.projects, o: inner }),
     });
   }
 
-  // Publication lists by topic (entries are referenced by id)
-  for (const topic of data.topics) {
-    const entries = byNewest(topic.entries.map((id) => data.byId.get(id).entry))
-      .map((e) => renderEntry(e, data.byId.get(e.id).type));
-    page(`pages/${topic.page}`, { title: topic.title, body: publicationsPage(topic.title, entries, data.topics) });
+  for (const type of PUBLICATION_TYPES) {
+    page(`pages/${type.page}`, {
+      title: type.heading, section: 'publications', pageType: 'list',
+      main: publicationsPage({
+        heading: type.heading, current: type.page, counts, topics: data.topics,
+        items: data.publications[type.id].map((entry) => ({ entry, type })),
+      }),
+    });
   }
 
-  // People and news
-  page('pages/people.html', { title: 'People', body: currentPeople(data.people.current, '../') });
-  page('pages/people_former.html', { title: 'Former Members', body: formerPeople(data.people.former, '../') });
-  page('pages/news.html', { title: 'News', body: newsPage(data.news, '../') });
+  for (const topic of data.topics) {
+    page(`pages/${topic.page}`, {
+      title: topic.title, section: 'publications', pageType: 'list',
+      main: publicationsPage({
+        heading: topic.title, current: topic.page, counts, topics: data.topics, showType: true,
+        items: topic.entries.map((id) => data.byId.get(id)),
+      }),
+    });
+  }
+
+  page('pages/people.html', { title: 'People', section: 'people', pageType: 'people', main: peoplePage({ groups: data.people.current, which: 'current', o: inner }) });
+  page('pages/people_former.html', { title: 'Former members', section: 'people', pageType: 'people', main: peoplePage({ groups: data.people.former, which: 'former', o: inner }) });
+  page('pages/news.html', { title: 'News', section: 'news', pageType: 'news', main: newsPage({ news: data.news, o: inner }) });
 
   return pages;
 }

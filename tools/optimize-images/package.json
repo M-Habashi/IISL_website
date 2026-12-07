@@ -1,0 +1,8 @@
+{
+  "name": "iisl-optimize-images",
+  "private": true,
+  "type": "module",
+  "description": "Optional tool: makes small WebP copies of the site's photos (assets/opt) and data/image-manifest.json.",
+  "scripts": { "optimize": "node optimize.mjs" },
+  "dependencies": { "sharp": "^0.34.0" }
+}

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "rths",
+    "page": "RTHT.html",
+    "title": "Real-Time Hybrid Simulation",
+    "sections": [
+      {
+        "heading": "Cyber-Physical Instrument for Real-time Hybrid Structural Testing (MRI)",
+        "text": [
+          "High-fidelity performance validation is critical for the acceptance of new structural monitoring and control systems. However, testing of numerous possible scenarios of such systems is not always feasible due to the expense and time involved. Real-time hybrid (RTH) testing techniques use a testing procedure where known structural components are represented with computational models, and specimens of elements that are not well understood are physically tested. These methods provide the opportunity to test numerous configurations with a single experiment. This project focuses on the development of an instrument to integrate physical and simulated components of a RTH test. The goal is to integrate these under a common reusable middleware architecture for flexible and reconfigurable use. This instrument will be available in the Bowen Laboratory.",
+          "Graduate Students: Xiuyu Gao, Nestor Castaneda, Ge (Gaby) Ou",
+          "Undergraduate Students: Chris Beeler, Jian"
+        ]
+      },
+      {
+        "heading": "Large-Scale Real-Time Hybrid Simulation for Validation of Advanced Damping Systems",
+        "text": [
+          "Magnetorheological damper is a type of advanced damping system that can reduce the impact of earthquakes on structures. This video demonstrates the project that applies magnetorheological damper in large scale. Real-time Hybrid Simulation and Over-Driven Clipped Optimal Control are used in this project, and their performances are validated through experiments.",
+          "Graduate Students: Tony Friedman, Ali Irmak Ozdagli, Tong Li"
+        ],
+        "video": "assets/videos/CIRST_Video.mp4"
+      },
+      {
+        "heading": "CyberMech - a Novel Run-time Substrate for Cyber Mechanical Systems",
+        "text": [
+          "The core objective of this collaborative research is to develop a novel run-time substrate, CyberMech, to enhance the performance of real-time cyber-mechanical experiments through an integrated set of advances in (1) cyber-physical co-design of how control and simulation computations are decomposed for real-time parallel executions; (2) conï¬gurable and adaptive platform concurrency and communication mechanisms to deal with physical and computational timing constraints; (3) design, conduct, and evaluation of representative real-time hybrid experiment that demonstrate the tight integration of timing, sequencing, and value semantics across cyber and physical domains. The CyberMech substrate will be directly applicable to the highly multidisciplinary ï¬eld of earthquake engineering which includes researchers and professional engineers, social scientists, emergency responders, hazard management personnel, and public policy makers.",
+          "<strong>Grant</strong>: NSF-1136075<br /> <strong>Sponsor</strong>: National Science Foundation<br /> <strong>Collaborative Institutes</strong>: Purdue University and Washington University in St. Louis<br /> <strong>Faculty Investigators</strong>: Dr. Shirley Dyke (Purdue University), Dr. Arun Prakash (Purdue University), Dr. Chris Gill (Washington University), Dr. Chenyang Lu (Washington University), Dr. Kunal Agrawal (Washington University)<br /> <strong>Graduate Students</strong>: Amin Maghareh (Purdue University), Gregory Bunting (Purdue University), Payton Lindsay (Purdue University), Jordan Krage (Washington University), David Ferry (Washington University)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "control",
+    "page": "control.html",
+    "title": "Vibration Control",
+    "sections": [
+      {
+        "heading": "Structural Vibration Control and Magnetorheological Dampers in Civil Structures",
+        "text": [
+          "The research has furthered the understanding of a number of issues that are important to successful design and implementation of structural control systems. Issues such as Control-Structure Interaction (CSI), Digital Control Implementation, and Fault Tolerant Structural Control Systems have been investigated in the research. In addition, magnetorheological (MR) dampers are attractive new semi-active control devices that use MR-fluids to create controllable dampers. They are capable of generating large forces, offer highly reliable operation at a modest cost, and require very little power. Additionally, unlike active systems, they are not able to generate an instability in the controlled system, and can be viewed as fail-safe in that they become passive dampers should the control hardware malfunction. The results of various experimental and analytical studies indicate that these devices are quite promising for civil engineering applications.",
+          "Graduate Students: Tony Friedman, Ali Irmak Ozdagli, Xiuyu Gao, Huan Hu"
+        ]
+      },
+      {
+        "heading": "Large-Scale Real-Time Hybrid Simulation for Validation of Advanced Damping Systems",
+        "text": [
+          "Magnetorheological damper is a type of advanced damping system that can reduce the impact of earthquakes on structures. This video demonstrates the project that applies magnetorheological damper in large scale. Real-time Hybrid Simulation and Over-Driven Clipped Optimal Control are used in this project, and their performances are validated through experiments.",
+          "Graduate Students: Tony Friedman, Ali Irmak Ozdagli, Tong Li"
+        ],
+        "video": "assets/videos/CIRST_Video.mp4"
+      },
+      {
+        "heading": "Cyber-Physical Co-Design of Wireless Monitoring and Control for Civil Infrastructure",
+        "text": [
+          "The objective of this research is to develop advanced distributed monitoring and control systems for civil infrastructure. The approach uses a cyber-physical co-design of wireless sensor-actuator networks and structural monitoring and control algorithms. The unified cyber- physical system architecture and abstractions employ reusable middleware services to develop hierarchical structural monitoring and control systems. This research will result in a reduction in the lifecycle costs and risks related to our civil infrastructure. The multi-disciplinary team will disseminate results throughout the international research community through open-source software.",
+          "Graduate Students: Charlie (Zhuoxiong) Sun, Sriram Krishnan, Nestor Castaneda"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monitoring",
+    "page": "smonitoring.html",
+    "title": "Structural Monitoring",
+    "sections": [
+      {
+        "heading": "Automating Image Analysis to Learn from Hazard Events",
+        "text": [
+          "After a natural hazard event, such as a hurricane or earthquake, engineers are deployed to collect perishable visual data to document the consequences (the failures and damage) of the event. Many natural hazard studies are in need of new knowledge from these visual data to mitigate the risks (e.g., damage and loss of life) in future events. However, <em>this is now entirely done manually</em>, requiring costly and time-consuming tasks. Thus, unfortunately, only a very small portion of these images are shared, curated and actually used, leading to minimal use of the expensive data. This reality often prevents the extraction of critical discovery that can further strengthen the science and engineering <em>to save human lives</em> in future events. We aim to enable real-world automation in data analysis and organization through the use of technologies to collect data and powerful GPUs to classify such data for use to examine building failures during a natural hazard event. In our research group, we have gathered over 300,000 images from various recent natural hazard events, and spent a great deal of time labeling this data based on a schema intended to support the scientific use of this data. <em>Our ground-truth damage database is the first-of-its-kind</em>, and has the potential to advance scene classification for such complex and unstructured data to the point where it can support field applications within just a few years.",
+          "Graduate Students: Jongseong Choi (Brad), Ali Lenjani, Xiaoyu Liu"
+        ]
+      },
+      {
+        "heading": "Structural Health Monitoring (SHM) and the Application of Wireless Sensor Networks",
+        "text": [
+          "Health monitoring allows the engineer to use sensing of the structural responses in conjunction with appropriate data analysis and modeling techniques to monitor the condition of a structure. This approach has advantages which will lead to the ability to continuously observe the structural responses, as well as an improved understanding of the behavior of civil engineering structures. Furthermore, in many structures the inspection process is hindered by the fact that the columns, beams, and connections are typically covered by non-structural elements, and significant efforts are required to access these areas for visual inspection. However, the use of health monitoring techniques would simplify such procedures, allowing the engineer to ascertain the degree of structural damage without requiring visual inspection of the structural connections and components. The purpose of this research is to develop such techniques. In particular, the SHM system based on Wireless Sensor Networks (WSNs) has shown considerable promise. It has several advantages over most traditional SHM systems: low production cost, low installation and maintenance expenses, fast installation, reprogrammable software, convenient reconfiguration, and so on. Using the WSN, a dense deployment of measurement points in a SHM system is possible, which helps obtaining better damage detection results",
+          "Graduate Students: Wei Song, Zhuoxiong (Charlie) Sun, Sriram Krishnan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benchmarks",
+    "page": "benchmark.html",
+    "title": "Benchmark Problems",
+    "sections": [
+      {
+        "heading": "Benchmark Problems on NEESHUB",
+        "text": [
+          "All benchmark problems for structural control and monitoring have been uploaded to the NEESHUB where you can conveniently find them organized and all in one place. Please follow the above link.",
+          "<a href=\"https://datacenterhub.org/resources/257#NEES:%20Database%20for%20Structural%20Control%20and%20Monitoring%20Benchmark%20Problems\">Benchmarks Problems for Structural Control and Monitoring</a>"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "impacts",
+    "page": "broader.html",
+    "title": "Broader Impacts",
+    "sections": [
+      {
+        "heading": "University Consortium for Instructional Shake Tables (UCIST)",
+        "text": [
+          "Experiments are quite effective for demonstrating basic concepts in structural dynamics and earthquake engineering to students. Shake tables are typically used for experimental research in earthquake engineering, but they are also very useful for instructional demonstrations. The University Consortium on Instructional Shake Tables (UCIST) has partnered with the George E. Brown Network for Earthquake Engineering Simulation (<a href=\"http://nees.org/\">NEES</a>), a premier cyber-environment project funded by NSF. The partnership focuses on developing a network of bench-scale earthquake engineering facilities that will engage a broad range of students by creating a series of shared laboratory exercises available for remote operation via the internet.",
+          "Graduate Students: Chencheng Wu, Xiuyu Gao",
+          "Undergraduate Students: Le Yu, Yang Liu"
+        ]
+      }
+    ]
+  }
+]

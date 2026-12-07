@@ -1,0 +1,2970 @@
+{
+ "assets/images/facility/2storyexp.jpg": {
+  "hash": "1d2b02c1",
+  "role": "facility",
+  "w": 457,
+  "h": 685,
+  "variants": [
+   [
+    457,
+    "assets/opt/facility/2storyexp-1d2b02c1-457.webp"
+   ]
+  ]
+ },
+ "assets/images/facility/Bridge-BC.jpg": {
+  "hash": "703bda7f",
+  "role": "facility",
+  "w": 922,
+  "h": 1632,
+  "variants": [
+   [
+    480,
+    "assets/opt/facility/bridge-bc-703bda7f-480.webp"
+   ],
+   [
+    922,
+    "assets/opt/facility/bridge-bc-703bda7f-922.webp"
+   ]
+  ]
+ },
+ "assets/images/facility/bridge.jpg": {
+  "hash": "a96b7e39",
+  "role": "facility",
+  "w": 386,
+  "h": 480,
+  "variants": [
+   [
+    386,
+    "assets/opt/facility/bridge-a96b7e39-386.webp"
+   ]
+  ]
+ },
+ "assets/images/facility/HWY-Truss.jpg": {
+  "hash": "13a27235",
+  "role": "facility",
+  "w": 922,
+  "h": 1632,
+  "variants": [
+   [
+    480,
+    "assets/opt/facility/hwy-truss-13a27235-480.webp"
+   ],
+   [
+    922,
+    "assets/opt/facility/hwy-truss-13a27235-922.webp"
+   ]
+  ]
+ },
+ "assets/images/facility/Krypton.jpg": {
+  "hash": "14afe49d",
+  "role": "facility",
+  "w": 1629,
+  "h": 1221,
+  "variants": [
+   [
+    480,
+    "assets/opt/facility/krypton-14afe49d-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/facility/krypton-14afe49d-960.webp"
+   ]
+  ]
+ },
+ "assets/images/facility/ShakeTable-Tele.jpg": {
+  "hash": "57dbc687",
+  "role": "facility",
+  "w": 922,
+  "h": 1632,
+  "variants": [
+   [
+    480,
+    "assets/opt/facility/shaketable-tele-57dbc687-480.webp"
+   ],
+   [
+    922,
+    "assets/opt/facility/shaketable-tele-57dbc687-922.webp"
+   ]
+  ]
+ },
+ "assets/images/facility/ShakeTable-Wincon.jpg": {
+  "hash": "9ebe9c66",
+  "role": "facility",
+  "w": 1520,
+  "h": 2688,
+  "variants": [
+   [
+    480,
+    "assets/opt/facility/shaketable-wincon-9ebe9c66-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/facility/shaketable-wincon-9ebe9c66-960.webp"
+   ]
+  ]
+ },
+ "assets/images/facility/ShakeTable-XPc.jpg": {
+  "hash": "3169320c",
+  "role": "facility",
+  "w": 922,
+  "h": 1632,
+  "variants": [
+   [
+    480,
+    "assets/opt/facility/shaketable-xpc-3169320c-480.webp"
+   ],
+   [
+    922,
+    "assets/opt/facility/shaketable-xpc-3169320c-922.webp"
+   ]
+  ]
+ },
+ "assets/images/facility/shaketable.jpg": {
+  "hash": "558df5af",
+  "role": "facility",
+  "w": 403,
+  "h": 606,
+  "variants": [
+   [
+    403,
+    "assets/opt/facility/shaketable-558df5af-403.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/CIRST.png": {
+  "hash": "0c9884c9",
+  "role": "poster",
+  "w": 1023,
+  "h": 766,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/cirst-0c9884c9-640.webp"
+   ],
+   [
+    1023,
+    "assets/opt/homepage/cirst-0c9884c9-1023.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/Colloquim.jpg": {
+  "hash": "ff74d956",
+  "role": "hero",
+  "w": 1280,
+  "h": 720,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/colloquim-ff74d956-640.webp"
+   ],
+   [
+    1280,
+    "assets/opt/homepage/colloquim-ff74d956-1280.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/EMI 2022_resize.jpg": {
+  "hash": "800ebd60",
+  "role": "hero",
+  "w": 940,
+  "h": 679,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/emi-2022-resize-800ebd60-640.webp"
+   ],
+   [
+    940,
+    "assets/opt/homepage/emi-2022-resize-800ebd60-940.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/Farewell Party for Alana and Ingrid.jpg": {
+  "hash": "625aeaa9",
+  "role": "hero",
+  "w": 980,
+  "h": 736,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/farewell-party-for-alana-and-ingrid-625aeaa9-640.webp"
+   ],
+   [
+    980,
+    "assets/opt/homepage/farewell-party-for-alana-and-ingrid-625aeaa9-980.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/GabyGrad1.png": {
+  "hash": "14c25801",
+  "role": "hero",
+  "w": 1497,
+  "h": 1121,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/gabygrad1-14c25801-640.webp"
+   ],
+   [
+    1280,
+    "assets/opt/homepage/gabygrad1-14c25801-1280.webp"
+   ],
+   [
+    1497,
+    "assets/opt/homepage/gabygrad1-14c25801-1497.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/Happy_Hollow_2021_Summer.jpg": {
+  "hash": "ca927ff6",
+  "role": "hero",
+  "w": 1190,
+  "h": 787,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/happy-hollow-2021-summer-ca927ff6-640.webp"
+   ],
+   [
+    1190,
+    "assets/opt/homepage/happy-hollow-2021-summer-ca927ff6-1190.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/ID_Truss.jpg": {
+  "hash": "a6c76634",
+  "role": "hero",
+  "w": 1605,
+  "h": 1123,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/id-truss-a6c76634-640.webp"
+   ],
+   [
+    1280,
+    "assets/opt/homepage/id-truss-a6c76634-1280.webp"
+   ],
+   [
+    1605,
+    "assets/opt/homepage/id-truss-a6c76634-1605.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/IISL_Team_in_2023.jpg": {
+  "hash": "38676a7b",
+  "role": "hero",
+  "w": 2977,
+  "h": 2237,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/iisl-team-in-2023-38676a7b-640.webp"
+   ],
+   [
+    1280,
+    "assets/opt/homepage/iisl-team-in-2023-38676a7b-1280.webp"
+   ],
+   [
+    1920,
+    "assets/opt/homepage/iisl-team-in-2023-38676a7b-1920.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/IISL_Team.jpg": {
+  "hash": "5b555ab8",
+  "role": "hero",
+  "w": 1650,
+  "h": 1096,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/iisl-team-5b555ab8-640.webp"
+   ],
+   [
+    1280,
+    "assets/opt/homepage/iisl-team-5b555ab8-1280.webp"
+   ],
+   [
+    1650,
+    "assets/opt/homepage/iisl-team-5b555ab8-1650.webp"
+   ]
+  ]
+ },
+ "assets/images/homepage/MSSC_2025_Purdue.jpg": {
+  "hash": "ad5e41c4",
+  "role": "hero",
+  "w": 1623,
+  "h": 913,
+  "variants": [
+   [
+    640,
+    "assets/opt/homepage/mssc-2025-purdue-ad5e41c4-640.webp"
+   ],
+   [
+    1280,
+    "assets/opt/homepage/mssc-2025-purdue-ad5e41c4-1280.webp"
+   ],
+   [
+    1623,
+    "assets/opt/homepage/mssc-2025-purdue-ad5e41c4-1623.webp"
+   ]
+  ]
+ },
+ "assets/images/News/12032024.jpg": {
+  "hash": "4f2b9070",
+  "role": "news",
+  "w": 1920,
+  "h": 1440,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/12032024-4f2b9070-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/12032024-4f2b9070-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/12032024-4f2b9070-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/2023_CEGSAC_Research_Symposium/Herta_CEGSAC_2023.jpg": {
+  "hash": "17ae2ee3",
+  "role": "news",
+  "w": 1600,
+  "h": 1200,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/2023_CEGSAC_Research_Symposium/herta-cegsac-2023-17ae2ee3-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/2023_CEGSAC_Research_Symposium/herta-cegsac-2023-17ae2ee3-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/2023_CEGSAC_Research_Symposium/herta-cegsac-2023-17ae2ee3-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/2MSSC/Bowling.jpg": {
+  "hash": "20b26fed",
+  "role": "news",
+  "w": 3264,
+  "h": 2448,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/2MSSC/bowling-20b26fed-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/2MSSC/bowling-20b26fed-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/2MSSC/bowling-20b26fed-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/2MSSC/Dinner.jpg": {
+  "hash": "c92e4870",
+  "role": "news",
+  "w": 3264,
+  "h": 2448,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/2MSSC/dinner-c92e4870-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/2MSSC/dinner-c92e4870-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/2MSSC/dinner-c92e4870-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/2MSSC/First Place.jpg": {
+  "hash": "004a617a",
+  "role": "news",
+  "w": 3264,
+  "h": 2448,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/2MSSC/first-place-004a617a-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/2MSSC/first-place-004a617a-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/2MSSC/first-place-004a617a-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/2MSSC/Honorable Mentions.jpg": {
+  "hash": "8c4942b6",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/2MSSC/honorable-mentions-8c4942b6-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/2MSSC/honorable-mentions-8c4942b6-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/2MSSC/honorable-mentions-8c4942b6-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/2MSSC/Third Place.jpg": {
+  "hash": "ad301bd4",
+  "role": "news",
+  "w": 3264,
+  "h": 2448,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/2MSSC/third-place-ad301bd4-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/2MSSC/third-place-ad301bd4-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/2MSSC/third-place-ad301bd4-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/2MSSC/Whole Group.jpg": {
+  "hash": "2c4c40be",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/2MSSC/whole-group-2c4c40be-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/2MSSC/whole-group-2c4c40be-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/2MSSC/whole-group-2c4c40be-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/3MSSTC/2nd place.jpg": {
+  "hash": "483e349c",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/3MSSTC/2nd-place-483e349c-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/3MSSTC/2nd-place-483e349c-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/3MSSTC/2nd-place-483e349c-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/3MSSTC/IISL and SSTL members in at UIUC.jpg": {
+  "hash": "5414c379",
+  "role": "news",
+  "w": 2089,
+  "h": 2241,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/3MSSTC/iisl-and-sstl-members-in-at-uiuc-5414c379-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/3MSSTC/iisl-and-sstl-members-in-at-uiuc-5414c379-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/3MSSTC/iisl-and-sstl-members-in-at-uiuc-5414c379-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/3MSSTC/Kennekuk County Park Tour.jpeg": {
+  "hash": "d2015cf3",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/3MSSTC/kennekuk-county-park-tour-d2015cf3-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/3MSSTC/kennekuk-county-park-tour-d2015cf3-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/3MSSTC/kennekuk-county-park-tour-d2015cf3-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/3MSSTC/Oktoberfest.jpeg": {
+  "hash": "255c2936",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/3MSSTC/oktoberfest-255c2936-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/3MSSTC/oktoberfest-255c2936-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/3MSSTC/oktoberfest-255c2936-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/3MSSTC/oktoberfest.jpg": {
+  "hash": "3eb342ba",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/3MSSTC/oktoberfest-3eb342ba-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/3MSSTC/oktoberfest-3eb342ba-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/3MSSTC/oktoberfest-3eb342ba-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/3MSSTC/Presentation pechakucha.jpeg": {
+  "hash": "ac07b6e9",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/3MSSTC/presentation-pechakucha-ac07b6e9-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/3MSSTC/presentation-pechakucha-ac07b6e9-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/3MSSTC/presentation-pechakucha-ac07b6e9-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/4MSSC/1stplace.JPG": {
+  "hash": "e9b85031",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/4MSSC/1stplace-e9b85031-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/4MSSC/1stplace-e9b85031-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/4MSSC/1stplace-e9b85031-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/4MSSC/badminton.JPG": {
+  "hash": "4b9abbd5",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/4MSSC/badminton-4b9abbd5-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/4MSSC/badminton-4b9abbd5-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/4MSSC/badminton-4b9abbd5-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/4MSSC/campustour.JPG": {
+  "hash": "5987bf35",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/4MSSC/campustour-5987bf35-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/4MSSC/campustour-5987bf35-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/4MSSC/campustour-5987bf35-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/4MSSC/entire.jpg": {
+  "hash": "7fa96978",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/4MSSC/entire-7fa96978-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/4MSSC/entire-7fa96978-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/4MSSC/entire-7fa96978-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/4MSSC/exhibition.JPG": {
+  "hash": "5d18e2bd",
+  "role": "news",
+  "w": 784,
+  "h": 692,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/4MSSC/exhibition-5d18e2bd-480.webp"
+   ],
+   [
+    784,
+    "assets/opt/News/4MSSC/exhibition-5d18e2bd-784.webp"
+   ]
+  ]
+ },
+ "assets/images/News/4MSSC/presentation.JPG": {
+  "hash": "25fada70",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/4MSSC/presentation-25fada70-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/4MSSC/presentation-25fada70-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/4MSSC/presentation-25fada70-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/5MSSC/Board_Game.JPG": {
+  "hash": "f9e59e8c",
+  "role": "news",
+  "w": 7952,
+  "h": 5304,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/5MSSC/board-game-f9e59e8c-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/5MSSC/board-game-f9e59e8c-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/5MSSC/board-game-f9e59e8c-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/5MSSC/First_Place.JPG": {
+  "hash": "2ab32839",
+  "role": "news",
+  "w": 7952,
+  "h": 5304,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/5MSSC/first-place-2ab32839-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/5MSSC/first-place-2ab32839-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/5MSSC/first-place-2ab32839-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/5MSSC/Honorable_Mentioned.JPG": {
+  "hash": "def1987e",
+  "role": "news",
+  "w": 7952,
+  "h": 5304,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/5MSSC/honorable-mentioned-def1987e-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/5MSSC/honorable-mentioned-def1987e-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/5MSSC/honorable-mentioned-def1987e-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/5MSSC/IISL_and_SSTL.jpg": {
+  "hash": "80b3be61",
+  "role": "news",
+  "w": 4056,
+  "h": 2280,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/5MSSC/iisl-and-sstl-80b3be61-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/5MSSC/iisl-and-sstl-80b3be61-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/5MSSC/iisl-and-sstl-80b3be61-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/5MSSC/Second_Place.JPG": {
+  "hash": "38e1f171",
+  "role": "news",
+  "w": 7952,
+  "h": 5304,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/5MSSC/second-place-38e1f171-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/5MSSC/second-place-38e1f171-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/5MSSC/second-place-38e1f171-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/5MSSC/Singing.JPG": {
+  "hash": "ba3f1799",
+  "role": "news",
+  "w": 7952,
+  "h": 5304,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/5MSSC/singing-ba3f1799-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/5MSSC/singing-ba3f1799-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/5MSSC/singing-ba3f1799-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/5MSSC/Soccer.JPG": {
+  "hash": "70eea450",
+  "role": "news",
+  "w": 7952,
+  "h": 5304,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/5MSSC/soccer-70eea450-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/5MSSC/soccer-70eea450-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/5MSSC/soccer-70eea450-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/5MSSC/Third_Place.JPG": {
+  "hash": "e642b776",
+  "role": "news",
+  "w": 7952,
+  "h": 5304,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/5MSSC/third-place-e642b776-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/5MSSC/third-place-e642b776-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/5MSSC/third-place-e642b776-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/colloquim_2024_keynote.jpg": {
+  "hash": "2fa639ba",
+  "role": "news",
+  "w": 1280,
+  "h": 960,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/colloquim-2024-keynote-2fa639ba-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/colloquim-2024-keynote-2fa639ba-960.webp"
+   ],
+   [
+    1280,
+    "assets/opt/News/colloquim-2024-keynote-2fa639ba-1280.webp"
+   ]
+  ]
+ },
+ "assets/images/News/Daniel_Colombia.jpg": {
+  "hash": "fbd6eacc",
+  "role": "news",
+  "w": 768,
+  "h": 1024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/daniel-colombia-fbd6eacc-480.webp"
+   ],
+   [
+    768,
+    "assets/opt/News/daniel-colombia-fbd6eacc-768.webp"
+   ]
+  ]
+ },
+ "assets/images/News/EMI%202022/EMI%202022.jpg": {
+  "hash": "7169640e",
+  "role": "news",
+  "w": 4032,
+  "h": 3024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/EMI-202022/emi-202022-7169640e-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/EMI-202022/emi-202022-7169640e-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/EMI-202022/emi-202022-7169640e-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/EMI%202022/Prof.%20Dyke%20EMI%20Award.jpg": {
+  "hash": "951c3b84",
+  "role": "news",
+  "w": 3024,
+  "h": 4032,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/EMI-202022/prof-20dyke-20emi-20award-951c3b84-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/EMI-202022/prof-20dyke-20emi-20award-951c3b84-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/EMI-202022/prof-20dyke-20emi-20award-951c3b84-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/EMI2023/EMI2023.jpg": {
+  "hash": "9c20928b",
+  "role": "news",
+  "w": 768,
+  "h": 1024,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/EMI2023/emi2023-9c20928b-480.webp"
+   ],
+   [
+    768,
+    "assets/opt/News/EMI2023/emi2023-9c20928b-768.webp"
+   ]
+  ]
+ },
+ "assets/images/News/EMI2025/Edwin2025.jpeg": {
+  "hash": "edcd3993",
+  "role": "news",
+  "w": 2000,
+  "h": 1500,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/EMI2025/edwin2025-edcd3993-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/EMI2025/edwin2025-edcd3993-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/EMI2025/edwin2025-edcd3993-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/EMI2025/Lalit2025.jpeg": {
+  "hash": "7424a978",
+  "role": "news",
+  "w": 2000,
+  "h": 1500,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/EMI2025/lalit2025-7424a978-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/EMI2025/lalit2025-7424a978-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/EMI2025/lalit2025-7424a978-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/EMI2025/manuel2025.jpeg": {
+  "hash": "3989f4a0",
+  "role": "news",
+  "w": 2000,
+  "h": 1500,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/EMI2025/manuel2025-3989f4a0-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/EMI2025/manuel2025-3989f4a0-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/EMI2025/manuel2025-3989f4a0-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/EMI2025/MohamedGomaa2025.jpeg": {
+  "hash": "80d2867a",
+  "role": "news",
+  "w": 2000,
+  "h": 1500,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/EMI2025/mohamedgomaa2025-80d2867a-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/EMI2025/mohamedgomaa2025-80d2867a-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/EMI2025/mohamedgomaa2025-80d2867a-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/Ghazi_Pres.jpeg": {
+  "hash": "c1ac018d",
+  "role": "news",
+  "w": 1280,
+  "h": 854,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/ghazi-pres-c1ac018d-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/ghazi-pres-c1ac018d-960.webp"
+   ],
+   [
+    1280,
+    "assets/opt/News/ghazi-pres-c1ac018d-1280.webp"
+   ]
+  ]
+ },
+ "assets/images/News/Herta_EMI_award.jpeg": {
+  "hash": "6b8e9eae",
+  "role": "news",
+  "w": 480,
+  "h": 640,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/herta-emi-award-6b8e9eae-480.webp"
+   ]
+  ]
+ },
+ "assets/images/News/Herta_EMI.jpg": {
+  "hash": "bc97f60e",
+  "role": "news",
+  "w": 1158,
+  "h": 865,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/herta-emi-bc97f60e-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/herta-emi-bc97f60e-960.webp"
+   ],
+   [
+    1158,
+    "assets/opt/News/herta-emi-bc97f60e-1158.webp"
+   ]
+  ]
+ },
+ "assets/images/News/Herta_Fellow.jpg": {
+  "hash": "10f7821d",
+  "role": "news",
+  "w": 956,
+  "h": 701,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/herta-fellow-10f7821d-480.webp"
+   ],
+   [
+    956,
+    "assets/opt/News/herta-fellow-10f7821d-956.webp"
+   ]
+  ]
+ },
+ "assets/images/News/IWSHM/IWSHM2023_SJD.jpg": {
+  "hash": "ac05ade4",
+  "role": "news",
+  "w": 1702,
+  "h": 1276,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/IWSHM/iwshm2023-sjd-ac05ade4-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/IWSHM/iwshm2023-sjd-ac05ade4-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/IWSHM/iwshm2023-sjd-ac05ade4-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/JTRP - FHWA Visit/Alana_Tour.jpg": {
+  "hash": "23ab2412",
+  "role": "news",
+  "w": 640,
+  "h": 427,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/JTRP---FHWA-Visit/alana-tour-23ab2412-480.webp"
+   ],
+   [
+    640,
+    "assets/opt/News/JTRP---FHWA-Visit/alana-tour-23ab2412-640.webp"
+   ]
+  ]
+ },
+ "assets/images/News/JTRP - FHWA Visit/Dr._Dyke_Tour.jpg": {
+  "hash": "1b4fa3b1",
+  "role": "news",
+  "w": 537,
+  "h": 369,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/JTRP---FHWA-Visit/dr-dyke-tour-1b4fa3b1-480.webp"
+   ],
+   [
+    537,
+    "assets/opt/News/JTRP---FHWA-Visit/dr-dyke-tour-1b4fa3b1-537.webp"
+   ]
+  ]
+ },
+ "assets/images/News/manuel_EMI1.jpg": {
+  "hash": "d4fbc3fb",
+  "role": "news",
+  "w": 1920,
+  "h": 1440,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/manuel-emi1-d4fbc3fb-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/manuel-emi1-d4fbc3fb-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/manuel-emi1-d4fbc3fb-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/manuel_EMI2.jpg": {
+  "hash": "7e5e8c97",
+  "role": "news",
+  "w": 1920,
+  "h": 1440,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/manuel-emi2-7e5e8c97-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/manuel-emi2-7e5e8c97-960.webp"
+   ],
+   [
+    1600,
+    "assets/opt/News/manuel-emi2-7e5e8c97-1600.webp"
+   ]
+  ]
+ },
+ "assets/images/News/oscar2024.jpg": {
+  "hash": "3daf7fff",
+  "role": "news",
+  "w": 1280,
+  "h": 960,
+  "variants": [
+   [
+    480,
+    "assets/opt/News/oscar2024-3daf7fff-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/News/oscar2024-3daf7fff-960.webp"
+   ],
+   [
+    1280,
+    "assets/opt/News/oscar2024-3daf7fff-1280.webp"
+   ]
+  ]
+ },
+ "assets/images/News/other/Pena.png": {
+  "hash": "390735af",
+  "role": "news",
+  "w": 418,
+  "h": 443,
+  "variants": [
+   [
+    418,
+    "assets/opt/News/other/pena-390735af-418.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Bahadir_Gulesmen.png": {
+  "hash": "c639ce05",
+  "role": "person",
+  "w": 583,
+  "h": 729,
+  "variants": [
+   [
+    240,
+    "assets/opt/people_current/bahadir-gulesmen-c639ce05-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/people_current/bahadir-gulesmen-c639ce05-480.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Christina.jpg": {
+  "hash": "75902c8e",
+  "role": "former",
+  "w": 393,
+  "h": 486,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_current/christina-75902c8e-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_current/christina-75902c8e-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Edwin.jpg": {
+  "hash": "dbe6291d",
+  "role": "person",
+  "w": 3456,
+  "h": 4608,
+  "variants": [
+   [
+    240,
+    "assets/opt/people_current/edwin-dbe6291d-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/people_current/edwin-dbe6291d-480.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Forero Velez.jpg": {
+  "hash": "73c3a855",
+  "role": "person",
+  "w": 820,
+  "h": 992,
+  "variants": [
+   [
+    240,
+    "assets/opt/people_current/forero-velez-73c3a855-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/people_current/forero-velez-73c3a855-480.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/herta.jpg": {
+  "hash": "077e2511",
+  "role": "former",
+  "w": 353,
+  "h": 421,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_current/herta-077e2511-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_current/herta-077e2511-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Julian_David_Calonge_Florez.jpg": {
+  "hash": "38ac990f",
+  "role": "person",
+  "w": 940,
+  "h": 1254,
+  "variants": [
+   [
+    240,
+    "assets/opt/people_current/julian-david-calonge-florez-38ac990f-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/people_current/julian-david-calonge-florez-38ac990f-480.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Lalit.png": {
+  "hash": "920f988a",
+  "role": "person",
+  "w": 706,
+  "h": 807,
+  "variants": [
+   [
+    240,
+    "assets/opt/people_current/lalit-920f988a-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/people_current/lalit-920f988a-480.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Lissette.jpg": {
+  "hash": "a6cb2e3b",
+  "role": "former",
+  "w": 503,
+  "h": 683,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_current/lissette-a6cb2e3b-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_current/lissette-a6cb2e3b-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Luca Vaccino.jpg": {
+  "hash": "07a9a10c",
+  "role": "former",
+  "w": 643,
+  "h": 869,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_current/luca-vaccino-07a9a10c-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_current/luca-vaccino-07a9a10c-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Manuel.jpg": {
+  "hash": "f86af1a0",
+  "role": "person",
+  "w": 499,
+  "h": 713,
+  "variants": [
+   [
+    240,
+    "assets/opt/people_current/manuel-f86af1a0-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/people_current/manuel-f86af1a0-480.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Mohamed_Gomaa.png": {
+  "hash": "8fb59c10",
+  "role": "person",
+  "w": 1500,
+  "h": 2000,
+  "variants": [
+   [
+    240,
+    "assets/opt/people_current/mohamed-gomaa-8fb59c10-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/people_current/mohamed-gomaa-8fb59c10-480.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Motahareh.jpg": {
+  "hash": "18d7808f",
+  "role": "person",
+  "w": 845,
+  "h": 1126,
+  "variants": [
+   [
+    240,
+    "assets/opt/people_current/motahareh-18d7808f-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/people_current/motahareh-18d7808f-480.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Nicolas.jpg": {
+  "hash": "d4b5c346",
+  "role": "person",
+  "w": 1920,
+  "h": 1079,
+  "variants": [
+   [
+    240,
+    "assets/opt/people_current/nicolas-d4b5c346-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/people_current/nicolas-d4b5c346-480.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/SDyke.jpg": {
+  "hash": "70cd5744",
+  "role": "person",
+  "w": 150,
+  "h": 210,
+  "variants": [
+   [
+    150,
+    "assets/opt/people_current/sdyke-70cd5744-150.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Talha_Faiz_Mohammed.jpg": {
+  "hash": "cad730b1",
+  "role": "former",
+  "w": 1784,
+  "h": 2486,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_current/talha-faiz-mohammed-cad730b1-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_current/talha-faiz-mohammed-cad730b1-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Xiaoyu Liu.jpg": {
+  "hash": "7c23a2ce",
+  "role": "former",
+  "w": 617,
+  "h": 790,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_current/xiaoyu-liu-7c23a2ce-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_current/xiaoyu-liu-7c23a2ce-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_current/Xin.JPEG": {
+  "hash": "fb632452",
+  "role": "former",
+  "w": 438,
+  "h": 601,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_current/xin-fb632452-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_current/xin-fb632452-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Alana.jpg": {
+  "hash": "9409e1f4",
+  "role": "former",
+  "w": 124,
+  "h": 140,
+  "variants": [
+   [
+    124,
+    "assets/opt/people_old/docs/alana-9409e1f4-124.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Ali-Lenjani.jpeg": {
+  "hash": "3c07bfe3",
+  "role": "former",
+  "w": 369,
+  "h": 453,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/ali-lenjani-3c07bfe3-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/docs/ali-lenjani-3c07bfe3-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/ali1.jpg": {
+  "hash": "d90bafec",
+  "role": "former",
+  "w": 115,
+  "h": 173,
+  "variants": [
+   [
+    115,
+    "assets/opt/people_old/docs/ali1-d90bafec-115.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Amin.png": {
+  "hash": "7c35ebb3",
+  "role": "former",
+  "w": 118,
+  "h": 142,
+  "variants": [
+   [
+    118,
+    "assets/opt/people_old/docs/amin-7c35ebb3-118.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/brad.jpeg": {
+  "hash": "e542aa69",
+  "role": "former",
+  "w": 640,
+  "h": 800,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/brad-e542aa69-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/docs/brad-e542aa69-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/charlie.png": {
+  "hash": "7792a66b",
+  "role": "former",
+  "w": 86,
+  "h": 111,
+  "variants": [
+   [
+    86,
+    "assets/opt/people_old/docs/charlie-7792a66b-86.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/chencheng.jpg": {
+  "hash": "f90862cb",
+  "role": "former",
+  "w": 289,
+  "h": 292,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/chencheng-f90862cb-160.webp"
+   ],
+   [
+    289,
+    "assets/opt/people_old/docs/chencheng-f90862cb-289.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Christen.jpg": {
+  "hash": "e49dcaa5",
+  "role": "former",
+  "w": 155,
+  "h": 176,
+  "variants": [
+   [
+    155,
+    "assets/opt/people_old/docs/christen-e49dcaa5-155.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Chul.JPG": {
+  "hash": "4796abba",
+  "role": "former",
+  "w": 229,
+  "h": 311,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/chul-4796abba-160.webp"
+   ],
+   [
+    229,
+    "assets/opt/people_old/docs/chul-4796abba-229.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Daniel.jpg": {
+  "hash": "d0160d95",
+  "role": "former",
+  "w": 163,
+  "h": 200,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/daniel-d0160d95-160.webp"
+   ],
+   [
+    163,
+    "assets/opt/people_old/docs/daniel-d0160d95-163.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/diego.jpg": {
+  "hash": "010c8ba4",
+  "role": "former",
+  "w": 150,
+  "h": 177,
+  "variants": [
+   [
+    150,
+    "assets/opt/people_old/docs/diego-010c8ba4-150.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Francisco.png": {
+  "hash": "73712225",
+  "role": "former",
+  "w": 1036,
+  "h": 1234,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/francisco-73712225-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/docs/francisco-73712225-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/ge_ou.jpg": {
+  "hash": "0e774cbd",
+  "role": "former",
+  "w": 153,
+  "h": 203,
+  "variants": [
+   [
+    153,
+    "assets/opt/people_old/docs/ge-ou-0e774cbd-153.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/JohnnyCondori.jpg": {
+  "hash": "732e6d30",
+  "role": "former",
+  "w": 116,
+  "h": 154,
+  "variants": [
+   [
+    116,
+    "assets/opt/people_old/docs/johnnycondori-732e6d30-116.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/juan.jpg": {
+  "hash": "49d2be32",
+  "role": "former",
+  "w": 104,
+  "h": 98,
+  "variants": [
+   [
+    104,
+    "assets/opt/people_old/docs/juan-49d2be32-104.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/nestor.jpg": {
+  "hash": "6ac1ac92",
+  "role": "former",
+  "w": 150,
+  "h": 200,
+  "variants": [
+   [
+    150,
+    "assets/opt/people_old/docs/nestor-6ac1ac92-150.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/osamu.jpg": {
+  "hash": "cab1134d",
+  "role": "former",
+  "w": 104,
+  "h": 98,
+  "variants": [
+   [
+    104,
+    "assets/opt/people_old/docs/osamu-cab1134d-104.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/songwei.jpg": {
+  "hash": "ba76cf4d",
+  "role": "former",
+  "w": 338,
+  "h": 389,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/songwei-ba76cf4d-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/docs/songwei-ba76cf4d-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Tony.jpg": {
+  "hash": "2b401093",
+  "role": "former",
+  "w": 855,
+  "h": 1070,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/tony-2b401093-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/docs/tony-2b401093-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Xiaoyu%20Liu.jpg": {
+  "hash": "7c23a2ce",
+  "role": "former",
+  "w": 617,
+  "h": 790,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/xiaoyu-20liu-7c23a2ce-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/docs/xiaoyu-20liu-7c23a2ce-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/xiuyu.jpg": {
+  "hash": "0f8f6875",
+  "role": "former",
+  "w": 150,
+  "h": 160,
+  "variants": [
+   [
+    150,
+    "assets/opt/people_old/docs/xiuyu-0f8f6875-150.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/docs/Yumei.jpg": {
+  "hash": "2a919706",
+  "role": "former",
+  "w": 220,
+  "h": 276,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/docs/yumei-2a919706-160.webp"
+   ],
+   [
+    220,
+    "assets/opt/people_old/docs/yumei-2a919706-220.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Benjamin.jpg": {
+  "hash": "2b006c13",
+  "role": "former",
+  "w": 435,
+  "h": 540,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/benjamin-2b006c13-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/benjamin-2b006c13-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/corey.png": {
+  "hash": "28fd726a",
+  "role": "former",
+  "w": 297,
+  "h": 389,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/corey-28fd726a-160.webp"
+   ],
+   [
+    297,
+    "assets/opt/people_old/masters/corey-28fd726a-297.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/ellen.jpg": {
+  "hash": "e930e9e5",
+  "role": "former",
+  "w": 226,
+  "h": 279,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/ellen-e930e9e5-160.webp"
+   ],
+   [
+    226,
+    "assets/opt/people_old/masters/ellen-e930e9e5-226.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Erik.jpg": {
+  "hash": "faf6026a",
+  "role": "former",
+  "w": 102,
+  "h": 108,
+  "variants": [
+   [
+    102,
+    "assets/opt/people_old/masters/erik-faf6026a-102.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Farida.png": {
+  "hash": "0ee604fe",
+  "role": "former",
+  "w": 3024,
+  "h": 4032,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/farida-0ee604fe-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/farida-0ee604fe-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/FuYi.jpg": {
+  "hash": "4b9533e6",
+  "role": "former",
+  "w": 105,
+  "h": 105,
+  "variants": [
+   [
+    105,
+    "assets/opt/people_old/masters/fuyi-4b9533e6-105.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Ghazi.JPG": {
+  "hash": "2b604692",
+  "role": "former",
+  "w": 2167,
+  "h": 2444,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/ghazi-2b604692-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/ghazi-2b604692-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/huanhu.jpg": {
+  "hash": "3f188ec4",
+  "role": "former",
+  "w": 90,
+  "h": 140,
+  "variants": [
+   [
+    90,
+    "assets/opt/people_old/masters/huanhu-3f188ec4-90.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Jean.jpg": {
+  "hash": "134aa357",
+  "role": "former",
+  "w": 707,
+  "h": 994,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/jean-134aa357-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/jean-134aa357-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Kenneth%20Alexander%20Pritchard.jpg": {
+  "hash": "92411431",
+  "role": "former",
+  "w": 384,
+  "h": 512,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/kenneth-20alexander-20pritchard-92411431-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/kenneth-20alexander-20pritchard-92411431-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/krishnan_sriram.jpg": {
+  "hash": "1eb537aa",
+  "role": "former",
+  "w": 100,
+  "h": 151,
+  "variants": [
+   [
+    100,
+    "assets/opt/people_old/masters/krishnan-sriram-1eb537aa-100.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/LauraJ.jpg": {
+  "hash": "ab424692",
+  "role": "former",
+  "w": 103,
+  "h": 103,
+  "variants": [
+   [
+    103,
+    "assets/opt/people_old/masters/lauraj-ab424692-103.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Leslie.PNG": {
+  "hash": "12f93a14",
+  "role": "former",
+  "w": 484,
+  "h": 546,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/leslie-12f93a14-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/leslie-12f93a14-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/mbarnes.jpg": {
+  "hash": "09eb6e09",
+  "role": "former",
+  "w": 93,
+  "h": 140,
+  "variants": [
+   [
+    93,
+    "assets/opt/people_old/masters/mbarnes-09eb6e09-93.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Nichole.jpg": {
+  "hash": "89d71189",
+  "role": "former",
+  "w": 1613,
+  "h": 1887,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/nichole-89d71189-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/nichole-89d71189-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Sanjay%20Nayak.jpg": {
+  "hash": "8e091306",
+  "role": "former",
+  "w": 617,
+  "h": 805,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/sanjay-20nayak-8e091306-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/sanjay-20nayak-8e091306-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/SeungwookSeok.jpg": {
+  "hash": "fb00ec19",
+  "role": "former",
+  "w": 144,
+  "h": 153,
+  "variants": [
+   [
+    144,
+    "assets/opt/people_old/masters/seungwookseok-fb00ec19-144.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Steve.jpg": {
+  "hash": "023c0f5a",
+  "role": "former",
+  "w": 107,
+  "h": 107,
+  "variants": [
+   [
+    107,
+    "assets/opt/people_old/masters/steve-023c0f5a-107.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Sunny.jpg": {
+  "hash": "8f39a1eb",
+  "role": "former",
+  "w": 636,
+  "h": 886,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/sunny-8f39a1eb-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/sunny-8f39a1eb-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/suzy.jpg": {
+  "hash": "daaca290",
+  "role": "former",
+  "w": 104,
+  "h": 98,
+  "variants": [
+   [
+    104,
+    "assets/opt/people_old/masters/suzy-daaca290-104.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/wally.jpg": {
+  "hash": "0b718489",
+  "role": "former",
+  "w": 108,
+  "h": 119,
+  "variants": [
+   [
+    108,
+    "assets/opt/people_old/masters/wally-0b718489-108.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Xinghuai Huang.jpg": {
+  "hash": "bdafbcaf",
+  "role": "former",
+  "w": 134,
+  "h": 187,
+  "variants": [
+   [
+    134,
+    "assets/opt/people_old/masters/xinghuai-huang-bdafbcaf-134.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/masters/Ziyi Zhao.jpg": {
+  "hash": "275726bb",
+  "role": "former",
+  "w": 620,
+  "h": 793,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/masters/ziyi-zhao-275726bb-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/masters/ziyi-zhao-275726bb-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/postdocs/Alana.jpg": {
+  "hash": "9409e1f4",
+  "role": "former",
+  "w": 124,
+  "h": 140,
+  "variants": [
+   [
+    124,
+    "assets/opt/people_old/postdocs/alana-9409e1f4-124.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/postdocs/Ali-Lenjani.jpeg": {
+  "hash": "3c07bfe3",
+  "role": "former",
+  "w": 369,
+  "h": 453,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/postdocs/ali-lenjani-3c07bfe3-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/postdocs/ali-lenjani-3c07bfe3-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/postdocs/Amin.png": {
+  "hash": "7c35ebb3",
+  "role": "former",
+  "w": 118,
+  "h": 142,
+  "variants": [
+   [
+    118,
+    "assets/opt/people_old/postdocs/amin-7c35ebb3-118.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/postdocs/bhk.jpg": {
+  "hash": "0cc17670",
+  "role": "former",
+  "w": 147,
+  "h": 148,
+  "variants": [
+   [
+    147,
+    "assets/opt/people_old/postdocs/bhk-0cc17670-147.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/postdocs/Chul.JPG": {
+  "hash": "4796abba",
+  "role": "former",
+  "w": 229,
+  "h": 311,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/postdocs/chul-4796abba-160.webp"
+   ],
+   [
+    229,
+    "assets/opt/people_old/postdocs/chul-4796abba-229.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/postdocs/drtan1.jpg": {
+  "hash": "c7474355",
+  "role": "former",
+  "w": 107,
+  "h": 101,
+  "variants": [
+   [
+    107,
+    "assets/opt/people_old/postdocs/drtan1-c7474355-107.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/postdocs/Grace.jpg": {
+  "hash": "a3df14cd",
+  "role": "former",
+  "w": 523,
+  "h": 634,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/postdocs/grace-a3df14cd-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/postdocs/grace-a3df14cd-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/postdocs/Yuguang.JPG": {
+  "hash": "6932322f",
+  "role": "former",
+  "w": 810,
+  "h": 1024,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/postdocs/yuguang-6932322f-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/postdocs/yuguang-6932322f-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/postdocs/yun.jpg": {
+  "hash": "1214da97",
+  "role": "former",
+  "w": 405,
+  "h": 527,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/postdocs/yun-1214da97-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/postdocs/yun-1214da97-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/catherine.jpg": {
+  "hash": "e00ed275",
+  "role": "former",
+  "w": 1263,
+  "h": 1262,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/catherine-e00ed275-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/undergraduate/catherine-e00ed275-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/chris.jpg": {
+  "hash": "152395ea",
+  "role": "former",
+  "w": 225,
+  "h": 314,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/chris-152395ea-160.webp"
+   ],
+   [
+    225,
+    "assets/opt/people_old/undergraduate/chris-152395ea-225.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/chrisBeeler.jpg": {
+  "hash": "4985728a",
+  "role": "former",
+  "w": 105,
+  "h": 140,
+  "variants": [
+   [
+    105,
+    "assets/opt/people_old/undergraduate/chrisbeeler-4985728a-105.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/craigcollins.jpg": {
+  "hash": "0cf6c383",
+  "role": "former",
+  "w": 99,
+  "h": 149,
+  "variants": [
+   [
+    99,
+    "assets/opt/people_old/undergraduate/craigcollins-0cf6c383-99.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Dowd_Teal.jpg": {
+  "hash": "be6c0924",
+  "role": "former",
+  "w": 2400,
+  "h": 3600,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/dowd-teal-be6c0924-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/undergraduate/dowd-teal-be6c0924-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/feinstein.jpg": {
+  "hash": "0525486f",
+  "role": "former",
+  "w": 748,
+  "h": 815,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/feinstein-0525486f-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/undergraduate/feinstein-0525486f-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/frech.jpg": {
+  "hash": "d072b927",
+  "role": "former",
+  "w": 120,
+  "h": 120,
+  "variants": [
+   [
+    120,
+    "assets/opt/people_old/undergraduate/frech-d072b927-120.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Gary.jpg": {
+  "hash": "2fc17e74",
+  "role": "former",
+  "w": 720,
+  "h": 960,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/gary-2fc17e74-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/undergraduate/gary-2fc17e74-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/JonghyunKim.png": {
+  "hash": "9a6b8631",
+  "role": "former",
+  "w": 1014,
+  "h": 1264,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/jonghyunkim-9a6b8631-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/undergraduate/jonghyunkim-9a6b8631-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/keenan.jpg": {
+  "hash": "52db0442",
+  "role": "former",
+  "w": 104,
+  "h": 99,
+  "variants": [
+   [
+    104,
+    "assets/opt/people_old/undergraduate/keenan-52db0442-104.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/kenzo.PNG": {
+  "hash": "9585f855",
+  "role": "former",
+  "w": 349,
+  "h": 466,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/kenzo-9585f855-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/undergraduate/kenzo-9585f855-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Lauren.jpg": {
+  "hash": "14d429f2",
+  "role": "former",
+  "w": 300,
+  "h": 378,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/lauren-14d429f2-160.webp"
+   ],
+   [
+    300,
+    "assets/opt/people_old/undergraduate/lauren-14d429f2-300.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Le_Yu.jpg": {
+  "hash": "78a62b32",
+  "role": "former",
+  "w": 108,
+  "h": 135,
+  "variants": [
+   [
+    108,
+    "assets/opt/people_old/undergraduate/le-yu-78a62b32-108.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/lucas.jpeg": {
+  "hash": "d27ee0a5",
+  "role": "former",
+  "w": 1112,
+  "h": 1497,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/lucas-d27ee0a5-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/undergraduate/lucas-d27ee0a5-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/OuyangJian.jpg": {
+  "hash": "c3cbb1bf",
+  "role": "former",
+  "w": 120,
+  "h": 140,
+  "variants": [
+   [
+    120,
+    "assets/opt/people_old/undergraduate/ouyangjian-c3cbb1bf-120.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Oware.jpg": {
+  "hash": "75ff3d78",
+  "role": "former",
+  "w": 106,
+  "h": 105,
+  "variants": [
+   [
+    106,
+    "assets/opt/people_old/undergraduate/oware-75ff3d78-106.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Sarah_H.png": {
+  "hash": "0a5f602f",
+  "role": "former",
+  "w": 165,
+  "h": 195,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/sarah-h-0a5f602f-160.webp"
+   ],
+   [
+    165,
+    "assets/opt/people_old/undergraduate/sarah-h-0a5f602f-165.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/ScottJ.jpg": {
+  "hash": "855e34a3",
+  "role": "former",
+  "w": 104,
+  "h": 104,
+  "variants": [
+   [
+    104,
+    "assets/opt/people_old/undergraduate/scottj-855e34a3-104.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/ShadmanJubaer.jpg": {
+  "hash": "af2369e8",
+  "role": "former",
+  "w": 110,
+  "h": 163,
+  "variants": [
+   [
+    110,
+    "assets/opt/people_old/undergraduate/shadmanjubaer-af2369e8-110.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Tong.png": {
+  "hash": "2a8ff079",
+  "role": "former",
+  "w": 223,
+  "h": 339,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/tong-2a8ff079-160.webp"
+   ],
+   [
+    223,
+    "assets/opt/people_old/undergraduate/tong-2a8ff079-223.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Tyler.jpg": {
+  "hash": "b22cf6ab",
+  "role": "former",
+  "w": 104,
+  "h": 98,
+  "variants": [
+   [
+    104,
+    "assets/opt/people_old/undergraduate/tyler-b22cf6ab-104.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/WookjinChung.png": {
+  "hash": "c3a669f3",
+  "role": "former",
+  "w": 968,
+  "h": 1250,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/undergraduate/wookjinchung-c3a669f3-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/undergraduate/wookjinchung-c3a669f3-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Yang_Liu.jpg": {
+  "hash": "7cc08a8e",
+  "role": "former",
+  "w": 100,
+  "h": 150,
+  "variants": [
+   [
+    100,
+    "assets/opt/people_old/undergraduate/yang-liu-7cc08a8e-100.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Yili.JPG": {
+  "hash": "02b5f49e",
+  "role": "former",
+  "w": 124,
+  "h": 186,
+  "variants": [
+   [
+    124,
+    "assets/opt/people_old/undergraduate/yili-02b5f49e-124.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/undergraduate/Yisong.jpg": {
+  "hash": "2b79e176",
+  "role": "former",
+  "w": 117,
+  "h": 150,
+  "variants": [
+   [
+    117,
+    "assets/opt/people_old/undergraduate/yisong-2b79e176-117.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Anthony.jpg": {
+  "hash": "8b1d2e06",
+  "role": "former",
+  "w": 107,
+  "h": 95,
+  "variants": [
+   [
+    107,
+    "assets/opt/people_old/visiting/anthony-8b1d2e06-107.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/BarbaraN.jpg": {
+  "hash": "43d8bdc3",
+  "role": "former",
+  "w": 106,
+  "h": 100,
+  "variants": [
+   [
+    106,
+    "assets/opt/people_old/visiting/barbaran-43d8bdc3-106.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Bin Xu.jpg": {
+  "hash": "b4cbb394",
+  "role": "former",
+  "w": 150,
+  "h": 209,
+  "variants": [
+   [
+    150,
+    "assets/opt/people_old/visiting/bin-xu-b4cbb394-150.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/carlos.jpg": {
+  "hash": "3927c891",
+  "role": "former",
+  "w": 95,
+  "h": 129,
+  "variants": [
+   [
+    95,
+    "assets/opt/people_old/visiting/carlos-3927c891-95.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Cindy.jpg": {
+  "hash": "56c3bc6f",
+  "role": "former",
+  "w": 187,
+  "h": 221,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/cindy-56c3bc6f-160.webp"
+   ],
+   [
+    187,
+    "assets/opt/people_old/visiting/cindy-56c3bc6f-187.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Fangshu.jpg": {
+  "hash": "a25a43d3",
+  "role": "former",
+  "w": 140,
+  "h": 160,
+  "variants": [
+   [
+    140,
+    "assets/opt/people_old/visiting/fangshu-a25a43d3-140.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Feihong Xu.jpg": {
+  "hash": "8e41816b",
+  "role": "former",
+  "w": 619,
+  "h": 796,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/feihong-xu-8e41816b-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/visiting/feihong-xu-8e41816b-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Felipe.png": {
+  "hash": "3d1f4156",
+  "role": "former",
+  "w": 624,
+  "h": 863,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/felipe-3d1f4156-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/visiting/felipe-3d1f4156-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/GeYang.JPG": {
+  "hash": "1bd3129b",
+  "role": "former",
+  "w": 113,
+  "h": 151,
+  "variants": [
+   [
+    113,
+    "assets/opt/people_old/visiting/geyang-1bd3129b-113.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/ikhouane.jpg": {
+  "hash": "89eccf57",
+  "role": "former",
+  "w": 150,
+  "h": 164,
+  "variants": [
+   [
+    150,
+    "assets/opt/people_old/visiting/ikhouane-89eccf57-150.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Jeff.jpg": {
+  "hash": "c7c4ae02",
+  "role": "former",
+  "w": 84,
+  "h": 84,
+  "variants": [
+   [
+    84,
+    "assets/opt/people_old/visiting/jeff-c7c4ae02-84.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/JieLiu.png": {
+  "hash": "5e170040",
+  "role": "former",
+  "w": 475,
+  "h": 607,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/jieliu-5e170040-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/visiting/jieliu-5e170040-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/jun.jpg": {
+  "hash": "a6e5b3bc",
+  "role": "former",
+  "w": 295,
+  "h": 413,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/jun-a6e5b3bc-160.webp"
+   ],
+   [
+    295,
+    "assets/opt/people_old/visiting/jun-a6e5b3bc-295.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Ken.jpg": {
+  "hash": "cf2fa373",
+  "role": "former",
+  "w": 507,
+  "h": 820,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/ken-cf2fa373-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/visiting/ken-cf2fa373-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Kohei.jpg": {
+  "hash": "bd2c9c6b",
+  "role": "former",
+  "w": 107,
+  "h": 101,
+  "variants": [
+   [
+    107,
+    "assets/opt/people_old/visiting/kohei-bd2c9c6b-107.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/LinLiu.jpg": {
+  "hash": "32cd0177",
+  "role": "former",
+  "w": 500,
+  "h": 500,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/linliu-32cd0177-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/visiting/linliu-32cd0177-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/liuj.jpg": {
+  "hash": "433f4a6a",
+  "role": "former",
+  "w": 155,
+  "h": 156,
+  "variants": [
+   [
+    155,
+    "assets/opt/people_old/visiting/liuj-433f4a6a-155.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Luca.jpg": {
+  "hash": "9a1ac671",
+  "role": "former",
+  "w": 107,
+  "h": 107,
+  "variants": [
+   [
+    107,
+    "assets/opt/people_old/visiting/luca-9a1ac671-107.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/manolo2.jpg": {
+  "hash": "164801fd",
+  "role": "former",
+  "w": 101,
+  "h": 97,
+  "variants": [
+   [
+    101,
+    "assets/opt/people_old/visiting/manolo2-164801fd-101.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/mauricio.jpg": {
+  "hash": "1cc23533",
+  "role": "former",
+  "w": 150,
+  "h": 162,
+  "variants": [
+   [
+    150,
+    "assets/opt/people_old/visiting/mauricio-1cc23533-150.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/RedLee.JPG": {
+  "hash": "d5c651ff",
+  "role": "former",
+  "w": 519,
+  "h": 599,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/redlee-d5c651ff-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/visiting/redlee-d5c651ff-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/saraArango2.jpg": {
+  "hash": "f91deb3b",
+  "role": "former",
+  "w": 227,
+  "h": 359,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/saraarango2-f91deb3b-160.webp"
+   ],
+   [
+    227,
+    "assets/opt/people_old/visiting/saraarango2-f91deb3b-227.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/ShenKai-Peng.jpg": {
+  "hash": "f8e72c26",
+  "role": "former",
+  "w": 2170,
+  "h": 2313,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/shenkai-peng-f8e72c26-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/visiting/shenkai-peng-f8e72c26-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/Sherif.jpg": {
+  "hash": "ff88a691",
+  "role": "former",
+  "w": 447,
+  "h": 596,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/sherif-ff88a691-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/visiting/sherif-ff88a691-320.webp"
+   ]
+  ]
+ },
+ "assets/images/people_old/visiting/yunjia.PNG": {
+  "hash": "5ddc77c7",
+  "role": "former",
+  "w": 349,
+  "h": 392,
+  "variants": [
+   [
+    160,
+    "assets/opt/people_old/visiting/yunjia-5ddc77c7-160.webp"
+   ],
+   [
+    320,
+    "assets/opt/people_old/visiting/yunjia-5ddc77c7-320.webp"
+   ]
+  ]
+ },
+ "logo.png": {
+  "hash": "3bd1545c",
+  "role": "logo",
+  "w": 658,
+  "h": 324,
+  "variants": [
+   [
+    240,
+    "assets/opt/logo-3bd1545c-240.webp"
+   ],
+   [
+    480,
+    "assets/opt/logo-3bd1545c-480.webp"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+/* Design "Test frame": black, steel grey and Purdue's "Rush" gold, square corners, and a test
+   frame on a shake table that sways gently with the pointer. Type pairing "plex"
+   (IBM Plex Sans + IBM Plex Mono) was dealt by tasteskill. The mono face is used for dates and numbers only. */
+
+@font-face { font-family: "IBM Plex Sans"; src: url(../fonts/plex-sans-var.woff2) format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(../fonts/plex-mono-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+	--bg: #000; --surface: #17181b; --ink: #fff; --muted: #9d9795; --dim: #9d9795;      /* card ground: darkened Purdue "Steel" */
+	--line: rgb(196 191 192 / .17); --line-strong: rgb(196 191 192 / .42);               /* lines: Purdue "Steam" */
+	--accent: #daaa00; --accent-ink: #000;                                               /* Purdue "Rush" */
+	--font-display: "IBM Plex Sans", system-ui, sans-serif; --font-text: "IBM Plex Sans", system-ui, sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+	--display-weight: 500; --display-tracking: -.025em; --display-tracking-xl: -.035em;
+	--radius: 0px; --radius-s: 0px; --btn-radius: 0px;
+}
+
+.site-header { border-bottom: 1px solid var(--line); }
+.topics a, .tag { border-radius: 0; }
+.pub-group__year, .news-year h2, .pub__num, time { font-family: var(--font-mono); font-weight: 400; letter-spacing: 0; }
+time { font-size: .8125rem; }
+
+/* hero: words on the left, the frame on its table on the right */
+.hero__in { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.hero__title { font-size: clamp(2.3rem, 4.9vw, 4.3rem); }
+.hero__stage { display: block; }
+.rig { border: 1px solid var(--line); background:
+	linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 40px,
+	linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 100%,
+	var(--surface); touch-action: pan-y; }
+.rig__svg { width: 100%; height: auto; max-height: min(64vh, 600px); margin-inline: auto; overflow: visible; }
+.rig__ground { stroke: var(--line-strong); stroke-width: 2; }
+.rig__cols line { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.rig__floors rect { fill: var(--ink); }
+.rig__table, .rig__damper { fill: var(--accent); stroke: var(--accent); }
+.rig__damper { stroke-width: 5; stroke-linecap: round; }
+
+/* sections sit on ruled lines */
+.section { border-top: 1px solid var(--line); }
+.statement { background: var(--surface); }
+
+/* research areas: one ruled sheet of five cells */
+.areas { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.area { flex-direction: column; align-items: flex-start; height: 100%; min-height: 10.5rem; padding: 1.4rem 1.3rem; border: 0; background: var(--bg); }
+.area h3 { font-size: 1.3rem; line-height: 1.2; }
+.area .arrow { color: var(--accent); }
+
+/* news: a log, one line each */
+.teasers { grid-template-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--line); }
+.teaser { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 5.5rem; align-items: center; gap: 0 1.5rem; padding: .9rem 0; border: 0; border-top: 1px solid var(--line); background: none; }
+.teaser--text { grid-template-columns: 9.5rem minmax(0, 1fr); }
+.teaser__photo { grid-column: 3; grid-row: 1; aspect-ratio: 1; }
+.teaser time { grid-column: 1; grid-row: 1; padding: 0; }
+.teaser p { grid-column: 2; grid-row: 1; padding: 0; }
+
+.person__photo, .lab__poster, .join__photo { border: 1px solid var(--line); }
+
+@media (hover: hover) and (pointer: fine) {
+	a.area:hover, a.teaser:hover { transform: none; background: var(--surface); }
+}
+@media (max-width: 1000px) {
+	.hero__in { grid-template-columns: minmax(0, 1fr); }
+	.areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.area { min-height: 7.5rem; }
+}
+@media (max-width: 640px) {
+	.areas { grid-template-columns: minmax(0, 1fr); }
+	.area { min-height: 0; flex-direction: row; align-items: center; }
+	.teaser { grid-template-columns: minmax(0, 1fr) 4.5rem; }
+	.teaser time { grid-column: 1; grid-row: 1; }
+	.teaser p { grid-column: 1; grid-row: 2; }
+	.teaser__photo { grid-column: 2; grid-row: 1 / span 2; }
+}

@@ -6,31 +6,34 @@ Live website: https://engineering.purdue.edu/IISL/
 
 ## Top-Level Structure
 
-The IISL pages are **generated**. Content lives in `data/` (structured records) and `site/content/` (free-form page bodies). `node site/build.mjs` writes `index.html` and `pages/*.html`. Do not edit those generated files by hand: your changes would be overwritten.
+The IISL pages are **generated**. All content lives in `data/` (structured records). `node site/build.mjs` writes `index.html` and `pages/*.html`. Do not edit those generated files by hand: your changes would be overwritten.
 
 - `data/`: website content as JSON (see "Updating content" below):
   - `data/publications/journal-articles.json`, `dissertations.json`, `masters-theses.json`, `technical-reports.json`: one record per publication, with its online link.
   - `data/publications/other.json`: papers listed only on topic pages (conference papers).
   - `data/publications/topics.json`: the topic pages (Structural Health Monitoring, MR Dampers, ...), as lists of publication ids.
-  - `data/people.json`: current and former members. `data/news.json`: news items. `data/home.json`: homepage slideshow and the number of news items shown on the homepage.
+  - `data/people.json`: current and former members. `data/news.json`: news items.
+  - `data/home.json`: homepage text, hero photos, "Join the lab" text and the lab address.
+  - `data/projects.json`: the five research pages. `data/facilities.json`: the facilities page.
+  - `data/image-manifest.json`: **generated** list of the resized photos (see "Photos" below). Do not edit it by hand.
 - `site/`: the generator (plain Node.js, no npm packages):
   - `site/build.mjs`: builds the pages. `node site/build.mjs --check` fails if a generated page is out of date.
-  - `site/config.mjs`: menus, page titles and the list of publication types.
-  - `site/content/*.html`: bodies of the free-form pages (homepage text, facilities, projects).
+  - `site/config.mjs`: menus, the list of publication types and the list of designs.
   - `site/lib/`: shared page layout, renderers and data validation.
 - `index.html`, `pages/`: **generated** IISL pages (same URLs as before). Keep `index.html` at the repository root.
 - `publications_modern/`: the "modern view" of the publications (React/Vite). It reads the same `data/publications/*.json` files.
-- `assets/`: shared legacy-site assets used by the root IISL pages:
-  - `assets/css/style.css`
-  - `assets/images/`
-  - `assets/js/`
-  - `assets/SpryAssets/`
+- `assets/`: files used by the IISL pages:
+  - `assets/site/`: the stylesheets (`base.css` plus one `design-*.css` per design) and `site.js`.
+  - `assets/fonts/`: the fonts, hosted here so that pages do not call other servers.
+  - `assets/images/`: the original photos. `assets/opt/`: **generated** resized WebP copies that the pages actually load.
   - `assets/videos/`
+  - `assets/css/`, `assets/js/`, `assets/SpryAssets/`: files of the previous design, no longer used by the pages.
 - `CPS_website/`: standalone CPS/MechWorks site. Keep this folder in place and avoid unrelated edits.
 - `MECHS/`: MECH website files.
 - `RTHS_Curriculum/`: curriculum content kept at the original IISL path because the live MECH Learning Materials page links to it directly.
 - `Publications/`: publication PDFs and related documents.
 - `bat/`: Windows helper scripts for server sync and GitHub pull/push workflows.
+- `tools/optimize-images/`: makes the resized photo copies in `assets/opt/` (see "Photos" below).
 - `tools/vpn-box/`: installer and scripts for vpn-box, the isolated Purdue VPN used to publish from off campus (see `SETUP_PROCEDURE.md`).
 - `unused/`: quarantined files that are not part of the live website.
 
@@ -77,13 +80,39 @@ Optional `"linkNote": "full text available from May 2027"` prints a short note a
 
 **Put a paper on a topic page:** add its `id` to that topic's `entries` in `data/publications/topics.json`.
 
-**People:** `data/people.json`. `current` and `former` are lists of groups (`"title"` plus `"people"`). A person is `{"name", "photo", "details": [...]}`. `photo` is a path from the site root (e.g. `assets/images/people_current/Name.jpg`). Each `details` line is a short line of text and may contain simple HTML such as `<br />` or an email link. Former members take optional `photoWidth`/`photoHeight`.
+**People:** `data/people.json`. `current` and `former` are lists of groups (`"title"` plus `"people"`). A person is `{"name", "photo", "details": [...]}`. `photo` is a path from the site root (e.g. `assets/images/people_current/Name.jpg`). Each `details` line is a short line of text and may contain simple HTML such as an email link. A person without a photo file is shown with their initials.
 
-**News:** add an item at the top of `data/news.json`: `{"date": "2026-12-06", "html": "<p><strong>...</strong></p>"}`. Image paths inside `html` are written from the site root (`assets/images/News/...`). The homepage shows the latest `latestNewsCount` items (`data/home.json`).
+**News:** add an item at the top of `data/news.json`:
 
-**Homepage slideshow:** `data/home.json` → `slideshow` (image path and alt text).
+```json
+{ "date": "2026-12-06",
+  "text": ["First paragraph.", "Second paragraph, may contain <a href=\"https://...\">a link</a>."],
+  "images": [{ "src": "assets/images/News/2026/photo.jpg", "caption": "Optional caption" }] }
+```
 
-**Menus, page titles, project pages:** `site/config.mjs` and `site/content/*.html`.
+`images` is optional. The homepage shows the latest `latestNewsCount` items (`data/home.json`).
+
+**Homepage:** `data/home.json`. `lead` is the line under the lab name, `about` the paragraph below it, `photos` the hero photos (`src` and `alt`), `involved` the "Join the lab" blocks and `visit` the address lines.
+
+**Research pages:** `data/projects.json`. Each page has `title` and `sections`; a section is `{"heading", "text": [paragraphs], "video"?}`.
+
+**Facilities page:** `data/facilities.json`: groups (`title`) of items `{"name", "image", "text": [paragraphs]}`.
+
+**Photos:** pages do not load the original photos. They load resized WebP copies from `assets/opt/`. After adding or replacing a photo under `assets/images/`, run:
+
+```powershell
+cd tools/optimize-images
+npm install          # first time only
+node optimize.mjs    # makes the missing copies and updates data/image-manifest.json
+cd ../..
+node site/build.mjs
+```
+
+Commit the new files in `assets/opt/` and `data/image-manifest.json` together with the photo. A photo that has no copies yet still works: the page then loads the original file.
+
+**Menus:** `site/config.mjs`.
+
+**Designs:** the look of the site is one stylesheet, `assets/site/design-*.css`, listed in `DESIGNS` in `site/config.mjs`. The first one in the list is the default. While `PREVIEW_SWITCHER` is `true`, every page shows a small "Design" switch at the bottom, and adding `?design=a` (or `b`, `c`) to an address opens that design directly. To settle on one design, keep only that entry in `DESIGNS`, set `PREVIEW_SWITCHER` to `false` and rebuild.
 
 ## Local Preview
 

@@ -19,3 +19,6 @@ credential*
 .env*
 *.pem
 *.key
+
+# Packages installed for the image optimizer (tools/optimize-images)
+node_modules/

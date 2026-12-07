@@ -1,168 +1,340 @@
 // Turns data records into HTML. One function per kind of content.
-import { PUBLICATION_TYPES, PROJECTS } from '../config.mjs';
-import { esc, link, linkify, sentence, rebase, url, formatDate, indent } from './html.mjs';
+// The markup is the same for every design; the look comes from assets/site/*.css.
+import { MENU, PUBLICATION_TYPES } from '../config.mjs';
+import { esc, sentence, url, rebase, formatDate, plain, truncate } from './html.mjs';
+
+const ARROW = '<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pageHref = (root, page) => (root ? page : `pages/${page}`);
+
+// ---------------------------------------------------------------- shared pieces
+
+/** Title block at the top of every inner page, with optional tabs. */
+export function pageHead({ title, lead, tabs, tabsLabel, extra }) {
+  const tabList = tabs?.length
+    ? `\n\t\t<nav class="tabs" aria-label="${esc(tabsLabel ?? title)}"><ul>${tabs.map((t) =>
+      `<li><a href="${t.href}"${t.current ? ' aria-current="page"' : ''}>${esc(t.label)}</a></li>`).join('')}</ul></nav>`
+    : '';
+  return `<header class="page-head">
+	<div class="wrap">
+		<h1>${esc(title)}</h1>${lead ? `\n\t\t<p class="page-head__lead">${lead}</p>` : ''}${tabList}${extra ?? ''}
+	</div>
+</header>`;
+}
 
 // ---------------------------------------------------------------- publications
 
-const statusNote = (e) => (e.status ? ` (${esc(e.status)})` : '');
-const when = (e) => (e.year === undefined ? esc(e.status) : esc(e.date ?? e.year));
+const cleanDetails = (d) => (d ?? '').replace(/\s*DOI:\s*\S+$/i, '').trim();
 
-/** Journal article / conference paper: Authors (Year). Title. <em>Venue</em>, details. */
-export function article(e) {
-  if (e.html) return `<p>${e.html}</p>`;
-  let s = `${esc(e.authors)} (${when(e)}). ${sentence(link(e.url, esc(e.title)))}`;
-  if (e.venue) s += ` <em>${esc(e.venue)}</em>`;
-  if (e.details) s += `${/^\d/.test(e.details) ? ',' : '.'} ${linkify(e.details)}`;
-  if (e.year !== undefined) s += statusNote(e);
-  return `<p>${sentence(s)}</p>`;
+function pubUrl(u, root) {
+  if (!u) return '';
+  if (/^\.\.\//.test(u)) return encodeURI(decodeURI(root ? u : u.slice(3)));
+  return u;
 }
 
-/** Thesis: Author (Year). Title. <em>Doctoral Dissertation</em>. Institution. */
-export function thesis(e, type) {
-  if (e.html) return `<p>${e.html}</p>`;
-  const note = e.linkNote ? ` (${esc(e.linkNote)})` : '';
-  const title = sentence(link(e.url, esc(e.title)) + note);
-  return `<p>${esc(e.author)} (${when(e)}). ${title} <em>${esc(e.label ?? type.label)}</em>. ${sentence(esc(e.institution))}</p>`;
+/** One publication as a list item. `type` is its entry in PUBLICATION_TYPES (or {kind:'article'}). */
+export function pubEntry(e, type, o) {
+  if (e.html) return `<li class="pub"><p class="pub__meta">${e.html}</p></li>`;
+  const href = pubUrl(e.url, o.root);
+  const title = href ? `<a class="link" href="${esc(href)}">${esc(e.title)}</a>` : esc(e.title);
+  let meta;
+  if (type.kind === 'thesis') {
+    meta = `${esc(e.author)}. ${esc(e.label ?? type.label)}, ${sentence(esc(e.institution))}`;
+    if (e.linkNote) meta += ` ${sentence(esc(e.linkNote.replace(/^./, (c) => c.toUpperCase())))}`;
+  } else if (type.kind === 'report') {
+    meta = `${e.number ? `<span class="pub__num">${esc(e.number.replace(/_/g, ' '))}</span> ` : ''}${sentence(esc(e.authors))}`;
+    const d = cleanDetails(e.details).replace(/https?:\/\/\S+/g, '').replace(/\s+,/g, ',').replace(/^[,.\s]+|[,\s]+$/g, '');
+    if (d) meta += ` ${sentence(esc(d))}`;
+  } else {
+    meta = sentence(esc(e.authors));
+    const d = cleanDetails(e.details);
+    if (e.venue) meta += ` ${sentence(`<em>${esc(e.venue)}</em>${d ? `${/^\d/.test(d) ? ',' : '.'} ${esc(d)}` : ''}`)}`;
+    else if (d) meta += ` ${sentence(esc(d))}`;
+  }
+  const tag = e.status ? ` <span class="tag">${esc(e.status)}</span>` : '';
+  const kind = o.showType && type.label ? ` <span class="tag tag--kind">${esc(type.label)}</span>` : '';
+  return `<li class="pub">\n\t<h3 class="pub__title">${title}${tag}${kind}</h3>\n\t<p class="pub__meta">${meta}</p>\n</li>`;
 }
 
-/** Technical report: <strong>IISL_Report_011: </strong>Authors (Year), "Title," details */
-export function report(e) {
-  if (e.html) return `<p>${e.html}</p>`;
-  const number = e.number ? `<strong>${esc(e.number)}: </strong>` : '';
-  const title = link(e.url, esc(e.title));
-  // details stay plain text: many old reports cite nees.org, which no longer exists
-  const tail = e.details ? `," ${sentence(esc(e.details))}` : '."';
-  return `<p>${number}${esc(e.authors)} (${when(e)}), "${title}${tail}</p>`;
+/** Entries grouped by year, newest first; unpublished work in its own group on top. */
+export function pubGroups(items, o) {
+  const groups = new Map();
+  for (const it of items) {
+    const key = it.entry.year ?? 'Not yet published';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(it);
+  }
+  const keys = [...groups.keys()].sort((a, b) => (typeof b === 'number' ? b : 9999) - (typeof a === 'number' ? a : 9999));
+  return keys.map((k) => `<section class="pub-group" data-group>
+<h2 class="pub-group__year">${k}</h2>
+<ol class="pub-list">
+${groups.get(k).map((it) => pubEntry(it.entry, it.type, o)).join('\n')}
+</ol>
+</section>`).join('\n');
 }
 
-export function renderEntry(entry, type) {
-  if (type.kind === 'thesis') return thesis(entry, type);
-  if (type.kind === 'report') return report(entry);
-  return article(entry);
-}
-
-// Newest first; unpublished work (no year) on top. Stable, so same-year order is kept.
-export function byNewest(list) {
-  return [...list].sort((a, b) => (b.year ?? 9999) - (a.year ?? 9999));
-}
-
-function publicationsSidebar(topics) {
-  const types = PUBLICATION_TYPES.map((t) => `<h4><a href="${t.page}">${esc(t.heading)}</a></h4>`).join('\n');
-  const topicLinks = topics.map((t) => `<h4><a href="${t.page}">${esc(t.menuTitle)}</a></h4>`).join('\n');
-  return `<div class="content_panel">
-	<div class="title">Types</div>
-${indent(types, 1)}
-	<div class="bg"></div>
-	<div class="title">Topics</div>
-${indent(topicLinks, 1)}
-	<div class="clear_space"></div>
-</div>`;
-}
-
-const MODERN_VIEW_BUTTON = `<button type="button" onclick="window.location.href=(window.location.protocol==='file:'||window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1')?'../publications_modern/dist/index.html':'../publications_modern/'" class="modern-publications-hint" aria-label="switch to modern view"><span>switch to modern view</span><svg class="modern-publications-hint-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>`;
-
-export function publicationsPage(heading, entriesHtml, topics) {
-  return `${publicationsSidebar(topics)}
-<div class="content_main">
-	${MODERN_VIEW_BUTTON}
-	<div class="title">${esc(heading)}</div>
-${indent(entriesHtml.join('\n'), 1)}
-	<div class="clear_space"></div>
-</div>`;
-}
-
-export function projectsSidebar() {
-  const links = PROJECTS.map((p) => `<h4><a href="${p.page}">${esc(p.title)}</a></h4>`).join('\n');
-  return `<div class="content_panel">
-	<div class="title">Projects</div>
-${indent(links, 1)}
-	<div class="clear_space"></div>
+export function publicationsPage({ heading, items, topics, current, counts, showType }) {
+  const tabs = PUBLICATION_TYPES.map((t) => ({ label: t.heading, href: t.page, current: t.page === current, count: counts[t.id] }));
+  const topicLinks = topics.map((t) =>
+    `<li><a href="${t.page}"${t.page === current ? ' aria-current="page"' : ''}>${esc(t.menuTitle)}</a></li>`).join('');
+  const extra = `
+		<div class="topics">
+			<h2 class="topics__label">By topic</h2>
+			<ul>${topicLinks}</ul>
+		</div>`;
+  return `${pageHead({ title: heading, tabs, tabsLabel: 'Publication types', extra })}
+<div class="wrap pubs">
+	<div class="pubs__tools">
+		<label class="search">
+			<span class="sr-only">Filter this list</span>
+			<input type="search" placeholder="Filter by title, author or year" autocomplete="off" data-filter />
+		</label>
+		<p class="pubs__count" data-filter-count aria-live="polite"></p>
+	</div>
+	<div data-filter-list>
+${pubGroups(items, { root: '../', showType })}
+	</div>
+	<p class="pubs__empty" data-filter-empty hidden>Nothing matches that filter.</p>
 </div>`;
 }
 
 // ---------------------------------------------------------------- people
 
-function photo(p, root, sized) {
-  if (!p.photo) return '&nbsp;';
-  const size = sized && p.photoWidth ? ` width="${p.photoWidth}" height="${p.photoHeight}"` : '';
-  const cls = sized ? '' : ' class="people-photo"';
-  const img = `<img${cls} src="${esc(url(root, p.photo))}" alt="${esc(p.name)}"${size} />`;
-  return p.link ? `<a href="${esc(p.link)}">${img}</a>` : img;
+function initials(name) {
+  return name.replace(/["'(].*?["')]/g, '').split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 }
 
-function personText(p, root) {
-  const details = (p.details ?? []).map((d) => `<h3>${rebase(d, root)}</h3>`).join('\n');
-  return `<h2>${esc(p.name)}</h2>${details ? '\n' + details : ''}`;
+function person(p, o) {
+  const has = o.images.exists(p.photo);
+  const picture = has
+    ? o.images.img(p.photo, { root: o.root, alt: '', sizes: o.sizes })
+    : `<span class="person__initials" aria-hidden="true">${esc(initials(p.name))}</span>`;
+  const name = p.link ? `<a class="link" href="${esc(p.link)}">${esc(p.name)}</a>` : esc(p.name);
+  const lines = (p.details ?? []).map((d) => `<p>${rebase(d, o.root).replace(/<a /g, '<a class="link" ')}</p>`).join('');
+  return `<li class="person">
+	<div class="person__photo">${picture}</div>
+	<div class="person__body"><h3>${name}</h3>${lines}</div>
+</li>`;
 }
 
-/** Current members: one person per row with a large photo. */
-export function currentPeople(groups, root) {
-  const out = [];
-  for (const g of groups) {
-    if (g.title) out.push(`<div class="title">${esc(g.title)}</div>`);
-    for (const p of g.people) {
-      out.push(`<h1>&nbsp;</h1>
-<table width="98%" border="0" align="center">
-	<tr>
-		<td width="15%" align="left" valign="middle">${photo(p, root, false)}</td>
-		<td width="85%" align="left" valign="top">
-${indent(personText(p, root), 3)}
-		</td>
-	</tr>
-</table>`);
-    }
-  }
-  return `<div class="content_all">\n${indent(out.join('\n'), 1)}\n\t<h1>&nbsp;</h1>\n</div>`;
-}
-
-/** Former members: three people per row. */
-export function formerPeople(groups, root) {
-  const out = [];
-  for (const g of groups) {
-    out.push(`<div class="title">${esc(g.title)}</div>`);
-    for (let i = 0; i < g.people.length; i += 3) {
-      const cells = [];
-      for (let j = i; j < i + 3; j++) {
-        const p = g.people[j];
-        cells.push(p
-          ? `<td width="15%" align="center" valign="middle">${photo(p, root, true)}</td>\n<td width="16%" align="left" valign="top">\n${indent(personText(p, root), 1)}\n</td>`
-          : `<td width="15%">&nbsp;</td>\n<td width="16%">&nbsp;</td>`);
-      }
-      out.push(`<h1>&nbsp;</h1>
-<table width="98%" border="0" align="center">
-	<tr>
-${indent(cells.join('\n'), 2)}
-	</tr>
-</table>`);
-    }
-    out.push('<h1>&nbsp;</h1>');
-  }
-  return `<div class="content_all">\n${indent(out.join('\n'), 1)}\n</div>`;
+export function peoplePage({ groups, which, o }) {
+  const tabs = [
+    { label: 'Current members', href: 'people.html', current: which === 'current' },
+    { label: 'Former members', href: 'people_former.html', current: which === 'former' },
+  ];
+  const sizes = which === 'current' ? '(min-width: 700px) 220px, 45vw' : '140px';
+  const body = groups.map((g, i) => `<section class="people-group${which === 'current' && i === 0 ? ' people-group--lead' : ''}">
+<h2>${esc(g.title.replace(/^Former /, ''))}</h2>
+<ul class="people people--${which}">
+${g.people.map((p) => person(p, { ...o, sizes })).join('\n')}
+</ul>
+</section>`).join('\n');
+  return `${pageHead({ title: which === 'current' ? 'People' : 'Former members', tabs, tabsLabel: 'People' })}
+<div class="wrap">
+${body}
+</div>`;
 }
 
 // ---------------------------------------------------------------- news
 
-function newsItem(n, html) {
-  return `${html}\n<p><em><strong>${formatDate(n.date)}</strong></em></p>\n<div class="bg"></div>`;
+export function newsIds(news) {
+  const seen = new Map();
+  return news.map((n) => {
+    const k = (seen.get(n.date) ?? 0) + 1;
+    seen.set(n.date, k);
+    return `n-${n.date}-${k}`;
+  });
 }
 
-export function newsPage(items, root) {
-  const body = items.map((n) => newsItem(n, rebase(n.html, root))).join('\n');
-  return `<div class="content_all">\n\t<div class="title"><strong>News</strong></div>\n${indent(body, 1)}\n</div>`;
+function newsPhotos(n, o) {
+  if (!n.images?.length) return '';
+  const figs = n.images.map((im) => {
+    const alt = im.caption ?? '';
+    const picture = o.images.img(im.src, { root: o.root, alt, sizes: '(min-width: 900px) 300px, 45vw' });
+    const cap = im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : '';
+    return `<figure><a class="zoom" href="${o.images.largest(im.src, o.root)}" data-lightbox aria-label="${esc(alt || 'Open the photo')}">${picture}</a>${cap}</figure>`;
+  }).join('');
+  return `\n\t<div class="news-item__photos${n.images.length === 1 ? ' news-item__photos--one' : ''}">${figs}</div>`;
 }
 
-/** Text-only version of the latest items for the homepage sidebar. */
-export function latestNews(items, root, count) {
-  return items.slice(0, count).map((n) => {
-    let html = n.html.replace(/<img\b[^>]*>/g, '');
-    html = html.replace(/<table\b[^>]*>(?:\s|<\/?(?:tr|td)\b[^>]*>)*<\/table>/g, ''); // tables left empty
-    return newsItem(n, rebase(html.trim(), root));
-  }).join('\n');
+export function newsPage({ news, o }) {
+  const ids = newsIds(news);
+  const years = new Map();
+  news.forEach((n, i) => {
+    const y = n.date.slice(0, 4);
+    if (!years.has(y)) years.set(y, []);
+    years.get(y).push(`<article class="news-item" id="${ids[i]}">
+	<time datetime="${n.date}">${formatDate(n.date)}</time>
+	<div class="news-item__body">${n.text.map((t) => `<p>${t.replace(/<a /g, '<a class="link" ')}</p>`).join('')}</div>${newsPhotos(n, o)}
+</article>`);
+  });
+  const body = [...years].map(([y, items]) => `<section class="news-year">
+<h2>${y}</h2>
+<div class="news-year__items">
+${items.join('\n')}
+</div>
+</section>`).join('\n');
+  return `${pageHead({ title: 'News' })}
+<div class="wrap news-archive">
+${body}
+</div>`;
+}
+
+// ---------------------------------------------------------------- facilities and projects
+
+export function facilitiesPage({ facilities, o }) {
+  const body = facilities.map((g) => `<section class="facility-group">
+<h2>${esc(g.title)}</h2>
+${g.items.map((it) => `<div class="facility">
+	${o.images.exists(it.image) ? `<div class="facility__photo">${o.images.img(it.image, { root: o.root, alt: it.name, sizes: '(min-width: 900px) 420px, 100vw' })}</div>` : ''}
+	<div class="facility__body"><h3>${esc(it.name)}</h3>${it.text.map((t) => `<p>${t.replace(/<a /g, '<a class="link" ')}</p>`).join('')}</div>
+</div>`).join('\n')}
+</section>`).join('\n');
+  return `${pageHead({ title: 'Facilities' })}
+<div class="wrap">
+${body}
+</div>`;
+}
+
+export function projectPage({ project, projects, o }) {
+  const tabs = projects.map((p) => ({ label: p.title, href: p.page, current: p.id === project.id }));
+  const body = project.sections.map((s) => `<section class="prose">
+<h2>${esc(s.heading)}</h2>
+<div class="prose__body">
+${s.text.map((t) => `<p>${t.replace(/<a /g, '<a class="link" ')}</p>`).join('\n')}${s.video ? `\n<video src="${url(o.root, s.video)}" controls preload="metadata" width="480" height="272"></video>` : ''}
+</div>
+</section>`).join('\n');
+  return `${pageHead({ title: project.title, tabs, tabsLabel: 'Research areas' })}
+<div class="wrap project">
+${body}
+</div>`;
 }
 
 // ---------------------------------------------------------------- homepage
 
-export function slideshow(images, root) {
-  const imgs = images.map((i) => `\t<img src="${esc(url(root, i.src))}" alt="${esc(i.alt ?? '')}" width="750" height="510" border="0" />`);
-  return `<div class="slider" align="center">\n<div id="slideshow">\n${imgs.join('\n')}\n</div>\n</div>`;
+// The frame on the shake table (design "Test frame"). Drawn at rest here; site.js moves it.
+function rigSvg() {
+  const floors = [280, 204, 128, 52];
+  const levels = [356, ...floors];
+  const cols = levels.slice(0, -1).map((y, i) =>
+    `<line data-col="${i}l" x1="112" y1="${y}" x2="112" y2="${levels[i + 1] + 10}" /><line data-col="${i}r" x1="248" y1="${y}" x2="248" y2="${levels[i + 1] + 10}" />`).join('');
+  const slabs = floors.map((y, i) => `<rect data-floor="${i}" x="96" y="${y}" width="168" height="10" />`).join('');
+  return `<svg class="rig__svg" viewBox="0 0 360 400" role="img" aria-label="A four-storey test frame standing on a shake table">
+	<line class="rig__ground" x1="8" y1="378" x2="352" y2="378" />
+	<g class="rig__cols">${cols}</g>
+	<line class="rig__damper" data-damper-line x1="112" y1="356" x2="248" y2="290" />
+	<g class="rig__floors">${slabs}</g>
+	<rect class="rig__table" data-table x="72" y="356" width="216" height="16" />
+</svg>`;
+}
+
+const PAUSE_ICON = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path class="i-pause" d="M3 2v8M9 2v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M3.5 2 10 6l-6.5 4z" fill="currentColor"/></svg>';
+
+function hero(d, o) {
+  const photos = d.home.photos;
+  const dots = photos.map((p, i) =>
+    `<button type="button" class="dot" data-photo="${o.images.largest(p.src, '')}" data-srcset="${o.images.srcset(p.src, '')}" data-alt="${esc(p.alt)}" aria-label="Photo ${i + 1} of ${photos.length}" aria-pressed="${i === 0}"></button>`).join('');
+  return `<section class="hero" aria-labelledby="hero-h">
+	<div class="hero__media">
+		${o.images.img(photos[0].src, { root: '', alt: photos[0].alt, sizes: 'min(100vw, 1200px)', cls: 'hero__photo' })}
+		<div class="hero__dots" role="group" aria-label="Photos">${dots}<button type="button" class="hero__pause" data-slides-pause aria-pressed="false" aria-label="Pause the slideshow">${PAUSE_ICON}</button></div>
+	</div>
+	<div class="wrap hero__in">
+		<div class="hero__copy">
+			<h1 id="hero-h" class="hero__title"><span class="ln"><span>Intelligent Infrastructure</span></span> <span class="ln"><span>Systems Laboratory</span></span></h1>
+			<p class="hero__lead rise" style="--i:0">${esc(d.home.lead)}</p>
+			<p class="hero__actions rise" style="--i:1"><a class="btn" href="pages/${MENU[0].page}">See the research</a> <a class="btn btn--quiet" href="pages/publicationjo.html">Browse publications</a></p>
+		</div>
+		<div class="hero__stage">
+			<div class="rig" data-rig>${rigSvg()}</div>
+		</div>
+	</div>
+	<div class="hero__trace">
+		<canvas data-seismo aria-hidden="true"></canvas>
+		<button type="button" class="hero__pause" data-pause aria-pressed="false" aria-label="Pause the animation">${PAUSE_ICON}</button>
+	</div>
+</section>`;
+}
+
+export function homePage(d, o) {
+  const words = d.home.about.split(/\s+/);
+  const statement = words.map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
+  const ids = newsIds(d.news);
+
+  const areas = d.projects.map((p) => `<li><a class="area card" href="pages/${p.page}">
+	<h3>${esc(p.title)}</h3>
+	${ARROW}
+</a></li>`).join('\n');
+
+  const teasers = d.news.slice(0, d.home.latestNewsCount ?? 4).map((n, i) => {
+    const im = n.images?.[0];
+    const picture = im ? `<div class="teaser__photo zoom">${o.images.img(im.src, { root: '', alt: '', sizes: '(min-width: 900px) 280px, 90vw' })}</div>` : '';
+    return `<li><a class="teaser card${im ? '' : ' teaser--text'}" href="pages/news.html#${ids[i]}">
+	${picture}<time datetime="${n.date}">${formatDate(n.date)}</time>
+	<p>${esc(truncate(plain(n.text[0]), 150))}</p>
+</a></li>`;
+  }).join('\n');
+
+  const journal = PUBLICATION_TYPES[0];
+  const recent = d.publications[journal.id].filter((e) => e.year !== undefined).sort((a, b) => b.year - a.year).slice(0, 4)
+    .map((e) => pubEntry(e, journal, { root: '' })).join('\n');
+
+  const involved = d.home.involved.map((b) => `<div class="join__block">
+	<h3>${esc(b.title)}</h3>
+	<p>${esc(b.text)}</p>
+	<ul>${b.links.map((l) => `<li><a class="link" href="${esc(l.url)}">${esc(l.label)}</a></li>`).join('')}</ul>
+</div>`).join('\n');
+  const group = d.home.photos[2] ?? d.home.photos[0];
+
+  return `${hero(d, o)}
+<section class="section statement" aria-labelledby="about-h" data-moment="words" style="--n:${words.length}">
+	<div class="wrap">
+		<h2 id="about-h" class="sr-only">About the lab</h2>
+		<p class="statement__text">${statement}</p>
+	</div>
+</section>
+<section class="section research" aria-labelledby="research-h">
+	<div class="wrap">
+		<div class="section__head"><h2 id="research-h">Research areas</h2></div>
+		<ul class="areas">
+${areas}
+		</ul>
+	</div>
+</section>
+<section class="section latest" aria-labelledby="news-h">
+	<div class="wrap">
+		<div class="section__head"><h2 id="news-h">News</h2><a class="link more" href="pages/news.html">Read all news</a></div>
+		<ul class="teasers">
+${teasers}
+		</ul>
+	</div>
+</section>
+<section class="section recent" aria-labelledby="pubs-h">
+	<div class="wrap">
+		<div class="section__head"><h2 id="pubs-h">Recent journal papers</h2><a class="link more" href="pages/publicationjo.html">Browse all journal papers</a></div>
+		<ol class="pub-list">
+${recent}
+		</ol>
+	</div>
+</section>
+<section class="section lab" aria-labelledby="lab-h">
+	<div class="wrap lab__in">
+		<div class="lab__copy">
+			<h2 id="lab-h">Facilities</h2>
+			<p class="lab__actions"><a class="btn" href="pages/facility.html">Tour the facilities</a> <a class="btn btn--quiet" href="${esc(d.home.youtube)}">Watch lab videos</a></p>
+		</div>
+		<a class="lab__poster zoom" href="pages/facility.html" aria-label="Facilities">${o.images.img(d.home.facilityPoster, { root: '', alt: 'Overview of the real-time hybrid testing facility', sizes: '(min-width: 900px) 50vw, 100vw' })}</a>
+	</div>
+</section>
+<section class="section join" aria-labelledby="join-h">
+	<div class="wrap join__in">
+		<div class="join__copy">
+			<h2 id="join-h">Join the lab</h2>
+${involved}
+		</div>
+		<div class="join__side">
+			<a class="join__photo zoom" href="pages/people.html" aria-label="People">${o.images.img(group.src, { root: '', alt: group.alt, sizes: '(min-width: 900px) 45vw, 100vw' })}</a>
+			<address>${d.home.visit.map(esc).join('<br />')}</address>
+		</div>
+	</div>
+</section>`;
 }
