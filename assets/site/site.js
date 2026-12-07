@@ -214,6 +214,118 @@
 		return () => { removeEventListener('resize', lightUp); lightUp = () => {}; };
 	}
 
+	/* the seismograph line above the research areas draws itself as it comes into view and undraws
+	   as it leaves (it follows the scroll, both ways); a pen rides the tip of the line */
+	function seismo() {
+		const box = $('[data-seis]');
+		if (!box || reduced) return null;
+		const clip = $('clipPath rect', box), pen = $('.seis__pen', box), trace = $('.seis__trace', box);
+		const pts = trace.getAttribute('d').slice(1).split('L').map((p) => p.split(' ').map(Number));
+		const W = pts[pts.length - 1][0], H = box.querySelector('svg').viewBox.baseVal.height;
+		let shown = 0, raf = 0, last = 0;
+		const frame = (now) => {
+			raf = 0;
+			const dt = last ? Math.min(64, now - last) / 1000 : 1 / 60;
+			last = now;
+			const r = box.getBoundingClientRect();
+			const want = clamp((innerHeight * 0.92 - r.top) / (innerHeight * 0.55), 0, 1);
+			shown += (want - shown) * (1 - Math.exp(-dt * 4.8));
+			if (Math.abs(want - shown) < 0.0005) shown = want;
+			clip.setAttribute('width', 2 + shown * W);
+			const at = shown * (pts.length - 1), i = Math.floor(at), a = pts[i], b = pts[Math.min(pts.length - 1, i + 1)];
+			pen.style.transform = `translate(${shown * r.width}px, ${(a[1] + (b[1] - a[1]) * (at - i)) / H * r.height}px)`;
+			pen.style.opacity = shown > 0.002 && shown < 0.995 ? 1 : 0;
+			if (shown !== want) raf = requestAnimationFrame(frame);
+			else last = 0;
+		};
+		const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+		clip.setAttribute('width', 0);
+		on(window, 'scroll', kick, { passive: true });
+		on(window, 'resize', kick);
+		kick();
+		return () => { cancelAnimationFrame(raf); clip.setAttribute('width', W + 4); };
+	}
+
+	/* news on the homepage: a row of cards that drifts slowly to the left and comes round again.
+	   It eases to a stop under the pointer or the keyboard, while paused with its button, and off
+	   screen. The mouse can drag it. On touch screens, and for visitors who ask for less motion, it
+	   stays still: a row to swipe or scroll. */
+	function newsRow() {
+		const row = $('[data-drift]'), list = $('.ncards', row ?? document), toggle = $('[data-drift-toggle]');
+		if (!row || !list) return null;
+		const SPEED = 32;   // pixels a second
+		let pos = row.scrollLeft, period = 0, raf = 0;
+		const setLeft = (x) => {
+			pos = period ? ((x % period) + period) % period : clamp(x, 0, row.scrollWidth - row.clientWidth);
+			const whole = Math.floor(pos);
+			row.scrollLeft = whole;
+			list.style.transform = period ? `translateX(${whole - pos}px)` : '';   // the part of a pixel the scroll cannot take
+		};
+		// drag with the mouse (touch screens and trackpads scroll the row themselves)
+		let drag = null, dragged = false;
+		if (finePointer) {
+			on(row, 'pointerdown', (e) => {
+				if (e.pointerType !== 'mouse' || e.button !== 0) return;
+				drag = { x: e.clientX, from: pos = row.scrollLeft + (pos % 1) };
+				dragged = false;
+			});
+			on(window, 'pointermove', (e) => {
+				if (!drag) return;
+				const dx = e.clientX - drag.x;
+				if (!dragged && Math.abs(dx) > 5) { dragged = true; row.classList.add('is-dragging'); }
+				if (dragged) setLeft(drag.from - dx);
+			});
+			on(window, 'pointerup', () => { drag = null; row.classList.remove('is-dragging'); kick(); });
+			on(row, 'click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, { capture: true });
+			on(row, 'dragstart', (e) => e.preventDefault());
+		}
+		const kick = () => { if (!raf && period) { last = 0; raf = requestAnimationFrame(frame); } };
+		if (reduced || !finePointer || !toggle) return null;
+
+		// a copy of the cards follows the originals, so the row comes round without a seam. The copy
+		// can be clicked, but the keyboard and screen readers meet each card once.
+		const originals = [...list.children];
+		if (row.scrollWidth < row.clientWidth * 1.2) return null;   // too few cards to move
+		for (const li of originals) {
+			const c = li.cloneNode(true);
+			c.setAttribute('aria-hidden', 'true');
+			for (const a of $$('a, button', c)) a.tabIndex = -1;
+			list.append(c);
+		}
+		const measure = () => { period = list.children[originals.length].offsetLeft - originals[0].offsetLeft; };
+		measure();
+		row.classList.add('is-drifting');
+		toggle.hidden = false;
+
+		let speed = 0, last = 0, set = row.scrollLeft, over = false, focused = false, paused = false, seen = true;
+		const frame = (now) => {
+			raf = 0;
+			const dt = last ? Math.min(64, now - last) / 1000 : 0;
+			last = now;
+			const target = over || focused || paused || drag || !seen ? 0 : SPEED;
+			speed += (target - speed) * Math.min(1, dt * 3.2);   // eases to a stop and back
+			if (Math.abs(row.scrollLeft - set) > 1) pos = row.scrollLeft;   // scrolled by hand
+			if (!drag) setLeft(pos + speed * dt);
+			set = row.scrollLeft;
+			if (target || speed > 0.05) raf = requestAnimationFrame(frame);
+		};
+		on(row, 'pointerenter', (e) => { if (e.pointerType === 'mouse') over = true; });
+		on(row, 'pointerleave', () => { over = false; kick(); });
+		on(row, 'focusin', () => { focused = true; });
+		on(row, 'focusout', (e) => { if (!row.contains(e.relatedTarget)) { focused = false; kick(); } });
+		on(toggle, 'click', () => {
+			paused = !paused;
+			toggle.classList.toggle('is-paused', paused);
+			$('.sr-only', toggle).textContent = paused ? 'Play the moving news' : 'Pause the moving news';
+			kick();
+		});
+		on(window, 'resize', measure);
+		const io = new IntersectionObserver(([en]) => { seen = en.isIntersecting; kick(); });
+		io.observe(row);
+		kick();
+		return () => { cancelAnimationFrame(raf); io.disconnect(); };
+	}
+
 	/* particles: a slow network of gold and white points behind page titles (tsParticles, MIT licence).
 	   Loaded once, after the page is idle; never for visitors who ask for less motion or to save data. */
 	let particlesLib = null;
@@ -470,7 +582,7 @@
 		for (const el of $$('[data-reveal].pending')) if (el.getBoundingClientRect().top < innerHeight) el.classList.remove('pending');
 	}
 
-	const features = [tabsInView, reveal, slideshow, statement, particles, pubs, people, news];
+	const features = [tabsInView, reveal, slideshow, statement, seismo, newsRow, particles, pubs, people, news];
 	let cleanups = [];
 	function mount() {
 		life = new AbortController();

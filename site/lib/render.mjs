@@ -8,6 +8,8 @@ const ARROW = '<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" ari
 const keep = (html) => html.replace(/\b(Real-[Tt]ime)\b/g, '<span class="nw">$1</span>');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const svg = (d, size = 20) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const PAUSE = '<svg class="i-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const PLAY = '<svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.6v8.8L12.4 8z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const SEARCH = '<svg class="search__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 
 // ---------------------------------------------------------------- shared pieces
@@ -373,6 +375,23 @@ function hero(d, o) {
 </section>`;
 }
 
+// A seismograph trace: quiet, a burst, then it dies away. Seeded, so every build draws the same line.
+// It sits once, above the research areas, and draws itself as it scrolls into view (site.js).
+function seismograph() {
+  const W = 1000, H = 64, N = 900;
+  let seed = 11, f1 = 0, f2 = 0;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1);
+    const env = t < 0.18 ? 0.04 : t < 0.28 ? 0.04 + (t - 0.18) / 0.1 : Math.exp(-(t - 0.28) * 5.5) + 0.04;
+    f1 += (rnd() * 2 - f1) * 0.55;
+    f2 += (f1 - f2) * 0.5;
+    pts.push(`${+(t * W).toFixed(1)} ${+(H / 2 - env * f2 * H * 1.15).toFixed(1)}`);
+  }
+  return `<div class="seis" data-seis aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" focusable="false"><defs><clipPath id="seis-clip"><rect x="-2" y="-${H}" width="${W + 4}" height="${H * 3}"/></clipPath></defs><path class="seis__base" d="M0 ${H / 2}H${W}"/><path class="seis__trace" clip-path="url(#seis-clip)" d="M${pts.join('L')}"/></svg><i class="seis__pen"></i></div>`;
+}
+
 // Research areas: an index in two columns. Each area: number, name, a photograph or figure that
 // shows the work, and its projects.
 function researchAreas(d, o) {
@@ -389,6 +408,7 @@ function researchAreas(d, o) {
   }).join('\n');
   return `<section class="section research" id="research" aria-labelledby="research-h">
 	<div class="wrap">
+		${seismograph()}
 		<div class="section__head" data-reveal><h2 id="research-h">Research areas</h2></div>
 		<ul class="areas">
 ${items}
@@ -397,15 +417,16 @@ ${items}
 </section>`;
 }
 
-// A news card on the homepage: photo (or a placeholder), category, headline, date.
-function newsCard(n, id, k, o) {
+// A news card on the homepage: photo (or a placeholder), category, headline, date. The cards sit in
+// one row that drifts slowly to the left (site.js); without that it is a row to scroll or swipe.
+function newsCard(n, id, o) {
   const im = n.images?.[0];
   const size = im ? o.images.size(im.src) : null;
   const portrait = size && size[1] > size[0] * 0.9;
   const media = im
-    ? o.images.img(im.src, { root: '', alt: '', sizes: '(max-width: 640px) 92vw, (min-width: 1000px) 300px, 45vw', cls: portrait ? 'is-portrait' : '' })
+    ? o.images.img(im.src, { root: '', alt: '', sizes: '(max-width: 640px) 80vw, 300px', cls: portrait ? 'is-portrait' : '' })
     : `<span class="ncard__ph">${o.images.img('logo.png', { root: '', alt: '', sizes: '120px' })}</span>`;
-  return `<li data-reveal style="--d:${k}"><a class="ncard" href="pages/news.html#${id}">
+  return `<li><a class="ncard" href="pages/news.html#${id}">
 	<span class="ncard__media">${media}</span>
 	<span class="ncard__body"><span class="ncard__cat">${esc(n.category)}</span><span class="ncard__title">${keep(esc(n.title))}</span><time datetime="${n.date}">${formatDate(n.date)}</time></span>
 </a></li>`;
@@ -420,8 +441,8 @@ export function homePage(d, o) {
   const ids = newsIds(d.news);
 
   const seenDates = new Set();
-  const latest = d.news.map((n, i) => ({ n, i })).filter(({ n }) => !seenDates.has(n.date) && seenDates.add(n.date)).slice(0, d.home.latestNewsCount ?? 4);
-  const cards = latest.map(({ n, i }, k) => newsCard(n, ids[i], k, o)).join('\n');
+  const latest = d.news.map((n, i) => ({ n, i })).filter(({ n }) => !seenDates.has(n.date) && seenDates.add(n.date)).slice(0, d.home.latestNewsCount ?? 10);
+  const cards = latest.map(({ n, i }) => newsCard(n, ids[i], o)).join('\n');
 
   const journal = PUBLICATION_TYPES[0];
   const recent = d.publications[journal.id].filter((e) => e.year !== undefined).sort((a, b) => b.year - a.year).slice(0, 4)
@@ -452,7 +473,9 @@ export function homePage(d, o) {
 ${researchAreas(d, o)}
 <section class="section latest" aria-labelledby="news-h">
 	<div class="wrap">
-		<div class="section__head" data-reveal><h2 id="news-h">News</h2><a class="more" href="pages/news.html">All news ${ARROW}</a></div>
+		<div class="section__head" data-reveal><h2 id="news-h">News</h2><p class="section__links"><button type="button" class="drift-toggle" data-drift-toggle hidden><span class="sr-only">Pause the moving news</span>${PAUSE}${PLAY}</button><a class="more" href="pages/news.html">All news ${ARROW}</a></p></div>
+	</div>
+	<div class="nrow" data-drift data-reveal>
 		<ul class="ncards">
 ${cards}
 		</ul>
