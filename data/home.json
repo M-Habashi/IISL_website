@@ -1,0 +1,41 @@
+{
+  "latestNewsCount": 10,
+  "slideshow": [
+    {
+      "src": "assets/images/homepage/MSSC_2025_Purdue.jpg",
+      "alt": "Midwest Smart Structures Colloquium 2025 at Purdue"
+    },
+    {
+      "src": "assets/images/homepage/Colloquim.jpg",
+      "alt": "IISL members at a colloquium"
+    },
+    {
+      "src": "assets/images/homepage/IISL_Team_in_2023.jpg",
+      "alt": "The IISL team in 2023"
+    },
+    {
+      "src": "assets/images/homepage/Farewell%20Party%20for%20Alana%20and%20Ingrid.jpg",
+      "alt": "Farewell party for Alana and Ingrid"
+    },
+    {
+      "src": "assets/images/homepage/EMI%202022_resize.jpg",
+      "alt": "IISL at the EMI 2022 conference"
+    },
+    {
+      "src": "assets/images/homepage/Happy_Hollow_2021_Summer.jpg",
+      "alt": "IISL summer 2021 gathering at Happy Hollow"
+    },
+    {
+      "src": "assets/images/homepage/ID_Truss.jpg",
+      "alt": "Highway sign truss test structure"
+    },
+    {
+      "src": "assets/images/homepage/IISL_Team.jpg",
+      "alt": "The IISL team"
+    },
+    {
+      "src": "assets/images/homepage/GabyGrad1.png",
+      "alt": "Graduation celebration"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "id": "2023-nayak-surrogate-models-for-seismic-response-of-structures",
+    "author": "Nayak, S.",
+    "year": 2023,
+    "title": "Surrogate Models For Seismic Response of Structures",
+    "url": "../Publications/MS theses/Sanjay_Nayak.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2023-pritchard-a-simulation-based-study-of-operational-vulnerabilities",
+    "author": "Pritchard, K.",
+    "year": 2023,
+    "title": "A Simulation-based Study of Operational Vulnerabilities and Contingency Planning For Smart Extraterrestrial Habitats",
+    "url": "../Publications/MS theses/Kenny_Pritchard.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2023-wogen-automated-bridge-inspection-image-localization-and-retrieval",
+    "author": "Wogen, B.",
+    "year": 2023,
+    "title": "Automated Bridge Inspection Image Localization and Retrieval Based on GPS-Refined Similarity Learning",
+    "url": "../Publications/MS theses/Benjamin_Wogen.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2022-patino-development-and-implementation-of-a-testing-facility",
+    "author": "Patino, E.",
+    "year": 2022,
+    "title": "Development and Implementation of A Testing Facility for Real-time Hybrid Simulation with A Nonlinear Specimen",
+    "url": "../Publications/MS theses/Edwin_Patino.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2022-criner-predictive-analytics-for-holistic-lifecycle-modeling-of",
+    "author": "Criner, N.",
+    "year": 2022,
+    "title": "Predictive Analytics for Holistic Lifecycle Modeling of Concrete Bridge Decks with Construction Defects",
+    "url": "../Publications/MS theses/Nichole_Criner.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2022-kwannandar-detecting-unstructured-text-in-structural-drawings-using",
+    "author": "Kwannandar, J.",
+    "year": 2022,
+    "title": "Detecting Unstructured Text in Structural Drawings Using Machine Vision",
+    "url": "../Publications/MS theses/Jean_Kwannandar.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2021-sharma-stochastic-model-generation-and-selection-for-device",
+    "author": "Sharma, S.",
+    "year": 2021,
+    "title": "Stochastic Model Generation and Selection for Device Emulating Structural Material Nonlinearity",
+    "url": "../Publications/MS theses/Sunny_Sharma.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2020-bonthron-a-simplified-sesimic-assessment-procedure-for-bridges",
+    "author": "Bonthron, L.S.",
+    "year": 2020,
+    "title": "A Simplified Sesimic Assessment Procedure for Bridges in Indiana",
+    "url": "../Publications/MS theses/Leslie_Bonthron.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2020-beck-robust-seismic-vulnerability-assessment-procedure-for-improvement",
+    "author": "Beck, C.",
+    "year": 2020,
+    "title": "Robust Seismic Vulnerability Assessment Procedure for Improvement of Bridge Network Performance",
+    "url": "../Publications/MS theses/Corey_Beck.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2019-mahmud-f-simplified-assessment-procedure-to-determine-the",
+    "author": "Mahmud F.",
+    "year": 2019,
+    "title": "Simplified Assessment Procedure to Determine the Seismic Vulnerability of Reinforced Concrete Bridges in Indiana",
+    "url": "../Publications/MS theses/Farida_Mahmud.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2016-binarandi-artificial-neural-networks-for-wireless-structural-control",
+    "author": "Binarandi, G.",
+    "year": 2016,
+    "title": "Artificial neural networks for wireless structural control",
+    "url": "../Publications/MS theses/Ghazi Binarandi.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2014-silva-development-numerical-demonstration-and-experimental-verification-of",
+    "author": "Silva, C.E.",
+    "year": 2014,
+    "title": "Development, Numerical Demonstration and Experimental Verification of a Method for Model Updating of Boundary Conditions",
+    "url": "../Publications/MS theses/Christian Eduardo Silva.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2012-krishnan-establishing-a-baseline-damage-index-for-reliable",
+    "author": "Krishnan, S.S.",
+    "year": 2012,
+    "title": "Establishing a Baseline Damage Index for Reliable Damage Detection: Full Scale Validation",
+    "url": "../Publications/MS theses/Sriram Krishnan.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2012-hu-h-response-control-of-seismically-excited-buildings",
+    "author": "Hu. H.",
+    "year": 2012,
+    "title": "Response Control of Seismically Excited Buildings: Application of Viscous Damping and Negative Stiffness Control Algorithm",
+    "url": "../Publications/MS theses/Huan Hu.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2008-barnawi-seismic-fragility-relationships-for-civil-structures-retrofitted",
+    "author": "Barnawi, W.T.",
+    "year": 2008,
+    "title": "Seismic Fragility Relationships For Civil Structures Retrofitted With Semi-Active Devices",
+    "url": "https://engineering.purdue.edu/IISL/Publications/MS%20theses/Waleed%20T%20Barnawi.pdf",
+    "institution": "Washington University, St. Louis, MO"
+  },
+  {
+    "id": "2008-castaneda-n-e-in-situ-wireless-sensing-for",
+    "author": "Castaneda N.E.",
+    "year": 2008,
+    "title": "In Situ Wireless Sensing For Distributed Structural Health Monitoring",
+    "url": "https://engineering.purdue.edu/IISL/Publications/MS%20theses/Nestor%20Castaneda.pdf",
+    "institution": "Washington University, St. Louis, MO"
+  },
+  {
+    "id": "2007-taylor-the-development-of-fragility-relationships-for-controlled",
+    "author": "Taylor, E.D.",
+    "year": 2007,
+    "title": "The Development of Fragility Relationships for Controlled Structures",
+    "url": "https://engineering.purdue.edu/IISL/Publications/MS theses/Ellen Taylor.pdf",
+    "institution": "Washington University, St. Louis, MO"
+  },
+  {
+    "id": "2006-clayton-frequency-correlation-based-structural-health-monitoring-with",
+    "author": "Clayton, E.H.",
+    "year": 2006,
+    "title": "Frequency Correlation-Based Structural Health Monitoring with Smart Wireless Sensors",
+    "url": "https://engineering.purdue.edu/IISL/Publications/MS%20theses/Erik%20Clayton.pdf",
+    "institution": "Washington University, St. Louis, MO"
+  },
+  {
+    "id": "2004-williams-fault-tolerant-design-for-smart-damping-systems",
+    "author": "Williams, S.",
+    "year": 2004,
+    "title": "Fault Tolerant Design for Smart Damping Systems",
+    "url": "https://engineering.purdue.edu/IISL/Publications/MS%20theses/Steven%20Williams.pdf",
+    "institution": "Washington University, St. Louis, MO"
+  },
+  {
+    "id": "2003-giraldo-control-of-a-moving-oscillator-on-an",
+    "author": "Giraldo, D.",
+    "year": 2003,
+    "title": "Control of a Moving Oscillator on an Elastic Continuum",
+    "url": "https://engineering.purdue.edu/IISL/Publications/MS theses/Diego Giraldo.pdf",
+    "institution": "Washington University, St. Louis, MO"
+  },
+  {
+    "id": "2001-hyun-development-of-a-smart-damping-system-for",
+    "author": "Hyun, S.",
+    "year": 2001,
+    "title": "Development of a Smart Damping System for Aircraft Avionics",
+    "url": "https://engineering.purdue.edu/IISL/Publications/MS theses/Suzy Hyun.PDF",
+    "institution": "Washington University, St. Louis, MO"
+  },
+  {
+    "id": "2001-caicedo-two-structural-health-monitoring-strategies-based-on",
+    "author": "Caicedo, J.M.",
+    "year": 2001,
+    "title": "Two Structural Health Monitoring Strategies Based on Global Acceleration Responses: Development, Implementation, Verification",
+    "url": "https://engineering.purdue.edu/IISL/Publications/MS theses/Juan Caicedo.pdf",
+    "institution": "Washington University, St. Louis, MO"
+  },
+  {
+    "id": "1999-jansen-response-modification-of-buildings-and-bridges-comparative",
+    "author": "Jansen, L.",
+    "year": 1999,
+    "title": "Response Modification of Buildings and Bridges: Comparative Studies in Seismic Control",
+    "url": "https://engineering.purdue.edu/IISL/Publications/MS%20theses/Laura%20Jansen.pdf",
+    "institution": "Washington University, St. Louis, MO"
+  }
+]

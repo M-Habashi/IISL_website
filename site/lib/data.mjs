@@ -1,0 +1,91 @@
+// Loads everything in data/ and checks it, so mistakes fail the build with a clear message
+// instead of showing up as a broken page.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { PUBLICATION_TYPES, OTHER_PUBLICATIONS_FILE, PUBLICATION_STATUSES } from '../config.mjs';
+
+function readJson(path) {
+  try {
+    return JSON.parse(readFileSync(path, 'utf8'));
+  } catch (err) {
+    throw new Error(`${path}: ${err.message}`);
+  }
+}
+
+class Problems {
+  list = [];
+  add(where, msg) { this.list.push(`${where}: ${msg}`); }
+  throwIfAny() {
+    if (this.list.length) throw new Error(`Data problems found:\n  - ${this.list.join('\n  - ')}`);
+  }
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const isYear = (y) => Number.isInteger(y) && y > 1900 && y < 2100;
+
+function checkPublication(e, where, kind, ids, problems) {
+  const at = `${where} [${e.id ?? '?'}]`;
+  if (!e.id || !/^[a-z0-9-]+$/.test(e.id)) problems.add(at, 'needs an "id" made of lowercase letters, digits and dashes');
+  else if (ids.has(e.id)) problems.add(at, `duplicate id (also in ${ids.get(e.id)})`);
+  else ids.set(e.id, where);
+  if (e.status !== undefined && !PUBLICATION_STATUSES.includes(e.status)) {
+    problems.add(at, `"status" must be one of: ${PUBLICATION_STATUSES.join(', ')}`);
+  }
+  if (e.year === undefined && !e.status) problems.add(at, 'needs a "year" (or a "status" for unpublished work)');
+  if (e.year !== undefined && !isYear(e.year)) problems.add(at, '"year" must be a number like 2026');
+  if (e.html !== undefined) return; // legacy free-form entry
+  if (!e.title) problems.add(at, 'needs a "title"');
+  if (kind === 'thesis' && !e.author) problems.add(at, 'needs an "author"');
+  if (kind !== 'thesis' && !e.authors) problems.add(at, 'needs "authors"');
+  if (e.url && !/^(https?:\/\/|\.\.\/|[A-Za-z])/.test(e.url)) problems.add(at, `odd "url": ${e.url}`);
+}
+
+export function loadData(root) {
+  const dataDir = join(root, 'data');
+  const problems = new Problems();
+  const ids = new Map();
+
+  const publications = {};
+  for (const type of PUBLICATION_TYPES) {
+    const file = join('data', 'publications', type.file);
+    const list = readJson(join(root, file));
+    if (!Array.isArray(list)) problems.add(file, 'must contain a JSON array');
+    else list.forEach((e) => checkPublication(e, file, type.kind, ids, problems));
+    publications[type.id] = list;
+  }
+  const otherFile = join('data', 'publications', OTHER_PUBLICATIONS_FILE);
+  const other = readJson(join(root, otherFile));
+  other.forEach((e) => checkPublication(e, otherFile, 'article', ids, problems));
+
+  const byId = new Map();
+  for (const [typeId, list] of Object.entries(publications)) {
+    const type = PUBLICATION_TYPES.find((t) => t.id === typeId);
+    for (const e of list) byId.set(e.id, { entry: e, type });
+  }
+  for (const e of other) byId.set(e.id, { entry: e, type: { kind: 'article' } });
+
+  const topicsFile = join('data', 'publications', 'topics.json');
+  const topics = readJson(join(root, topicsFile));
+  for (const t of topics) {
+    for (const key of ['id', 'page', 'title', 'menuTitle']) if (!t[key]) problems.add(`${topicsFile} [${t.id}]`, `needs "${key}"`);
+    for (const ref of t.entries ?? []) if (!byId.has(ref)) problems.add(`${topicsFile} [${t.id}]`, `unknown publication id "${ref}"`);
+  }
+
+  const people = readJson(join(dataDir, 'people.json'));
+  for (const section of ['current', 'former']) {
+    for (const g of people[section] ?? []) {
+      for (const p of g.people ?? []) if (!p.name) problems.add(`data/people.json [${section} / ${g.title}]`, 'a person needs a "name"');
+    }
+  }
+
+  const news = readJson(join(dataDir, 'news.json'));
+  news.forEach((n, i) => {
+    if (!ISO_DATE.test(n.date ?? '')) problems.add(`data/news.json [item ${i + 1}]`, '"date" must look like 2026-12-06');
+    if (!n.html) problems.add(`data/news.json [item ${i + 1}]`, 'needs "html"');
+  });
+
+  const home = readJson(join(dataDir, 'home.json'));
+
+  problems.throwIfAny();
+  return { publications, other, byId, topics, people, news, home };
+}

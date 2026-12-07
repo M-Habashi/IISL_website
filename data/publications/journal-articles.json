@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "2026-zhang-managing-delay-induced-challenges-in-remote-monitoring",
+    "authors": "Zhang, Z., Manikkan, S., Krishnan, M., Azimi, M., Vaccino, L., Wang, J., Xue, C., Dyke, S. J., Bilionis, I., Han, S., & Parsons, P.",
+    "year": 2026,
+    "title": "Managing delay-induced challenges in remote monitoring of uncrewed space habitats: The impact of forecasting telemetry visualizations",
+    "url": "https://doi.org/10.1016/j.actaastro.2025.12.036",
+    "venue": "Acta Astronautica",
+    "details": "241, 1-18."
+  },
+  {
+    "id": "2026-mount-lunar-landing-and-launching-pad-design-considerations",
+    "authors": "Mount, E., Hollister, M., McNichol, C., Dyke, S. J., Ramirez, J. A., Sharma, A., & Bobet, A.",
+    "year": 2026,
+    "title": "Lunar landing and launching pad design considerations using ISRU materials",
+    "url": "https://doi.org/10.1016/j.actaastro.2025.11.071",
+    "venue": "Acta Astronautica",
+    "details": "240, 165-182."
+  },
+  {
+    "id": "2026-huang-investigating-consistency-among-bridge-inspectors-using-simulated",
+    "authors": "Huang, Y.-T., Fernandez Vasquez, L. D., Sankar, N. V., Jahanshahi, M. R., Dyke, S. J., Marino, A. P., & Rearick, A.",
+    "year": 2026,
+    "title": "Investigating consistency among bridge inspectors using simulated virtual reality testbeds",
+    "url": "https://doi.org/10.1061/JBENF2.BEENG-7583",
+    "venue": "Journal of Bridge Engineering",
+    "details": "31(2), 04025102."
+  },
+  {
+    "id": "2026-wang-unsupervised-anomaly-detection-based-on-deep-autoencoders",
+    "authors": "Wang, Z., Khokhar, S. A., Jahanshahi, M. R., Fu, Y., Bilionis, I., Maghareh, A., & Dyke, S. J.",
+    "year": 2026,
+    "title": "Unsupervised anomaly detection based on deep autoencoders, information fusion, and active sensing",
+    "url": "https://doi.org/10.1177/14759217251410304",
+    "venue": "Structural Health Monitoring",
+    "details": "14759217251410304."
+  },
+  {
+    "id": "2025-silva-development-of-a-cyber-physical-testbed-for",
+    "authors": "Silva, C. E., Montoya, H., Dyke, S. J., Rhee, S., Mirfarah, M., Salmeron, M., Park, H., Chu, Z., Ma, J., Rajasekharan Pillai, M. K., Whitaker, D. R., & Ziviani, D.",
+    "year": 2025,
+    "title": "Development of a cyber-physical testbed for smart and resilient space habitats",
+    "url": "https://doi.org/10.1061/AOMJAH.AOENG-0061",
+    "venue": "ASCE OPEN: Multidisciplinary Journal of Civil Engineering",
+    "details": "3(1), 04025007."
+  },
+  {
+    "id": "2025-montoya-experimental-validation-of-thermomechanical-cyber-physical-testing",
+    "authors": "Montoya, H., Salmeron, M., Silva, C. E., Mirfarah, M., & Dyke, S. J.",
+    "year": 2025,
+    "title": "Experimental validation of thermomechanical cyber-physical testing for the assessment of lunar habitats",
+    "url": "https://doi.org/10.1016/j.actaastro.2025.04.053",
+    "venue": "Acta Astronautica",
+    "details": "234, 644-659."
+  },
+  {
+    "id": "2025-salmeron-real-time-hybrid-simulation-for-degradation-assessment",
+    "authors": "Salmeron, M., Montoya, H., Patino, E., Madera Sierra, I. E., & Dyke, S. J.",
+    "year": 2025,
+    "title": "Real-time hybrid simulation for degradation assessment: Conceptual framework and illustrative example",
+    "url": "https://doi.org/10.1061/JENMDT.EMENG-8390",
+    "venue": "Journal of Engineering Mechanics",
+    "details": "151(8), 04025037."
+  },
+  {
+    "id": "2025-dyke-introduction-to-the-resilient-and-smart-extraterrestrial",
+    "authors": "Dyke, S. J., Azimi, M., Montoya, A., Ziviani, D., Bazzi, A., & Braun, B.",
+    "year": 2025,
+    "title": "Introduction to the Resilient and Smart Extraterrestrial Habitats Virtual Collection",
+    "url": "https://doi.org/10.2514/1.J065398",
+    "venue": "AIAA Journal",
+    "details": "63(4), 1209-1210."
+  },
+  {
+    "id": "2025-liu-computational-framework-for-assessing-mission-outcomes-with",
+    "authors": "Liu, X., Behjat, A., Dyke, S. J., Whitaker, D., Ramirez, J., & Bilionis, I.",
+    "year": 2025,
+    "title": "Computational framework for assessing mission outcomes with humans and robots",
+    "url": "https://doi.org/10.2514/1.J063846",
+    "venue": "AIAA Journal",
+    "details": "63(4), 1596-1614."
+  },
+  {
+    "id": "2025-mirfarah-estimation-of-pressure-leakage-severity-for-space",
+    "authors": "Mirfarah, M., Lund, A., & Dyke, S. J.",
+    "year": 2025,
+    "title": "Estimation of pressure leakage severity for space habitats using extended Kalman filter",
+    "url": "https://doi.org/10.2514/1.J063825",
+    "venue": "AIAA Journal",
+    "details": "63(4), 1615-1628."
+  },
+  {
+    "id": "2025-vaccino-exploring-contingency-responses-to-disruptive-events-during",
+    "authors": "Vaccino, L., Azimi, M., Dyke, S. J., & Whitaker, D.",
+    "year": 2025,
+    "title": "Exploring contingency responses to disruptive events during transitions in deep space missions",
+    "url": "https://doi.org/10.2514/1.J063844",
+    "venue": "AIAA Journal",
+    "details": "63(4), 1629-1641."
+  },
+  {
+    "id": "2025-lemos-micolta-assessment-of-the-mechanical-properties-of",
+    "authors": "Lemos-Micolta, E. D., Velasco-Cuervo, I. C., Madera-Sierra, I. E., Rojas-Manzano, M. A., Cundumi, O., Patino, E., Salmeron-Becerra, M., Lopez-Arias, M., Dyke, S. J., & Velay-Lizancos, M.",
+    "year": 2025,
+    "title": "Assessment of the mechanical properties of low-cost seismic isolators exposed to environmental conditions",
+    "url": "https://doi.org/10.3390/app15073467",
+    "venue": "Applied Sciences",
+    "details": "15(7), 3467."
+  },
+  {
+    "id": "2025-fu-effective-structural-impact-detection-and-localization-using",
+    "authors": "Fu, Y., Wang, Z., Maghareh, A., Dyke, S. J., Jahanshahi, M. R., Shahriar, A., & Zhang, F.",
+    "year": 2025,
+    "title": "Effective structural impact detection and localization using convolutional neural network and Bayesian information fusion with limited sensors",
+    "url": "https://doi.org/10.1016/j.ymssp.2024.112074",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "224, 112074."
+  },
+  {
+    "id": "2025-azimi-habsim-a-modular-coupled-virtual-testbed-for",
+    "authors": "Azimi, M., Lund, A., Fu, Y., Montoya, H., Vaccino, L., Krishnan, R. M., Rhee, S., Chebbo, L., Shahriar, A., Wang, Z., Maghareh, A., & Dyke, S. J.",
+    "year": 2025,
+    "title": "HabSim: A modular-coupled virtual testbed for simulating extraterrestrial habitat systems",
+    "url": "https://doi.org/10.2514/1.J063845",
+    "venue": "AIAA Journal",
+    "details": "63(2), 376-388."
+  },
+  {
+    "id": "2025-krishnan-habsim-hms-a-systems-testbed-to-investigate",
+    "authors": "Krishnan, R. M., Zhang, Z., Hao, K., Manikkan, S., Parsons, P., Dyke, S. J., Bilionis, I., Wang, J., Xue, C., Han, S., & Azimi, M.",
+    "year": 2025,
+    "title": "HabSim-HMS: A systems testbed to investigate situational awareness for extraterrestrial habitation",
+    "url": "https://doi.org/10.2514/1.J064693",
+    "venue": "AIAA Journal",
+    "details": "63(2), 389-403."
+  },
+  {
+    "id": "2024-fermandois-editorial-experimental-benchmark-control-problem-on-multi",
+    "authors": "Fermandois, G., Gutierrez Soto, M., Song, W., Wang, T., & Dyke, S. J.",
+    "year": 2024,
+    "title": "Editorial: Experimental benchmark control problem on multi-axial real-time hybrid simulation",
+    "url": "https://doi.org/10.3389/fbuil.2024.1540293",
+    "venue": "Frontiers in Built Environment",
+    "details": "10, 1540293."
+  },
+  {
+    "id": "2024-salmeron-real-time-temperature-field-state-observer-and",
+    "authors": "Salmeron, M., Montoya, H., Silva, C. E., & Dyke, S. J.",
+    "year": 2024,
+    "title": "Real-time temperature field state observer and digital replica to support cyber-physical testing",
+    "url": "https://doi.org/10.1007/s40799-024-00765-2",
+    "venue": "Experimental Techniques",
+    "details": ""
+  },
+  {
+    "id": "2024-han-transfer-ae-a-novel-autoencoder-based-impact",
+    "authors": "Han, C., Wang, Z., Fu, Y., Dyke, S. J., & Shahriar, A.",
+    "year": 2024,
+    "title": "Transfer-AE: A novel autoencoder-based impact detection model for structural digital twin",
+    "url": "https://doi.org/10.1016/j.asoc.2024.112174",
+    "venue": "Applied Soft Computing",
+    "details": "166, 112174."
+  },
+  {
+    "id": "2024-meza-munoz-development-of-a-matrix-for-seismic",
+    "authors": "Meza-Munoz, A. O., Rivas-Ordonez, F. S., Madera-Sierra, I. E., Rojas-Manzano, M. A., Patino-Reyes, E. D., Salmeron-Becerra, M. I., & Dyke, S. J.",
+    "year": 2024,
+    "title": "Development of a matrix for seismic isolators using recycled rubber from vehicle tires",
+    "url": "https://doi.org/10.3390/polym16212977",
+    "venue": "Polymers",
+    "details": "16(21), 2977."
+  },
+  {
+    "id": "2024-wang-sensor-fault-detection-in-smart-extraterrestrial-habitats",
+    "authors": "Wang, Z., Jahanshahi, M. R., Azimi, M., & Dyke, S. J.",
+    "year": 2024,
+    "title": "Sensor fault detection in smart extraterrestrial habitats using unsupervised learning",
+    "url": "https://doi.org/10.2514/1.J063815",
+    "venue": "AIAA Journal",
+    "details": "62(9), 3225-3243."
+  },
+  {
+    "id": "2024-salmeron-mechanistic-modeling-of-construction-defects-in-concrete",
+    "authors": "Salmeron, M., Criner, N. M., Zhang, X., Dyke, S. J., Ramirez, J. A., Wogen, B. E., & Rearick, A.",
+    "year": 2024,
+    "title": "Mechanistic modeling of construction defects in concrete decks subject to corrosion-induced deterioration",
+    "url": "https://doi.org/10.1061/JBENF2.BEENG-6636",
+    "venue": "Journal of Bridge Engineering",
+    "details": "29(9), 04024068. Selected as Editor's Choice for September 2024."
+  },
+  {
+    "id": "2024-montoya-thermal-actuator-identification-and-control-for-thermomechanical",
+    "authors": "Montoya, H., Salmeron, M., Silva, C. E., & Dyke, S. J.",
+    "year": 2024,
+    "title": "Thermal actuator identification and control for thermomechanical real-time cyber-physical testing",
+    "url": "https://doi.org/10.1061/JENMDT.EMENG-7637",
+    "venue": "Journal of Engineering Mechanics",
+    "details": "150(9), 04024066."
+  },
+  {
+    "id": "2024-iturburu-building-pose-detection-for-the-characterization-of",
+    "authors": "Iturburu, L., Liu, X., Zhang, X., Wogen, B. E., Villamizar, J. N., Dyke, S. J., Ramirez, J., Choi, J. B., Valencia, G., & Alcocer, S. M.",
+    "year": 2024,
+    "title": "Building pose detection for the characterization of reinforced concrete buildings",
+    "url": "https://doi.org/10.1002/tal.2120",
+    "venue": "The Structural Design of Tall and Special Buildings",
+    "details": "33(13), e2120."
+  },
+  {
+    "id": "2024-behjat-a-computational-framework-for-making-early-design",
+    "authors": "Behjat, A., Liu, X., Forero, O., Ibrahimov, R., Dyke, S. J., Bilionis, I., Ramirez, J., & Whitaker, D.",
+    "year": 2024,
+    "title": "A computational framework for making early design decisions in deep space habitats",
+    "url": "https://doi.org/10.1016/j.advengsoft.2024.103690",
+    "venue": "Advances in Engineering Software",
+    "details": "195, 103690."
+  },
+  {
+    "id": "2024-forero-framework-for-seismic-vulnerability-assessment-of-nonstructural",
+    "authors": "Forero, O. D., Ramirez, J. A., & Dyke, S. J.",
+    "year": 2024,
+    "title": "Framework for seismic vulnerability assessment of nonstructural elements inside an inflatable lunar habitat",
+    "url": "https://doi.org/10.2514/1.J063767",
+    "venue": "AIAA Journal",
+    "details": "62(8), 2955-2966."
+  },
+  {
+    "id": "2024-rivas-ordonez-alternatives-for-enhancing-mechanical-properties-of",
+    "authors": "Rivas-Ordonez, F. S., Meza-Munoz, A. O., Madera-Sierra, I. E., Rojas-Manzano, M. A., Patino, E. D., Salmeron-Becerra, M. I., & Dyke, S. J.",
+    "year": 2024,
+    "title": "Alternatives for enhancing mechanical properties of recycled rubber seismic isolators",
+    "url": "https://doi.org/10.3390/polym16162258",
+    "venue": "Polymers",
+    "details": "16(16), 2258."
+  },
+  {
+    "id": "2024-dyke-establishing-standards-for-lunar-in-situ-resource",
+    "authors": "Dyke, S. J., Sharma, A., Mount, E. M., Bobet, A., & Ramirez, J. A.",
+    "year": 2024,
+    "title": "Establishing standards for lunar in situ resource utilization structural materials",
+    "url": "https://doi.org/10.2514/1.J063816",
+    "venue": "AIAA Journal",
+    "details": "62(7), 2414-2423."
+  },
+  {
+    "id": "2024-majlesi-influence-of-ductility-on-the-performance-of",
+    "authors": "Majlesi, A., Behjat, A., Shahriar, A., Khodadadi Koodiani, H., Dyke, S. J., Ramirez, J., & Montoya, A.",
+    "year": 2024,
+    "title": "Influence of ductility on the performance of lunar habitat structures under recurrent disturbances",
+    "url": "https://doi.org/10.2514/1.J063698",
+    "venue": "AIAA Journal",
+    "details": "62(6), 2356-2369."
+  },
+  {
+    "id": "2024-zhao-generality-of-nonparametric-nonlinearity-identification-approach-with",
+    "authors": "Zhao, Y., Xu, B., Deng, B., & Dyke, S. J.",
+    "year": 2024,
+    "title": "Generality of nonparametric nonlinearity identification approach with improved extended Kalman filter using different polynomial models",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0263224124001192",
+    "venue": "Measurement",
+    "details": "227, 114235."
+  },
+  {
+    "id": "2024-wogen-automated-bridge-inspection-image-retrieval-based-on",
+    "authors": "Wogen, B. E., Choi, J., Zhang, X., Liu, X., Iturburu, L., & Dyke, S. J.",
+    "year": 2024,
+    "title": "Automated bridge inspection image retrieval based on deep similarity learning and GPS",
+    "url": "https://doi.org/10.1061/JSENDH.STENG-12639",
+    "venue": "Journal of Structural Engineering",
+    "details": "150(3), 04023238."
+  },
+  {
+    "id": "2024-pati-o-seismic-assessment-of-a-long-term",
+    "authors": "Patiño, C., Ruiz, S., Gomez, D., Cruz, A., Dyke, S. J., & Ramirez, J.",
+    "year": 2024,
+    "title": "Seismic assessment of a long-term lunar habitat",
+    "url": "https://doi.org/10.1016/j.actaastro.2023.11.004",
+    "venue": "Acta Astronautica",
+    "details": "214, 414-426."
+  },
+  {
+    "id": "2024-liu-using-real-time-hybrid-simulation-for-active",
+    "authors": "Liu, J., Silva, C. E., Dyke, S. J., Wu, Y., & Liu, H.",
+    "year": 2024,
+    "title": "Using real-time hybrid simulation for active mass damper experimentation and validation",
+    "url": "https://doi.org/10.1016/j.mechmachtheory.2023.105474",
+    "venue": "Mechanism and Machine Theory",
+    "details": "191, 105474."
+  },
+  {
+    "id": "2023-condori-uribe-experimental-benchmark-control-problem-for-multi",
+    "authors": "Condori Uribe, J., Salmeron, M., Patino, E., Montoya, H., Dyke, S. J., Silva, C., ... & Montoya, A",
+    "year": 2023,
+    "title": "Experimental Benchmark Control Problem for Multi-axial Real-time Hybrid Simulation",
+    "url": "https://www.frontiersin.org/articles/10.3389/fbuil.2023.1270996/full",
+    "venue": "Frontiers in Built Environment",
+    "details": "9, 1270996."
+  },
+  {
+    "id": "2023-montoya-thermomechanical-real-time-hybrid-simulation-conceptual-framework",
+    "authors": "Montoya, H., Dyke, S. J., Silva, C. E., Maghareh, A., Park, J., & Ziviani, D.",
+    "year": 2023,
+    "title": "Thermomechanical Real-Time Hybrid Simulation: Conceptual Framework and Control Requirements",
+    "url": "https://doi.org/10.2514/1.J062857",
+    "venue": "AIAA Journal",
+    "details": "61(6), 2627-2639."
+  },
+  {
+    "id": "2023-iturburu-towards-rapid-and-automated-vulnerability-classification-of",
+    "authors": "Iturburu, L., Kwannandar, J., Dyke, S. J., Liu, X., Zhang, X., & Ramirez, J.",
+    "year": 2023,
+    "title": "Towards rapid and automated vulnerability classification of concrete buildings",
+    "url": "https://link.springer.com/article/10.1007/s11803-023-2171-2",
+    "venue": "Earthquake Engineering and Engineering Vibration",
+    "details": "22(2), 309-332."
+  },
+  {
+    "id": "2023-li-seismic-analysis-of-3d-train-wheel-bridge",
+    "authors": "Li, H. W., Xu, Z. D., Gomez, D., Dyke, S. J., Wang, Y. W., & Ni, Y. Q.",
+    "year": 2023,
+    "title": "Seismic analysis of 3D train–wheel–bridge–bearing systems: Illustrative examples",
+    "url": "https://doi.org/10.1002/eqe.3814",
+    "venue": "Earthquake Engineering & Structural Dynamics",
+    "details": "52(4), 1252-1266."
+  },
+  {
+    "id": "2023-li-seismic-analysis-of-3d-train-wheel-bridge-2",
+    "authors": "Li, H. W., Xu, Z. D., Gomez, D., Dyke, S. J., Ni, Y. Q., & Wang, Y. W.",
+    "year": 2023,
+    "title": "Seismic analysis of 3D train–wheel–bridge–bearing systems: Modeling",
+    "url": "https://doi.org/10.1002/eqe.3812",
+    "venue": "Earthquake Engineering & Structural Dynamics",
+    "details": "52(4), 1205-1231."
+  },
+  {
+    "id": "2023-li-development-and-validation-of-a-nonlinear-model",
+    "authors": "Li, H. W., Xu, Z. D., Wang, F., Gai, P. P., Gomez, D., & Dyke, S. J.",
+    "year": 2023,
+    "title": "Development and validation of a nonlinear model to describe the tension–compression behavior of rubber-like base isolators",
+    "url": "https://doi.org/10.1061/JENMDT.EMENG-6745",
+    "venue": "Journal of Engineering Mechanics",
+    "details": "149(2), 04022104."
+  },
+  {
+    "id": "2023-zhang-machine-aided-bridge-deck-crack-condition-state",
+    "authors": "Zhang, X., Wogen, B. E., Liu, X., Iturburu, L., Salmeron, M., Dyke, S. J., ... & Ramirez, J. A.",
+    "year": 2023,
+    "title": "Machine-aided bridge deck crack condition state assessment using artificial intelligence",
+    "url": "https://www.mdpi.com/1424-8220/23/9/4192",
+    "venue": "Sensors",
+    "details": "23(9), 4192."
+  },
+  {
+    "id": "2022-rautela-real-time-rapid-leakage-estimation-for-deep",
+    "authors": "Rautela, M., Mirfarah, M., Silva, C., Dyke, S., Maghareh, A., & Gopalakrishnan, S.",
+    "year": 2022,
+    "title": "Real-time rapid leakage estimation for deep space habitats using exponentially-weighted adaptively-refined search",
+    "url": "https://doi.org/10.1016/j.actaastro.2022.12.003",
+    "venue": "Acta Astronautica",
+    "details": ""
+  },
+  {
+    "id": "2022-zhang-machine-supported-bridge-inspection-image-documentation-using",
+    "authors": "Zhang, X., Eric Wogen, B., Chu, Z., Dyke, S. J., Poston, R., Hacker, T., ... & Hunter, J.",
+    "year": 2022,
+    "title": "Machine-Supported Bridge Inspection Image Documentation Using Artificial",
+    "url": "https://doi.org/10.1177/03611981221135803",
+    "venue": "Transportation Research Record",
+    "details": "03611981221135803."
+  },
+  {
+    "id": "2022-liu-automated-image-localization-to-support-rapid-building",
+    "authors": "Liu, X., Dyke, S. J., Lenjani, A., Bilionis, I., Zhang, X., & Choi, J.",
+    "year": 2022,
+    "title": "Automated image localization to support rapid building reconnaissance in a large‐scale area",
+    "url": "https://doi.org/10.1111/mice.12828",
+    "venue": "Computer‐Aided Civil and Infrastructure Engineering",
+    "details": ""
+  },
+  {
+    "id": "2022-li-a-modified-fractional-order-derivative-zener-model",
+    "authors": "Li, H., Xu, Z., Gomez, D., Gai, P., Wang, F., & Dyke, S. J.",
+    "year": 2022,
+    "title": "A modified fractional-order derivative zener model for rubber-like devices for structural control",
+    "url": "https://doi.org/10.1061/(ASCE)EM.1943-7889.0002027",
+    "venue": "Journal of Engineering Mechanics",
+    "details": "148(1), 04021119."
+  },
+  {
+    "id": "2022-dai-robust-control-of-vortex-induced-vibration-in",
+    "authors": "Dai, J., Xu, Z. D., & Dyke, S. J.",
+    "year": 2022,
+    "title": "Robust control of vortex‐induced vibration in flexible bridges using an active tuned mass damper",
+    "url": "https://doi.org/10.1002/stc.2980",
+    "venue": "Structural Control and Health Monitoring",
+    "details": "e2980."
+  },
+  {
+    "id": "2023-najafi-hybrid-simulation-with-multiple-actuators-a-state",
+    "authors": "Najafi, A., Fermandois, G. A., Dyke, S. J., & Spencer Jr, B. F.",
+    "year": 2023,
+    "title": "Hybrid simulation with multiple actuators: A state-of-the-art review",
+    "url": "https://doi.org/10.1016/j.engstruct.2022.115284",
+    "venue": "Engineering Structures",
+    "details": "276, 115284."
+  },
+  {
+    "id": "2022-zhang-enabling-rapid-large-scale-seismic-bridge-vulnerability",
+    "authors": "Zhang, X., Beck, C., Lenjani, A., Bonthron, L., Lund, A., Liu, X., ... & Hunter, J.",
+    "year": 2022,
+    "title": "Enabling Rapid Large-Scale Seismic Bridge Vulnerability Assessment Through Artificial Intelligence",
+    "url": "https://doi.org/10.1177/03611981221112950",
+    "venue": "Transportation Research Record",
+    "details": "03611981221112950."
+  },
+  {
+    "id": "2022-park-multioutput-image-classification-to-support-postearthquake-reconnaissance",
+    "authors": "Park, J. A., Liu, X., Yeum, C. M., Dyke, S. J., Midwinter, M., Choi, J., ... & Benes, B.",
+    "year": 2022,
+    "title": "Multioutput Image Classification to Support Postearthquake Reconnaissance",
+    "url": "https://doi.org/10.1061/(ASCE)CF.1943-5509.0001755",
+    "venue": "Journal of Performance of Constructed Facilities",
+    "details": "36(6), 04022063."
+  },
+  {
+    "id": "2022-ruiz-preliminary-approach-to-assess-the-seismic-hazard",
+    "authors": "Ruiz, S., Cruz, A., Gomez, D., Dyke, S. J., & Ramirez, J.",
+    "year": 2022,
+    "title": "Preliminary approach to assess the seismic hazard on a lunar site",
+    "url": "https://doi.org/10.1016/j.icarus.2022.115056",
+    "venue": "Icarus",
+    "details": "383, 115056."
+  },
+  {
+    "id": "2022-zhao-various-damper-forces-and-dynamic-excitation-nonparametric",
+    "authors": "Zhao, Y., Xu, B., Deng, B., Dyke, S. J., He, J., & Ge, H.",
+    "year": 2022,
+    "title": "Various damper forces and dynamic excitation nonparametric identification with a double Chebyshev polynomial using limited fused measurements",
+    "url": "https://doi.org/10.1016/j.measurement.2022.110940",
+    "venue": "Measurement",
+    "details": "193, 110940."
+  },
+  {
+    "id": "2022-liu-information-fusion-to-automatically-classify-post-event",
+    "authors": "Liu, X., Iturburu, L., Dyke, S. J., Lenjani, A., Ramirez, J., & Zhang, X.",
+    "year": 2022,
+    "title": "Information fusion to automatically classify post-event building damage state",
+    "url": "https://doi.org/10.1016/j.engstruct.2021.113765",
+    "venue": "Engineering Structures",
+    "details": "253, 113765."
+  },
+  {
+    "id": "2022-amjadian-experimental-testing-and-validation-of-the-dynamic",
+    "authors": "Amjadian, M., Agrawal, A. K., Silva, C. E., & Dyke, S. J.",
+    "year": 2022,
+    "title": "Experimental testing and validation of the dynamic model of a magneto-solid damper for vibration control",
+    "url": "https://doi.org/10.1016/j.ymssp.2021.108479",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "166, 108479."
+  },
+  {
+    "id": "2021-wang-controller-and-sensor-placement-for-a-3d",
+    "authors": "Wang, Y., & Dyke, S. J.",
+    "year": 2021,
+    "title": "Controller and sensor placement for a 3D irregular building based on Hankel norm",
+    "url": "https://doi.org/10.12989/sss.2021.28.5.605",
+    "venue": "Smart Structures and Systems",
+    "details": "28(5), 605-615."
+  },
+  {
+    "id": "2021-bonthron-database-enabled-rapid-seismic-vulnerability-assessment-of",
+    "authors": "Bonthron, L., Beck, C., Lund, A., Zhang, X., Cao, Y., Dyke, S. J., ... & Hunter, J.",
+    "year": 2021,
+    "title": "Database Enabled Rapid Seismic Vulnerability Assessment of Bridges",
+    "url": "https://doi.org/10.1177/03611981211032223",
+    "venue": "Transportation Research Record",
+    "details": "2675(12), 1106-1120."
+  },
+  {
+    "id": "2021-li-investigating-coupled-train-bridge-bearing-system-under",
+    "authors": "Li, H., Gomez, D., Dyke, S. J., Xu, Z., & Dai, J.",
+    "year": 2021,
+    "title": "Investigating Coupled Train-Bridge-Bearing System Under Earthquake-and Train-Induced Excitations",
+    "url": "https://doi.org/10.1115/1.4049374",
+    "venue": "Journal of Vibration and Acoustics",
+    "details": "143(5)."
+  },
+  {
+    "id": "2021-waldbjoern-multi-rate-real-time-hybrid-simulation-operated",
+    "authors": "Waldbjoern, J. P., Maghareh, A., Ou, G., Dyke, S. J., & Stang, H.",
+    "year": 2021,
+    "title": "Multi-rate Real Time Hybrid Simulation operated on a flexible LabVIEW real-time platform",
+    "url": "https://doi.org/10.1016/j.engstruct.2021.112308",
+    "venue": "Engineering Structures",
+    "details": "239, 112308."
+  },
+  {
+    "id": "2022-choi-similarity-learning-to-enable-building-searches-in",
+    "authors": "Choi, J., Park, J. A., Dyke, S. J., Yeum, C. M., Liu, X., Lenjani, A., & Bilionis, I.",
+    "year": 2022,
+    "title": "Similarity learning to enable building searches in post‐event image data",
+    "url": "https://doi.org/10.1111/mice.12698",
+    "venue": "Computer‐Aided Civil and Infrastructure Engineering",
+    "details": "37(2), 261-275."
+  },
+  {
+    "id": "2021-gomez-spatio-temporal-assessment-of-gait-kinematics-in",
+    "authors": "Gomez, D., Rietdyk, S., & Dyke, S. J.",
+    "year": 2021,
+    "title": "Spatio-temporal assessment of gait kinematics in vertical pedestrian-structure interaction",
+    "url": "https://doi.org/10.1016/j.istruc.2021.02.024",
+    "venue": "Structures",
+    "details": "31, 1199-1206.",
+    "date": "2021, June"
+  },
+  {
+    "id": "2021-li-sliding-mode-control-design-for-the-benchmark",
+    "authors": "Li, H., Maghareh, A., Montoya, H., Uribe, J. W. C., Dyke, S. J., & Xu, Z.",
+    "year": 2021,
+    "title": "Sliding mode control design for the benchmark problem in real-time hybrid simulation",
+    "url": "https://doi.org/10.1016/j.ymssp.2020.107364",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "151, 107364."
+  },
+  {
+    "id": "2020-pe-a-efficient-seismic-fragility-functions-through-sequential",
+    "authors": "Peña, F., Bilionis, I., Dyke, S. J., Cao, Y., & Mavroeidis, G. P.",
+    "year": 2020,
+    "title": "Efficient seismic fragility functions through sequential selection",
+    "url": "https://doi.org/10.1016/j.strusafe.2020.101977",
+    "venue": "Structural Safety",
+    "details": "87, 101977."
+  },
+  {
+    "id": "2020-maghareh-a-reflective-framework-for-performance-management-reform",
+    "authors": "Maghareh, A., Fu, Y., Montoya, H., Condori, J., Wang, Z., Dyke, S. J., & Montoya, A.",
+    "year": 2020,
+    "title": "A Reflective Framework for Performance Management (REFORM) of Real-Time Hybrid Simulation",
+    "url": "https://doi.org/10.3389/fbuil.2020.568742",
+    "venue": "Frontiers in built environment",
+    "details": "6, 568742."
+  },
+  {
+    "id": "2020-ou-investigation-of-hybrid-simulation-with-model-updating",
+    "authors": "Ou, G., Yang, G., Dyke, S. J., Wu, B.",
+    "year": 2020,
+    "title": "Investigation of Hybrid Simulation With Model Updating Compared to an Experimental Shake Table Test",
+    "url": "https://doi.org/10.3389/fbuil.2020.00103",
+    "venue": "Frontiers in Built Environment",
+    "details": ""
+  },
+  {
+    "id": "2020-silva-dynamic-study-of-a-bounded-cantilevered-nonlinear",
+    "authors": "Silva, C. E., Gibert, J. M., Maghareh, A., & Dyke, S. J.",
+    "year": 2020,
+    "title": "Dynamic study of a bounded cantilevered nonlinear spring for vibration reduction applications: a comparative study",
+    "url": "https://doi.org/10.1007/s11071-020-05852-8",
+    "venue": "Nonlinear Dynamics",
+    "details": "101(2), 893-909."
+  },
+  {
+    "id": "2020-liu-automated-indoor-image-localization-to-support-a",
+    "authors": "Liu, X., Dyke, S. J., Yeum, C. M., Bilionis, I., Lenjani, A., & Choi, J.",
+    "year": 2020,
+    "title": "Automated Indoor Image Localization to Support a Post-Event Building Assessment",
+    "url": "https://doi.org/10.3390/s20061610",
+    "venue": "Sensors",
+    "details": "20(6), 1610."
+  },
+  {
+    "id": "2020-lund-variational-inference-for-nonlinear-structural-identification",
+    "authors": "Lund, A., Bilionis I. & Dyke, S.J.",
+    "year": 2020,
+    "title": "Variational Inference for Nonlinear Structural Identification",
+    "url": "https://doi.org/10.22055/jacm.2020.32626.2049",
+    "venue": "Journal of Applied and Computational Mechanics",
+    "details": "DOI: 10.22055/jacm.2020.32626.2049."
+  },
+  {
+    "id": "2020-lund-serviceability-in-elements-with-high-strength-steel",
+    "authors": "Lund, A., Puranam, A., Whelchel R. & Pujol, S.",
+    "year": 2020,
+    "title": "Serviceability in Elements with High-Strength Steel Reinforcement",
+    "url": "https://www.concrete.org/publications/internationalconcreteabstractsportal.aspx?m=details&id=51728151",
+    "venue": "Concrete International",
+    "details": ""
+  },
+  {
+    "id": "2020-pujol-evaluation-of-seismic-vulnerability-indices-for-low",
+    "authors": "Pujol, S., Laughery, L., Puranam, A., Hesam, P., Cheng, L.H., Lund, A. & Irfanoglu, A.",
+    "year": 2020,
+    "title": "Evaluation of Seismic Vulnerability Indices for Low-Rise Reinforced Concrete Buildings Including Data from the 6 February 2016 Taiwan Earthquake",
+    "url": "https://doi.org/10.20965/jdr.2020.p0009",
+    "venue": "Journal of Disaster Research",
+    "details": "DOI: 10.20965/jdr.2020.p0009."
+  },
+  {
+    "id": "2020-condori-exploiting-parallel-computing-to-control-uncertain-nonlinear",
+    "authors": "Condori, J., Maghareh, A., Orr, J., Li, H.-W., Montoya, H., Dyke, S.J., Gill, C. & Prakash, A.",
+    "year": 2020,
+    "title": "Exploiting Parallel Computing to Control Uncertain Nonlinear Systems in Real-Time",
+    "url": "https://doi.org/10.1007/s40799-020-00373-w",
+    "venue": "Experimental Techniques",
+    "details": "DOI: 10.1007/s40799-020-00373-w."
+  },
+  {
+    "id": "2020-gomez-structured-uncertainty-for-a-pedestrian-structure-interaction",
+    "authors": "Gomez, D., Dyke, S.J., & Rietdyk S.",
+    "year": 2020,
+    "title": "Structured uncertainty for a pedestrian-structure interaction model",
+    "url": "https://doi.org/10.1016/j.jsv.2020.115237",
+    "venue": "Journal of Sound and Vibration",
+    "details": "DOI: 10.1016/j.jsv.2020.115237."
+  },
+  {
+    "id": "2020-lenjani-towards-fully-automated-post-event-data-collection",
+    "authors": "Lenjani, A., Dyke, S.J., Bilionis, I., Yeum, C.M., Kamiya K., Choi, J., Liu X., & Chowdhury A.",
+    "year": 2020,
+    "title": "Towards fully automated post-event data collection and analysis: Pre-event and post-event information fusion",
+    "url": "https://doi.org/10.1016/j.engstruct.2019.109884",
+    "venue": "Engineering Structures",
+    "details": "DOI: 10.1016/j.engstruct.2019.109884."
+  },
+  {
+    "id": "2020-theinat-lunar-lava-tubes-morphology-to-structural-stability",
+    "authors": "Theinat, A.K., Modiriasari, A., Bobet, A., Melosh, H.J., Dyke, S.J., Ramirez, J., Maghareh, A., & Gomez, D.",
+    "year": 2020,
+    "title": "Lunar Lava Tubes: Morphology to Structural Stability",
+    "url": "https://doi.org/10.1016/j.icarus.2019.113442",
+    "venue": "ICARUS",
+    "details": "DOI: 10.1016/j.icarus.2019.113442."
+  },
+  {
+    "id": "2020-xu-nonparametric-identification-for-hysteretic-behavior-modeled-with",
+    "authors": "Xu, B., Li, J., Dyke, S.J., Deng, B., & He, J.",
+    "year": 2020,
+    "title": "Nonparametric identification for hysteretic behavior modeled with a power series polynomial using EKF-WGI approach under limited acceleration and unknown mass",
+    "url": "https://doi.org/10.1016/j.ijnonlinmec.2019.103324",
+    "venue": "International Journal of Non-Linear Mechanics",
+    "details": "DOI: 10.1016/j.ijnonlinmec.2019.103324."
+  },
+  {
+    "id": "2020-maghareh-a-self-tuning-robust-control-system-for",
+    "authors": "Maghareh, A., Dyke, S.J., & Silva C.E.",
+    "year": 2020,
+    "title": "A Self‐tuning Robust Control System for nonlinear real‐time hybrid simulation",
+    "url": "https://doi.org/10.1002/eqe.3260",
+    "venue": "Earthquake Engineering and Structural Dynamics",
+    "details": "DOI: 10.1002/eqe.3260."
+  },
+  {
+    "id": "2020-li-fractional-differential-equation-bearing-models-for-base",
+    "authors": "Li, H., Gomez, D., Dyke, S.J., & Xu Z.",
+    "year": 2020,
+    "title": "Fractional Differential Equation Bearing Models for Base-Isolated Buildings: Framework Development",
+    "url": "https://doi.org/10.1061/(ASCE)ST.1943-541X.0002508",
+    "venue": "Journal of Structural Engineering",
+    "details": "DOI: 10.1061/(ASCE)ST.1943-541X.0002508."
+  },
+  {
+    "id": "2020-lund-identification-of-an-experimental-nonlinear-energy-sink",
+    "authors": "Lund, A., Dyke, S.J., Song, W., & Bilionis, I.",
+    "year": 2020,
+    "title": "Identification of an Experimental Nonlinear Energy Sink Device Using the Unscented Kalman Filter",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0888327019307332",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "DOI: 10.1016/j.ymssp.2019.106512."
+  },
+  {
+    "id": "2020-choi-crowdlim-crowdsourcing-to-enable-lifecycle-infrastructure-management",
+    "authors": "Choi, J. & Dyke, S.J.",
+    "year": 2020,
+    "title": "CrowdLIM: Crowdsourcing to enable lifecycle infrastructure management",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0166361519304981",
+    "venue": "Computers in Industry",
+    "details": "DOI: 10.1016/j.compind.2019.103185."
+  },
+  {
+    "id": "2020-lenjani-a-resilience-based-method-for-prioritizing-post",
+    "authors": "Lenjani, A., Bilionis, I., Dyke, S.J., Yeum C.M., & Monteiro R.",
+    "year": 2020,
+    "title": "A resilience-based method for prioritizing post-event building inspections",
+    "url": "https://doi.org/10.1007/s11069-019-03849-0",
+    "venue": "Natural Hazards",
+    "details": "DOI: 10.1007/s11069-019-03849-0."
+  },
+  {
+    "id": "2020-silva-benchmark-control-problem-for-real-time-hybrid",
+    "authors": "Silva, C.E., Gomez, D., Maghareh, A., Dyke, S.J., & Spencer Jr., B.F.",
+    "year": 2020,
+    "title": "Benchmark control problem for real-time hybrid simulation",
+    "url": "https://doi.org/10.1016/j.ymssp.2019.106381",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "DOI: 10.1016/j.ymssp.2019.106381."
+  },
+  {
+    "id": "2019-ozdagli-experimental-verification-of-an-accessible-geographically-distributed",
+    "authors": "Ozdagli, A.I., Xi, W., Ou, G., Li, B., Dyke, S.J., Wu, B., Zhang, J., Yong, D., Xu, G., & Wang T.",
+    "year": 2019,
+    "title": "Experimental verification of an accessible geographically distributed real‐time hybrid simulation platform",
+    "url": "https://doi.org/10.1002/stc.2483",
+    "venue": "Structural Control and Health Monitoring",
+    "details": "DOI: 10.1002/stc.2483."
+  },
+  {
+    "id": "2019-lenjani-automated-building-image-extraction-from-360-panoramas",
+    "authors": "Lenjani, A., Yeum, C.M., Dyke, S.J., & Bilionis I.",
+    "year": 2019,
+    "title": "Automated building image extraction from 360° panoramas for postdisaster evaluation",
+    "url": "https://doi.org/10.1111/mice.12493",
+    "venue": "Computer-Aided Civil and Infrastructure Engineering",
+    "details": "DOI: 10.1111/mice.12493."
+  },
+  {
+    "id": "2019-lund-global-sensitivity-analysis-for-the-design-of",
+    "authors": "Lund, A., Dyke, S.J., Song, W., & Bilionis, I.",
+    "year": 2019,
+    "title": "Global Sensitivity Analysis for the Design of Nonlinear Identification Experiments",
+    "url": "https://link.springer.com/article/10.1007/s11071-019-05199-9",
+    "venue": "Nonlinear Dynamics",
+    "details": "375-394. DOI: 10.1007/s11071-019-05199-9."
+  },
+  {
+    "id": "2019-silva-evaluation-of-energy-and-power-flow-in",
+    "authors": "Silva, C. E., Maghareh, A., Tao, H., Dyke, S. J., & Gibert, J.,A.",
+    "year": 2019,
+    "title": "Evaluation of energy and power flow in a nonlinear energy sink attached to a linear primary oscillator",
+    "url": "https://asmedigitalcollection.asme.org/vibrationacoustics/article/doi/10.1115/1.4044450/956323/Evaluation-of-energy-and-power-flow-in-a-nonlinear",
+    "venue": "Journal of Vibration and Acoustics",
+    "details": "1-43. DOI: 10.1115/1.4044450."
+  },
+  {
+    "id": "2019-yeum-postevent-reconnaissance-image-documentation-using-automated-classification",
+    "authors": "Yeum, C. M., Dyke, S.J., Benes, B., Hacker, T., Ramirez, J., Lund, A., & Pujol, S.",
+    "year": 2019,
+    "title": "Postevent Reconnaissance Image Documentation Using Automated Classification",
+    "url": "https://doi.org/10.1061/(ASCE)CF.1943-5509.0001253",
+    "venue": "Journal of Performance of Constructed Facilities",
+    "details": "33(1), 04018103. DOI: 10.1061/(ASCE)CF.1943-5509.0001253."
+  },
+  {
+    "id": "2018-yeum-automated-recovery-of-structural-drawing-images-collected",
+    "authors": "Yeum, C. M., Lund, A., Dyke, S.J., & Ramirez, J.",
+    "year": 2018,
+    "title": "Automated Recovery of Structural Drawing Images Collected from Postdisaster Reconnaissance",
+    "url": "https://doi.org/10.1061/(ASCE)CP.1943-5487.0000798",
+    "venue": "Journal of Computing in Civil Engineering",
+    "details": "33(1), 04018056. DOI: 10.1061/(ASCE)CP.1943-5487.0000798."
+  },
+  {
+    "id": "2018-choi-computer-aided-approach-for-rapid-post-event",
+    "authors": "Choi, J., Yeum, C. M., Dyke, S.J., & Jahanshahi, M. R.",
+    "year": 2018,
+    "title": "Computer-Aided Approach for Rapid Post-Event Visual Evaluation of a Building Façade",
+    "url": "https://www.mdpi.com/1424-8220/18/9/3017",
+    "venue": "Sensors",
+    "details": "18(9), 3017. DOI: 10.3390/s18093017."
+  },
+  {
+    "id": "2018-yan-experimental-validation-of-damage-detection-based-on",
+    "authors": "Yan, G., Dyke, S. J., & Irfanoglu, A.",
+    "year": 2018,
+    "title": "Experimental Validation of Damage Detection based on Member Axial-strain Mode Shapes for Truss Structures",
+    "url": "https://doi.org/10.5890/JVTSD.2018.12.005",
+    "venue": "Journal of Vibration Testing and System Dynamics",
+    "details": "2(4), 403-416. DOI: 10.5890/JVTSD.2018.12.005."
+  },
+  {
+    "id": "2018-yeum-automated-region-of-interest-localization-and-classification",
+    "authors": "Yeum, C.M., Choi, J., & Dyke, S.J.",
+    "year": 2018,
+    "title": "Automated region-of-interest localization and classification for vision-based visual assessment of civil infrastructure",
+    "url": "https://doi.org/10.1177/1475921718765419",
+    "venue": "Structural Health Monitoring",
+    "details": "18(3), 675-689. DOI: 10.1177/1475921718765419."
+  },
+  {
+    "id": "2018-lund-shaking-it-up",
+    "authors": "Lund, A., Roemmele, C., & Roetker, L.",
+    "year": 2018,
+    "title": "SHAKING IT UP",
+    "url": "https://eric.ed.gov/?id=EJ1172607",
+    "venue": "The Science Teacher",
+    "details": "85(3). 36-42."
+  },
+  {
+    "id": "2018-gomez-experimental-verification-of-a-substructure-based-model",
+    "authors": "Gomez, D., Dyke, S. J., & Rietdyk, S.",
+    "year": 2018,
+    "title": "Experimental Verification of a Substructure-Based Model to Describe Pedestrian–Bridge Interaction",
+    "url": "https://doi.org/10.1061/(ASCE)BE.1943-5592.0001204",
+    "venue": "Journal of Bridge Engineering",
+    "details": "23(4). DOI: 10.1061/(ASCE)BE.1943-5592.0001204."
+  },
+  {
+    "id": "2018-yeum-visual-data-classification-in-post-event-building",
+    "authors": "Yeum, C. M., Dyke, S. J., & Ramirez, J.",
+    "year": 2018,
+    "title": "Visual data classification in post-event building reconnaissance",
+    "url": "https://doi.org/10.1016/j.engstruct.2017.10.057",
+    "venue": "Engineering Structures",
+    "details": "155, 16-24. DOI: 10.1016/j.engstruct.2017.10.057"
+  },
+  {
+    "id": "2018-maghareh-parametric-model-of-servo-hydraulic-actuator-coupled",
+    "authors": "Maghareh, A., Silva, C.E., Dyke, S.J.",
+    "year": 2018,
+    "title": "Parametric model of servo-hydraulic actuator coupled with a nonlinear system: Experimental validation",
+    "url": "http://www.sciencedirect.com/science/article/pii/S0888327017305915",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "DOI: 10.1016/j.ymssp.2017.11.009."
+  },
+  {
+    "id": "2018-maghareh-servo-hydraulic-actuator-in-controllable-canonical-form",
+    "authors": "Maghareh, A., Silva, C.E., Dyke, S.J.",
+    "year": 2018,
+    "title": "Servo-hydraulic actuator in controllable canonical form: Identification and experimental validation",
+    "url": "https://doi.org/10.1016/j.ymssp.2017.07.022",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "100, 398-414. DOI: 10.1016/j.ymssp.2017.07.022."
+  },
+  {
+    "id": "2017-magana-virtual-local-and-remote-laboratories-for-conceptual",
+    "authors": "Magana, A., Ortega, J. D., Lovan, R., Gomez, D., Dyke, S. J., & Marulanda, A.",
+    "year": 2017,
+    "title": "Virtual, local and remote laboratories for conceptual understanding of dynamic systems",
+    "url": "https://www.researchgate.net/publication/316663916_Virtual_local_and_remote_laboratories_for_conceptual_understanding_of_dynamic_systems",
+    "venue": "International Journal of Engineering Education",
+    "details": "33 (1A), 91-105."
+  },
+  {
+    "id": "2017-martinez-next-directions-in-experimental-data-for-hazard",
+    "authors": "Martinez, I. L., Willams, M., Dyke, S. J., Kroetach, M., & Pegon, P.",
+    "year": 2017,
+    "title": "Next Directions in Experimental Data for Seismic Hazard Mitigation",
+    "url": "https://doi.org/10.1016/j.engstruct.2016.12.012",
+    "venue": "Engineering Structures",
+    "details": "136, 535-546. DOI: 10.1016/j.engstruct.2016.12.012."
+  },
+  {
+    "id": "2017-yeum-autonomous-image-localization-for-visual-inspection-of",
+    "authors": "Yeum, C.M., Choi, J., & Dyke, S.J.",
+    "year": 2017,
+    "title": "Autonomous image localization for visual inspection of civil infrastructure",
+    "url": "https://doi.org/10.1088/1361-665X/aa510e",
+    "venue": "Smart Materials and Structures",
+    "details": "26 (3). DOI: 10.1088/1361-665X/aa510e"
+  },
+  {
+    "id": "2017-ou-real-time-hybrid-simulation-with-online-model",
+    "authors": "Ou, G., Dyke, S. J., & Prakash, A.",
+    "year": 2017,
+    "title": "Real time hybrid simulation with online model updating: An analysis of accuracy",
+    "url": "https://doi.org/10.1016/j.ymssp.2016.06.015",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "84, 223-240. DOI: 10.1016/j.ymssp.2016.06.015."
+  },
+  {
+    "id": "2017-huang-simultaneous-identification-of-stiffness-mass-and-damping",
+    "authors": "Huang, X. H., Dyke, S., Sun, Z., & Xu, Z. D.",
+    "year": 2017,
+    "title": "Simultaneous identification of stiffness, mass, and damping using an on‐line model updating approach",
+    "url": "https://doi.org/10.1002/stc.1892",
+    "venue": "Structural Control and Health Monitoring",
+    "details": "24(4). DOI: 10.1002/stc.1892."
+  },
+  {
+    "id": "2017-mart-nez-next-directions-in-experimental-data-for",
+    "authors": "Martínez, I. L., Williams, M. S., Dyke, S., Krötzsch, M., & Pegon, P.",
+    "year": 2017,
+    "title": "Next directions in experimental data for seismic hazard mitigation",
+    "url": "https://doi.org/10.1016/j.engstruct.2016.12.012",
+    "venue": "Engineering Structures",
+    "details": "136, 535-546. DOI: 10.1016/j.engstruct.2016.12.012."
+  },
+  {
+    "id": "2017-li-development-and-verification-of-distributed-real-time",
+    "authors": "Li, X., Ozdagli, A. I., Dyke, S. J., Lu, X., & Christenson, R.",
+    "year": 2017,
+    "title": "Development and Verification of Distributed Real-Time Hybrid Simulation Method",
+    "url": "https://doi.org/10.1061/(ASCE)CP.1943-5487.0000654",
+    "venue": "Journal of Computing in Civil Engineering",
+    "details": "31(4), 04017014. DOI: 10.1061/(ASCE)CP.1943-5487.0000654"
+  },
+  {
+    "id": "2017-yang-hytest-platform-for-structural-hybrid-simulations-with",
+    "authors": "Yang, G., Wu, B., Ou, G., Wang, Z., & Dyke, S.",
+    "year": 2017,
+    "title": "HyTest: platform for structural hybrid simulations with finite element model updating",
+    "url": "https://doi.org/10.1016/j.advengsoft.2017.05.007",
+    "venue": "Advances in Engineering Software",
+    "details": "112, 200-210. DOI: 10.1016/j.advengsoft.2017.05.007."
+  },
+  {
+    "id": "2017-hacker-a-researcher-oriented-automated-data-ingestion-tool",
+    "authors": "Hacker, T., Dyke, S., Ozdagli, A. I., Marshall, G., Thompson, C., Rohler, B., & Yeum, C. M.",
+    "year": 2017,
+    "title": "A Researcher-oriented Automated Data Ingestion Tool for rapid data Processing, Visualization and Preservation",
+    "url": "https://doi.org/10.1016/j.advengsoft.2017.06.019",
+    "venue": "Advances in Engineering Software",
+    "details": "114, 134-143. DOI: 10.1016/j.advengsoft.2017.06.019."
+  },
+  {
+    "id": "2017-sun-a-state-estimation-method-for-wireless-structural",
+    "authors": "Sun, Z., Ou, G., Dyke, S. J., & Lu, C.",
+    "year": 2017,
+    "title": "A state estimation method for wireless structural control systems",
+    "url": "https://doi.org/10.1002/stc.1929",
+    "venue": "Structural Control and Health Monitoring",
+    "details": "24(6). DOI: 10.1002/stc.1929."
+  },
+  {
+    "id": "2016-brodersen-analysis-of-hybrid-viscous-damper-by-real",
+    "authors": "Brodersen, M. L., Ou, G., Høgsberg, J., & Dyke, S.",
+    "year": 2016,
+    "title": "Analysis of hybrid viscous damper by real time hybrid simulations",
+    "url": "https://doi.org/10.1016/j.engstruct.2016.08.020",
+    "venue": "Engineering Structure",
+    "details": "126(2016), 675-688. DOI: 10.1016/j.engstruct.2016.08.020"
+  },
+  {
+    "id": "2016-yeum-acceleration-based-automated-vehicle-classification-on-mobile",
+    "authors": "Yeum, C.M., Dyke, S.J., Rovira, R.E., Silva, C., & Demo, J.",
+    "year": 2016,
+    "title": "Acceleration-Based Automated Vehicle Classification on Mobile Bridges",
+    "url": "https://doi.org/10.1111/mice.12212",
+    "venue": "Computer-Aided Civil and Infrastructure Engineering",
+    "details": "1-13. DOI: 10.1111/mice.12212"
+  },
+  {
+    "id": "2016-maghareh-predictive-stability-indicator-a-novel-approach-to",
+    "authors": "Maghareh, A., Dyke, S. J., Rabieniaharatbar, S., & Prakash, A.",
+    "year": 2016,
+    "title": "Predictive stability indicator: a novel approach to configuring a real-time hybrid simulation",
+    "url": "https://doi.org/10.1002/eqe.2775",
+    "venue": "Earthquake Engineering and Structural Dynamics",
+    "details": "DOI: 10.1002/eqe.2775."
+  },
+  {
+    "id": "2016-maghareh-adaptive-multi-rate-interface-development-and-experimental",
+    "authors": "Maghareh, A., Waldbjørn, J.P., Dyke, S.J., Prakash, A., & Ozdagli A.I.",
+    "year": 2016,
+    "title": "Adaptive multi-rate interface: development and experimental verification for real-time hybrid simulation",
+    "url": "https://doi.org/10.1002/eqe.2713",
+    "venue": "Earthquake Engineering and Structural Dynamics",
+    "details": "DOI:10.1002/eqe.2713."
+  },
+  {
+    "id": "2016-bunting-characterizing-errors-and-evaluating-performance-of-transient",
+    "authors": "Bunting, G.B., Prakash, A., Dyke, S.J., & Maghareh, A.",
+    "year": 2016,
+    "title": "Characterizing Errors and Evaluating Performance of Transient Simulations Using Multitime-Step Integration",
+    "url": "https://doi.org/10.1061/(ASCE)CP.1943-5487.0000577",
+    "venue": "Computing in Civil Engineering",
+    "details": "DOI: 10.1061/(ASCE)CP.1943-5487.0000577."
+  },
+  {
+    "id": "2016-sun-benchmark-problem-in-active-structural-control-with",
+    "authors": "Sun, Z., Li, B., Dyke, S. J., Lu, C., & Linderman, L.",
+    "year": 2016,
+    "title": "Benchmark problem in active structural control with wireless sensor network",
+    "url": "https://doi.org/10.1002/stc.1761",
+    "venue": "Structural Control and Health Monitoring",
+    "details": "23(1), 20-34. DOI: 10.1002/stc.1761."
+  },
+  {
+    "id": "2016-wang-safety-and-stability-of-light-rail-train",
+    "authors": "Wang, S. J., Xu, Z. D., Li, S., & Dyke, S. J.",
+    "year": 2016,
+    "title": "Safety and Stability of Light-Rail Train Running on Multispan Bridges with Deformation",
+    "url": "https://doi.org/10.1061/(ASCE)BE.1943-5592.0000920",
+    "venue": "Journal of Bridge Engineering",
+    "details": "21(9), 06016004. DOI: 10.1061/(ASCE)BE.1943-5592.0000920."
+  },
+  {
+    "id": "2015-huang-an-in-time-damage-identification-approach-based",
+    "authors": "Huang, X. H., Dyke, S., & Xu, Z. D.",
+    "year": 2015,
+    "title": "An in-time damage identification approach based on the Kalman filter and energy equilibrium theory",
+    "url": "https://doi.org/10.1631/jzus.A1400163",
+    "venue": "Journal of Zhejiang University-SCIENCE A",
+    "details": "16(2), 105-116.DOI: 10.1631/jzus.A1400163"
+  },
+  {
+    "id": "2015-xu-model-free-nonlinear-restoring-force-identification-for",
+    "authors": "Xu, B., He, J., & Dyke, S. J.",
+    "year": 2015,
+    "title": "Model-free nonlinear restoring force identification for SMA dampers with double Chebyshev polynomials: approach and validation",
+    "url": "https://doi.org/10.1007/s11071-015-2257-0",
+    "venue": "Nonlinear dynamics",
+    "details": "82(3), 1507-1522. DOI: 10.1007/s11071-015-2257-0."
+  },
+  {
+    "id": "2015-sun-damage-detection-on-a-full-scale-highway",
+    "authors": "Sun, Z., Krishnan, S., Hackmann, G., Yan, G., Dyke, S. J., Lu, C., & Irfanoglu, A.",
+    "year": 2015,
+    "title": "Damage detection on a full-scale highway sign structure with a distributed wireless sensor network",
+    "url": "https://doi.org/10.12989/sss.2015.16.1.223",
+    "venue": "Smart Structures and Systems",
+    "details": "16, 223-242. DOI: 10.12989/sss.2015.16.1.223."
+  },
+  {
+    "id": "2015-ou-a-modified-runge-kutta-integration-algorithm-for",
+    "authors": "Ou, G., Prakash, A., & Dyke, S.",
+    "year": 2015,
+    "title": "A Modified Runge-Kutta integration algorithm for improved stability and accuracy in real time hybrid simulation",
+    "url": "https://doi.org/10.1080/13632469.2015.1027018",
+    "venue": "Journal of Earthquake Engineering",
+    "details": "19(7), 1112-1139. DOI:10.1080/13632469.2015.1027018."
+  },
+  {
+    "id": "2015-ou-robust-integrated-actuator-control-experimental-verification-and",
+    "authors": "Ou, G., Ozdagli, A. I., Dyke, S. J., & Wu, B.",
+    "year": 2015,
+    "title": "Robust integrated actuator control: experimental verification and real‐time hybrid‐simulation implementation",
+    "url": "https://doi.org/10.1002/eqe.2479",
+    "venue": "Earthquake Engineering & Structural Dynamics",
+    "details": "44(3), 441-460. DOI: 10.1002/eqe.2479."
+  },
+  {
+    "id": "2015-gomez-enabling-role-of-hybrid-simulation-across-nees",
+    "authors": "Gomez, D., Dyke, S.J., & Maghareh, A..",
+    "year": 2015,
+    "title": "Enabling role of hybrid simulation across NEES in advancing earthquake engineering",
+    "url": "https://doi.org/10.12989/sss.2015.15.3.913",
+    "venue": "Smart Structures and Systems",
+    "details": "15 (3), 913–929. DOI: 10.12989/sss.2015.15.3.913"
+  },
+  {
+    "id": "2015-yeum-vision-based-automated-crack-detection-for-bridge",
+    "authors": "Yeum, C.M. & Dyke, S.J.",
+    "year": 2015,
+    "title": "Vision-Based Automated Crack Detection for Bridge Inspection",
+    "url": "https://doi.org/10.1111/mice.12141",
+    "venue": "Computer-Aided Civil and Infrastructure Engineering",
+    "details": "30 (10), 759–770. DOI: 10.1111/mice.12141"
+  },
+  {
+    "id": "2015-lin-experimental-implementation-of-predictive-indicators-for-configuring",
+    "authors": "Lin, F., Maghareh, A., Dyke, S. J., & Lu, X.",
+    "year": 2015,
+    "title": "Experimental Implementation of Predictive Indicators for Configuring a Real-time Hybrid Simulation",
+    "url": "https://doi.org/10.1016/j.engstruct.2015.07.040",
+    "venue": "Engineering Structures",
+    "details": "DOI: 10.1016/j.engstruct.2015.07.040."
+  },
+  {
+    "id": "2014-pejsa-building-infrastructure-for-preservation-and-publication-of",
+    "authors": "Pejsa, S., Dyke, S. J., & Hacker, T. J.",
+    "year": 2014,
+    "title": "Building Infrastructure for Preservation and Publication of Earthquake Engineering Research Data",
+    "url": "http://www.ijdc.net/article/view/9.2.83",
+    "venue": "The International Journal of Data Curation",
+    "details": "9(2), 83-97. DOI: 10.2218/ijdc.v9i2.335."
+  },
+  {
+    "id": "2014-gao-modeling-and-control-of-actuators-for-high",
+    "authors": "Gao, X., & Dyke, S. J.",
+    "year": 2014,
+    "title": "Modeling and control of actuators for high performance structural dynamic testing",
+    "url": "https://doi.org/10.1088/0964-1726/23/5/055008",
+    "venue": "Smart Materials and Structuresg",
+    "details": "23(5), 055008. DOI: 10.1088/0964-1726/23/5/055008."
+  },
+  {
+    "id": "2014-friedman-large-scale-real-time-hybrid-simulation-for",
+    "authors": "Friedman, A., Dyke, S. J., Phillips, B., Ahn, R., Dong, B., Chae, Y., ... & Ozdagli, A. I.",
+    "year": 2014,
+    "title": "Large-scale real-time hybrid simulation for evaluation of advanced damping system performance",
+    "url": "https://doi.org/10.1061/(ASCE)ST.1943-541X.0001093",
+    "venue": "Journal of Structural Engineering",
+    "details": "141(6), 04014150. DOI: 10.1061/(ASCE)ST.1943-541X.0001093."
+  },
+  {
+    "id": "2014-cha-performance-validations-of-semiactive-controllers-on-large",
+    "authors": "Cha, Y. J., Agrawal, A. K., Friedman, A., Phillips, B., Ahn, R., Dong, B., ... & Christenson, R.",
+    "year": 2014,
+    "title": "Performance validations of semiactive controllers on large-scale moment-resisting frame equipped with 200-kN MR damper using real-time hybrid simulations",
+    "url": "https://doi.org/10.1061/(ASCE)ST.1943-541X.0000982",
+    "venue": "Journal of Structural Engineering",
+    "details": "140(10), 04014066. DOI: 10.1061/(ASCE)ST.1943-541X.0000982."
+  },
+  {
+    "id": "2014-hackmann-cyber-physical-codesign-of-distributed-structural-health",
+    "authors": "Hackmann, G., Guo, W., Yan, G., Sun, Z., Lu, C., & Dyke, S.",
+    "year": 2014,
+    "title": "Cyber-physical codesign of distributed structural health monitoring with wireless sensor networks",
+    "url": "https://doi.org/10.1109/TPDS.2013.30",
+    "venue": "IEEE Transactions on Parallel and Distributed Systems",
+    "details": "25(1), 63-72. DOI: 10.1109/TPDS.2013.30."
+  },
+  {
+    "id": "2014-qian-parametric-identification-of-a-servo-hydraulic-actuator",
+    "authors": "Qian, Y., Ou, G., Maghareh, A., & Dyke S.J.",
+    "year": 2014,
+    "title": "Parametric identification of a servo-hydraulic actuator for real-time hybrid simulation",
+    "url": "https://doi.org/10.1016/j.ymssp.2014.03.001",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "DOI: 10.1016/j.ymssp.2014.03.001"
+  },
+  {
+    "id": "2014-maghareh-establishing-a-stability-switch-criterion-for-effective",
+    "authors": "Maghareh, A., Dyke, S.J., Prakash, A., & Rhoads J.F.",
+    "year": 2014,
+    "title": "Establishing a stability switch criterion for effective implementation of real-time hybrid simulation",
+    "url": "https://www.researchgate.net/profile/Amin_Maghareh/publication/259181907_Establishing_a_Stability_Switch_Criterion_for_Effective_Implementation_of_Real-time_Hybrid_Simulation/links/54ad5e070cf2828b29fc6db0.pdf",
+    "venue": "Journal of Smart Structures and Systems",
+    "details": "DOI: 10.12989/sss.2014.14.6.1221."
+  },
+  {
+    "id": "2014-maghareh-establishing-a-predictive-performance-indicator-for-real",
+    "authors": "Maghareh, A., Dyke, S. J., Prakash, A., and Bunting G. B.",
+    "year": 2014,
+    "title": "Establishing a Predictive Performance Indicator for Real-time Hybrid Simulation",
+    "url": "https://doi.org/10.1002/eqe.2448",
+    "venue": "Journal of Earthquake Engineering & Structural Dynamics",
+    "details": "DOI: 10.1002/eqe.2448."
+  },
+  {
+    "id": "2014-so-fea-implementation-of-smeared-cyclic-bond-slip",
+    "authors": "So, M., Harmon, T. G., & Dyke, S.J.",
+    "year": 2010,
+    "title": "FEA Implementation of Smeared Cyclic Bond Slip-Based Two-Dimensional Membrane Model",
+    "url": "https://doi.org/10.14359/51663392",
+    "venue": "ACI Structural Journal",
+    "details": "107(1)."
+  },
+  {
+    "id": "2014-barnawi-seismic-fragility-relationships-of-a-cable-stayed",
+    "authors": "Barnawi, W. T., & Dyke, S. J.",
+    "year": 2014,
+    "title": "Seismic fragility relationships of a cable-stayed bridge equipped with response modification systems",
+    "url": "https://doi.org/10.1061/(ASCE)BE.1943-5592.0000468",
+    "venue": "Journal of Bridge Engineering",
+    "details": "19(8), A4013003. DOI: 10.1061/(ASCE)BE.1943-5592.0000468."
+  },
+  {
+    "id": "2013-friedman-over-driven-control-for-large-scale-mr",
+    "authors": "Friedman, A. J., Dyke, S. J., & Phillips, B. M.",
+    "year": 2013,
+    "title": "Over-driven control for large-scale MR dampers",
+    "url": "https://doi.org/10.1088/0964-1726/22/4/045001",
+    "venue": "Smart Materials and Structures",
+    "details": "22(4), 045001. DOI:10.1088/0964-1726/22/4/045001."
+  },
+  {
+    "id": "2013-song-optimal-feedback-design-for-nonlinear-stochastic-systems",
+    "authors": "Song, W., & Dyke, S.",
+    "year": 2013,
+    "title": "Optimal feedback design for nonlinear stochastic systems using the pseudospectral method",
+    "url": "https://doi.org/10.1016/j.ijnonlinmec.2013.04.014",
+    "venue": "International Journal of Non-Linear Mechanics",
+    "details": "55, 70-78. DOI:10.1016/j.ijnonlinmec.2013.04.014."
+  },
+  {
+    "id": "2013-song-real-time-dynamic-model-updating-of-a",
+    "authors": "Song, W., & Dyke, S.",
+    "year": 2013,
+    "title": "Real-time dynamic model updating of a hysteretic structural system",
+    "url": "https://doi.org/10.1061/(ASCE)ST.1943-541X.0000857",
+    "venue": "Journal of Structural Engineering",
+    "details": "140(3), 04013082. DOI: 10.1061/(ASCE)ST.1943-541X.0000857."
+  },
+  {
+    "id": "2013-cha-comparative-studies-of-semiactive-control-strategies-for",
+    "authors": "Cha, Y. J., Zhang, J., Agrawal, A. K., Dong, B., Friedman, A., Dyke, S. J., & Ricles, J.",
+    "year": 2013,
+    "title": "Comparative studies of semiactive control strategies for MR dampers: pure simulation and real-time hybrid tests",
+    "url": "https://doi.org/10.1061/%28ASCE%29ST.1943-541X.0000639",
+    "venue": "Journal of Structural Engineering",
+    "details": "139(7), 1237-1248. DOI: 10.1061/%28ASCE%29ST.1943-541X.0000639"
+  },
+  {
+    "id": "2013-liu-a-novel-integrated-compensation-method-for-actuator",
+    "authors": "Liu, J., Dyke, S. J., Liu, H. J., Gao, X. Y., & Phillips, B.",
+    "year": 2013,
+    "title": "A novel integrated compensation method for actuator dynamics in real‐time hybrid structural testing",
+    "url": "https://doi.org/10.1002/stc.1519",
+    "venue": "Structural Control and Health Monitoring",
+    "details": "20(7), 1057-1080. DOI: 10.1002/stc.1519"
+  },
+  {
+    "id": "2013-castaneda-a-computational-tool-for-real-time-hybrid",
+    "authors": "Castaneda, N., Gao, X., & Dyke, S.J.",
+    "year": 2013,
+    "title": "A Computational Tool for Real-time Hybrid Simulation of Seismically-Excited Steel Frame Structures",
+    "url": "http://doi.org/10.1061/(ASCE)CP.1943-5487.0000341",
+    "venue": "ASCE Journal of Computing in Civil Engineering",
+    "details": "DOI: 10.1061/(ASCE)CP.1943-5487.0000341."
+  },
+  {
+    "id": "2013-gao-real-time-hybrid-simulation-from-dynamic-system",
+    "authors": "Gao, X., Castaneda, N., & Dyke, S.J.",
+    "year": 2013,
+    "title": "Real-time Hybrid Simulation: from Dynamic System, Motion Control to Experimental Error",
+    "url": "https://doi.org/10.1002/eqe.2246",
+    "venue": "Earthquake Engineering and Structural Dynamics",
+    "details": "42 (6), 815-832. DOI: 10.1002/eqe.2246"
+  },
+  {
+    "id": "2013-gao-experimental-validation-of-a-generalized-procedure-for",
+    "authors": "Gao, X., Castaneda, N., & Dyke, S.J.",
+    "year": 2013,
+    "title": "Experimental Validation of a Generalized Procedure for MDOF Real-time Hybrid Simulation",
+    "url": "https://doi.org/10.1061/(ASCE)EM.1943-7889.0000696",
+    "venue": "ASCE Journal of Engineering Mechanics",
+    "details": "DOI: 10.1061/(ASCE)EM.1943-7889.0000696."
+  },
+  {
+    "id": "2013-song-development-of-a-cyber-physical-experimental-platform",
+    "authors": "Song, W., & Dyke, S.",
+    "year": 2013,
+    "title": "Development of a cyber-physical experimental platform for real-time dynamic model updating",
+    "url": "https://doi.org/10.1016/j.ymssp.2012.12.007",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "37(1-2), 388-402. DOI: 10.1016/j.ymssp.2012.12.007"
+  },
+  {
+    "id": "2012-song-application-of-nonlinear-model-updating-for-a",
+    "authors": "Song, W., Dyke, S., & Harmon, T.",
+    "year": 2012,
+    "title": "Application of nonlinear model updating for a reinforced concrete shear wall",
+    "url": "https://doi.org/10.1061/(ASCE)EM.1943-7889.0000519",
+    "venue": "Journal of engineering mechanics",
+    "details": "139(5), 635-649. DOI: 10.1061/(ASCE)EM.1943-7889.0000519."
+  },
+  {
+    "id": "2012-cha-time-delay-effects-on-large-scale-mr",
+    "authors": "Cha, Y. J., Agrawal, A. K., & Dyke, S. J.",
+    "year": 2012,
+    "title": "Time delay effects on large-scale MR damper based semi-active control strategies",
+    "url": "https://doi.org/10.1088/0964-1726/22/1/015011",
+    "venue": "Smart Materials and Structures",
+    "details": "22(1), 015011. DOI:10.1088/0964-1726/22/1/015011."
+  },
+  {
+    "id": "2012-liu-control-structure-interaction-for-micro-vibration-structural",
+    "authors": "Liu, J., Liu, H. J., & Dyke, S. J.",
+    "year": 2012,
+    "title": "Control–structure Interaction for micro-vibration structural control",
+    "url": "https://doi.org/10.1088/0964-1726/21/10/105021",
+    "venue": "Smart Materials and Structures",
+    "details": "21(10), 105021. DOI:10.1088/0964-1726/21/10/105021."
+  },
+  {
+    "id": "2012-hackmann-a-holistic-approach-to-decentralized-structural-damage",
+    "authors": "Hackmann, G., Sun, F., Castaneda, N., Lu, C., & Dyke, S.",
+    "year": 2012,
+    "title": "A holistic approach to decentralized structural damage localization using wireless sensor networks",
+    "url": "https://doi.org/10.1016/j.comcom.2012.01.010",
+    "venue": "Computer Communications",
+    "details": "36(1), 29-41. DOI: 10.1016/j.comcom.2012.01.010"
+  },
+  {
+    "id": "2012-xu-structural-parameters-and-dynamic-loading-identification-from",
+    "authors": "Xu, B., He, J., Rovekamp, R., & Dyke, S. J.",
+    "year": 2012,
+    "title": "Structural parameters and dynamic loading identification from incomplete measurements: approach and validation",
+    "url": "https://doi.org/10.1016/j.ymssp.2011.07.008",
+    "venue": "Mechanical systems and signal processing",
+    "details": "28, 244-257. DOI: 10.1016/j.ymssp.2011.07.008."
+  },
+  {
+    "id": "2012-yan-experimental-validation-of-a-damage-detection-approach",
+    "authors": "Yan, G., Dyke, S.J., & Irfanoglu, A.",
+    "year": 2012,
+    "title": "Experimental Validation of a Damage Detection Approach on a Full-Scale Highway Sign Support Truss",
+    "url": "https://doi.org/10.1016/j.ymssp.2011.10.008",
+    "venue": "Mechanical Systems and Signal Processing, Special Issue on Interdisciplinary and Integration Aspects in Structural Health Monitoring",
+    "details": "28, 195-211. DOI: 10.1016/j.ymssp.2011.10.008"
+  },
+  {
+    "id": "2011-chorzepa-cyclic-shear-friction-constitutive-model-for-finite",
+    "authors": "Chorzepa, M., Kim, Y. J., Yun, G. J., Harmon, T. G., & Dyke, S.",
+    "year": 2011,
+    "title": "Cyclic shear-friction constitutive model for finite element analysis of reinforced concrete membrane elements",
+    "url": "http://www.concrete.org/PUBS/JOURNALS/SJHOME.ASP",
+    "venue": "ACI Structural Journal",
+    "details": "108(3), 324."
+  },
+  {
+    "id": "2010-yan-experimental-validation-of-the-multi-level-damage",
+    "authors": "Yan, G., Guo, W., Dyke, S.J., & Lu, C.",
+    "year": 2010,
+    "title": "Experimental Validation of the Multi-Level Damage Localization Technique with Distributed Computation",
+    "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp?cn=KJKHFZ_2010_v6n5_6_561",
+    "venue": "Smart Structures and Systems: Special Issue on Wireless Sensor Advances and Applications to Monitoring of Civil Infrastructure",
+    "details": "6 (5-6), 561-578."
+  },
+  {
+    "id": "2010-yan-experimental-validation-of-a-multi-level-damage",
+    "authors": "Yan, G., Guo, W., Dyke, S.J., & Lu, C.",
+    "year": 2010,
+    "title": "Experimental Validation of a Multi-level Damage Localization Technique with Distributed Computation",
+    "url": "https://doi.org/10.12989/sss.2010.6.5_6.561",
+    "venue": "Smart Structures and Systems",
+    "details": "6(5-6), 561-578."
+  },
+  {
+    "id": "2010-zapaterio-modeling-and-identification-of-a-class-of",
+    "authors": "Zapaterio, M., Luo, N., Taylor, E., & Dyke, S.J.",
+    "year": 2010,
+    "title": "Modeling and Identification of a Class of MR Fluid Foam Dampers",
+    "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp?cn=KJKHFZ_2010_v6n2_101",
+    "venue": "Journal of Smart Structures and Systems",
+    "details": "6 (2), 101-113."
+  },
+  {
+    "id": "2010-yan-robust-structural-damage-detection-against-time-synchronization",
+    "authors": "Yan, G. & Dyke, S.J.",
+    "year": 2010,
+    "title": "Robust Structural Damage Detection Against Time Synchronization Errors",
+    "url": "https://doi.org/10.1088/0964-1726/19/6/065001",
+    "venue": "Smart Materials and Structures",
+    "details": "19 (6)."
+  },
+  {
+    "id": "2009-so-inclusion-of-smeared-cyclic-bond-slip-behavior",
+    "authors": "So, M., Harmon, T.G., Yun, G.J., & Dyke, S.J.",
+    "year": 2009,
+    "title": "Inclusion of Smeared Cyclic Bond-Slip Behavior in 2D Membrane Elements",
+    "url": "http://www.concrete.org/PUBS/JOURNALS/SJHOME.ASP",
+    "venue": "ACI Structural Journal",
+    "details": "106 (4): 466-475."
+  },
+  {
+    "id": "2009-song-improved-damage-localization-and-quantification-using-subset",
+    "authors": "Song, W. & Dyke S.J.",
+    "year": 2009,
+    "title": "Improved Damage Localization and Quantification Using Subset Selection",
+    "url": "https://doi.org/10.1061/(ASCE)EM.1943-7889.0000005",
+    "venue": "Journal of Engineering Mechanics",
+    "details": "135, 548-560."
+  },
+  {
+    "id": "2009-yun-a-two-stage-damage-detection-approach-based",
+    "authors": "Yun, G.J., Ogorzalek, K.A., Dyke, S.J., & Song, W.",
+    "year": 2009,
+    "title": "A Two-Stage Damage Detection Approach based on Subset Selection and Genetic Algorithms",
+    "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp?cn=KJKHFZ_2009_v5n1_1",
+    "venue": "Smart Structures and Systems",
+    "details": "5 (1), 1-21."
+  },
+  {
+    "id": "2009-giraldo-modal-identification-through-ambient-vibration-a-comparative-2",
+    "authors": "Giraldo, D., Song, W., Dyke, S.J., & Caicedo, J.M.",
+    "year": 2009,
+    "title": "Modal Identification Through Ambient Vibration: A Comparative Study",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9399(2009)135:8(759)",
+    "venue": "Journal of Engineering Mechanics",
+    "details": "135 (8), 759-770."
+  },
+  {
+    "id": "2009-castaneda-experimental-deployment-and-validation-of-a-distributed",
+    "authors": "Castaneda, N., Dyke, S.J., Lu, C., Sun, F., & Hackmann, G.",
+    "year": 2009,
+    "title": "Experimental Deployment and Validation of a Distributed SHM System Using Wireless Sensor Networks",
+    "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp?cn=KJKHB9_2009_v32n6_787",
+    "venue": "Journal of Structural Engineering and Mechanics, Techno-Press",
+    "details": "32 (6), 787-809."
+  },
+  {
+    "id": "2008-yun-g-j-a-total-strain-based-hysteretic",
+    "authors": "Yun G.J., Harmon, T.G., Dyke, S.J. & So, M.",
+    "year": 2008,
+    "title": "A total strain-based hysteretic material model for reinforced concrete structures: theory and verifications",
+    "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp?cn=KJKHDQ_2008_v5n3_217",
+    "venue": "Computers and Concrete-An International Journal",
+    "details": "5 (3), 217-241."
+  },
+  {
+    "id": "2008-yun-g-j-a-parameter-subset-selection-method",
+    "authors": "Yun G.J., Ogorzalek, K.A., Dyke, S.J. & Song, W.",
+    "year": 2008,
+    "title": "A parameter subset selection method using residual force vector for multiple damage locations",
+    "url": "https://doi.org/10.1002/stc.284",
+    "venue": "Structural Control and Health Monitoring",
+    "details": "DOI: 10.1002/stc.284."
+  },
+  {
+    "id": "2007-wang-smart-system-design-for-a-3d-base",
+    "authors": "Wang, Y. & Dyke, S.J.",
+    "year": 2007,
+    "title": "Smart System Design for a 3D Base Isolated Benchmark Building",
+    "url": "https://doi.org/10.1002/stc.228",
+    "venue": "Structural Control and Health Monitoring",
+    "details": "15 (7): 939-957."
+  },
+  {
+    "id": "2007-koh-structural-damage-detection-in-cable-stayed-bridges",
+    "authors": "Koh, B.-H. & Dyke, S.J.",
+    "year": 2007,
+    "title": "Structural Damage Detection in Cable-Stayed Bridges Using Correlation and Sensitivity of Modal Data",
+    "url": "http://www.elsevier.com/wps/find/journaldescription.cws_home/359/description#description",
+    "venue": "Computers and Structures",
+    "details": "85, 117–130."
+  },
+  {
+    "id": "2007-ikhouane-modeling-and-identification-of-a-shear-mode",
+    "authors": "Ikhouane, F. & Dyke, S.J.",
+    "year": 2007,
+    "title": "Modeling and Identification of a Shear Mode Magnetorheological Damper",
+    "url": "https://doi.org/10.1088/0964-1726/16/3/007",
+    "venue": "Smart Materials and Structures",
+    "details": "16, 605-616."
+  },
+  {
+    "id": "2007-dyke-tele-operation-tools-for-bench-scale-shake",
+    "authors": "Dyke, S.J., Christenson, R., Jiang, Z., Gao, X., & Feinstein, Z.",
+    "year": 2007,
+    "title": "Tele-operation Tools for Bench-scale Shake Tables for Instruction in Earthquake Engineering",
+    "url": "http://srl.geoscienceworld.org/content/78/4/460.extract",
+    "venue": "Seismological Research Letters, Seismological Society of America",
+    "details": "78 (4)."
+  },
+  {
+    "id": "2006-giraldo-damage-detection-accommodating-varying-environmental-conditions",
+    "authors": "Giraldo, D., Dyke, S.J., & Caicedo, J.M.",
+    "year": 2006,
+    "title": "Damage Detection Accommodating Varying Environmental Conditions",
+    "url": "http://shm.sagepub.com/content/5/2/155.short",
+    "venue": "Structural Health Monitoring: An International Journal",
+    "details": "5 (2). 155-172"
+  },
+  {
+    "id": "2006-giraldo-control-of-an-elastic-continuum-when-traversed",
+    "authors": "Giraldo, D. & Dyke, S.J.",
+    "year": 2006,
+    "title": "Control of an Elastic Continuum When Traversed by a Moving Oscillator",
+    "url": "https://doi.org/10.1002/stc.152",
+    "venue": "Journal of Structural Control and Health Monitoring",
+    "details": "14 (2), 197-217."
+  },
+  {
+    "id": "2005-caicedo-experimental-validation-of-structural-health-monitoring-for",
+    "authors": "Caicedo, J.M. & Dyke, S.J.",
+    "year": 2005,
+    "title": "Experimental Validation of Structural Health Monitoring for Flexible Bridge Structures",
+    "url": "https://doi.org/10.1002/stc.78",
+    "venue": "Structural Control and Monitoring",
+    "details": "12, 425-443."
+  },
+  {
+    "id": "2005-yoshida-response-control-of-full-scale-irregular-buildings",
+    "authors": "Yoshida, O. & Dyke, S.J.",
+    "year": 2005,
+    "title": "Response Control of Full-Scale Irregular Buildings Using Magnetorheological Dampers",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9445(2005)131:5(734)",
+    "venue": "ASCE Journal of Structural Engineering",
+    "details": "131 (5), 734-742. DOI: 10.1061/(ASCE)0733-9445(2005)131:5(734)"
+  },
+  {
+    "id": "2005-tan-integrated-device-placement-and-control-design-in",
+    "authors": "Tan, P., Dyke, S.J., Richardson, A., & Abdullah, M.",
+    "year": 2005,
+    "title": "Integrated Device Placement and Control Design in Civil Structures Using Genetic Algorithms",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9445(2005)131:10(1489)",
+    "venue": "Journal of Structural Engineering (ASCE)",
+    "details": "131 (10), 1489-1496. DOI: 10.1061/(ASCE)0733-9445(2005)131:10(1489)"
+  },
+  {
+    "id": "2004-desroches-seismic-response-of-multiple-span-steel-bridges",
+    "authors": "DesRoches, R., Choi, E., Leon, R. T., Dyke, S. J., & Aschheim, M.",
+    "year": 2004,
+    "title": "Seismic Response of Multiple Span Steel Bridges in Central and Southeastern United States. I: As Built",
+    "url": "https://doi.org/10.1061/(ASCE)1084-0702(2004)9:5(464)",
+    "venue": "Journal of Bridge Engineering",
+    "details": "9(5), 464-472. DOI: 10.1061/(ASCE)1084-0702(2004)9:5(464)."
+  },
+  {
+    "id": "2004-ohtori-benchmark-control-problems-for-seismically-excited-nonlinear",
+    "authors": "Ohtori, Y., Christenson, R. E., Spencer Jr, B. F., & Dyke, S. J.",
+    "year": 2004,
+    "title": "Benchmark control problems for seismically excited nonlinear buildings",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9399(2004)130:4(366)",
+    "venue": "Journal of Engineering Mechanics",
+    "details": "130(4), 366-385. DOI: 10.1061/(ASCE)0733-9399(2004)130:4(366)"
+  },
+  {
+    "id": "2004-caicedo-next-and-era-for-phase-i-of",
+    "authors": "Caicedo, J.M., Dyke, S.J., & Johnson, E.A.",
+    "year": 2004,
+    "title": "Natural Excitation Technique and Eigensystem Realization Algorithm for Phase I of the IASC-ASCE Benchmark Problem: Simulated Data",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9399(2004)130:1(49)",
+    "venue": "Journal of Engineering Mechanics (ASCE)",
+    "details": "130 (1), 49–60."
+  },
+  {
+    "id": "2004-giraldo-control-oriented-system-identification-using-era",
+    "authors": "Giraldo, D., Yoshida, O., Dyke, S.J., & Giacosa, L.",
+    "year": 2004,
+    "title": "Control-Oriented System Identification Using ERA",
+    "url": "https://doi.org/10.1002/stc.46",
+    "venue": "Journal of Structural Control",
+    "details": "11 (4), 239-257."
+  },
+  {
+    "id": "2004-yoshida-seismic-control-of-a-nonlinear-benchmark-building",
+    "authors": "Yoshida, O. & Dyke, S.J.",
+    "year": 2004,
+    "title": "Seismic Control of a Nonlinear Benchmark Building Using Smart Dampers",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9399(2004)130:4(386)",
+    "venue": "Journal of Engineering Mechanics (ASCE)",
+    "details": "130(4), 386–392."
+  },
+  {
+    "id": "2003-yoshida-experimental-verification-of-torsional-response-control-of",
+    "authors": "Yoshida, O., Dyke, S.J., Giacosa, L.M., & Truman, K.Z.",
+    "year": 2003,
+    "title": "Experimental Verification of Torsional Response Control of Asymmetric Buildings Using MR Dampers",
+    "url": "https://doi.org/10.1002/eqe.316",
+    "venue": "Earthquake Engineering & Structural Dynamics",
+    "details": "32 (13), 2085–2105. DOI: 10.1002/eqe.316"
+  },
+  {
+    "id": "2003-dyke-phase-i-benchmark-control-problem-for-seismic",
+    "authors": "Dyke, S.J., Caicedo, J.M., Turan, G., Bergman, L.A., & Hague, S.",
+    "year": 2003,
+    "title": "Phase I Benchmark Control Problem for Seismic Response of Cable-Stayed Bridges",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9445(2003)129:7(857)",
+    "venue": "Journal of Structural Engineering: Special Issue on Semi-active Control (ASCE)",
+    "details": "129 (7), 857-872."
+  },
+  {
+    "id": "2003-caicedo-phase-ii-benchmark-control-problem-for-seismic",
+    "authors": "Caicedo, J.M., Dyke, S.J., Moon, S.J., Bergman, L.A., Turan, G., & Hague, S.",
+    "year": 2003,
+    "title": "Phase II Benchmark Control Problem for Seismic Response of Cable-Stayed Bridges",
+    "url": "https://doi.org/10.1002/stc.23",
+    "venue": "Journal of Structural Control: Special Issue on the Cable-Stayed Bridge Seismic Benchmark Control Problem",
+    "details": "10 (3-4), 137-168."
+  },
+  {
+    "id": "2001-yi-experimental-verification-of-multi-input-seismic-control",
+    "authors": "Yi, F., Dyke, S.J., Caicedo, J.M., & Carlson, J.D.",
+    "year": 2001,
+    "title": "Experimental Verification of Multi-Input Seismic Control Strategies for Smart Dampers",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9399(2001)127:11(1152)",
+    "venue": "Journal of Engineering Mechanics (ASCE)",
+    "details": "127 (11), 1152-1164."
+  },
+  {
+    "id": "2000-jansen-semi-active-control-strategies-for-the-mr",
+    "authors": "Jansen, L.M. & Dyke, S.J.",
+    "year": 2000,
+    "title": "Semi-Active Control Strategies for the MR Damper: A Comparative Study",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9399(2000)126:8(795)",
+    "venue": "Journal of Engineering Mechanics (ASCE)",
+    "details": "126 (8), 795–803. DOI: 10.1061/(ASCE)0733-9399(2000)126:8(795)"
+  },
+  {
+    "id": "1998-spencer-benchmark-problems-in-structural-control-part-ii",
+    "authors": "Spencer, B. F., Dyke, S. J., & Deoskar, H. S.",
+    "year": 1998,
+    "title": "Benchmark problems in structural control: Part II-Active tendon system",
+    "url": "https://doi.org/10.1002/(SICI)1096-9845(1998110)27:11<1141::AID-EQE775>3.0.CO;2-S",
+    "venue": "Earthquake Engineering and Structural Dynamics",
+    "details": "27(11), 1141-1148. DOI: 10.1002/(SICI)1096-9845(1998110)27:113.0.CO;2-S"
+  },
+  {
+    "id": "1998-spencer-benchmark-problems-in-structural-control-part-i",
+    "authors": "Spencer, B. F., Dyke, S. J., & Deoskar, H. S.",
+    "year": 1998,
+    "title": "Benchmark problems in structural control: Part I-Active mass driver system",
+    "url": "https://doi.org/10.1002/(SICI)1096-9845(1998110)27:11<1127::AID-EQE774>3.0.CO;2-F",
+    "venue": "Earthquake Engineering and Structural Dynamics",
+    "details": "27(11), 1127-1140. DOI: 10.1002/(SICI)1096-9845(1998110)27:113.0.CO;2-F"
+  },
+  {
+    "id": "1998-battaini-fault-tolerant-structural-control-systems-for-civil",
+    "authors": "Battaini, M. & Dyke, S.J.",
+    "year": 1998,
+    "title": "Fault Tolerant Structural Control Systems for Civil Engineering Applications",
+    "url": "https://doi.org/10.1002/stc.4300050101",
+    "venue": "Journal of Structural Control",
+    "details": "5, 5-29. DOI: 10.1002/stc.4300050101"
+  },
+  {
+    "id": "1998-dyke-an-experimental-study-of-mr-dampers-for",
+    "authors": "Dyke, S.J., Spencer, B.F., Sain, M.K., & Carlson, J.D.",
+    "year": 1998,
+    "title": "An Experimental Study of MR Dampers for Seismic Protection",
+    "url": "https://doi.org/10.1088/0964-1726/7/5/012",
+    "venue": "Journal of Smart Materials and Structures: Special Issue on Large Civil Structures",
+    "details": "7(5), 693-703. DOI: 10.1088/0964-1726/7/5/012."
+  },
+  {
+    "id": "1997-spencer-phenomenological-model-of-a-magnetorheological-damper",
+    "authors": "Spencer, B.F., Dyke, S.J., Sain, M.K., & Carlson, J.D.",
+    "year": 1997,
+    "title": "Phenomenological Model for Magnetorheological Dampers",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9399(1997)123:3(230)",
+    "venue": "Journal of Engineering Mechanics, ASCE",
+    "details": "123 (3), 230-238. DOI: 10.1061/(ASCE)0733-9399(1997)123:3(230)"
+  },
+  {
+    "id": "1996-dyke-acceleration-feedback-control-of-mdof-structures",
+    "authors": "Dyke, S. J., Spencer Jr, B. F., Quast, P., Sain, M. K., Kaspari Jr, D. C., & Soong, T. T.",
+    "year": 1996,
+    "title": "Acceleration feedback control of MDOF structures",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9399(1996)122:9(907)",
+    "venue": "Journal of Engineering Mechanics",
+    "details": "112(9), 907-918. DOI: 10.1061/(ASCE)0733-9399(1996)122:9(907)"
+  },
+  {
+    "id": "1996-spencer-series-solution-of-a-class-of-nonlinear",
+    "authors": "Spencer, B. F., Timlin, T. L., Sain, M. K., & Dyke, S. J.",
+    "year": 1996,
+    "title": "Series Solution of a Class of Nonlinear Optimal Regulators",
+    "url": "https://doi.org/10.1007/BF02190099",
+    "venue": "Journal of Optimization Theory and Applications",
+    "details": "91(2), 321-345. DOI: 10.1007/BF02190099"
+  },
+  {
+    "id": "1996-dyke-modeling-and-control-of-magnetorheological-dampers-for",
+    "authors": "Dyke, S.J., Spencer, B.F., Sain, M.K., & Carlson, J.D.",
+    "year": 1996,
+    "title": "Modeling and Control of Magnetorheological Dampers for Seismic Response Reduction",
+    "url": "https://doi.org/10.1088/0964-1726/5/5/006",
+    "venue": "Smart Materials and Structures",
+    "details": "5, 565-575. DOI: 10.1088/0964-1726/5/5/006"
+  },
+  {
+    "id": "1996-dyke-implementation-of-an-active-mass-driver-using",
+    "authors": "Dyke, S.J., Spencer, B.F., Quast, P., Kaspari, D.C., & Sain, M.K.",
+    "year": 1996,
+    "title": "Implementation of an Active Mass Driver Using Acceleration Feedback Control",
+    "url": "https://doi.org/10.1111/j.1467-8667.1996.tb00445.x",
+    "venue": "Computer-Aided Civil and Infrastructure Engineering",
+    "details": "11(5), 305-323. DOI: 10.1111/j.1467-8667.1996.tb00445.x"
+  },
+  {
+    "id": "1995-dyke-the-role-of-control-structure-interaction-in",
+    "authors": "Dyke, S.J., Spencer, B.F., Quast, P., & Sain, M.K.",
+    "year": 1995,
+    "title": "The Role of Control-Structure Interaction in Protective System Design",
+    "url": "https://doi.org/10.1061/(ASCE)0733-9399(1995)121:2(322)",
+    "venue": "Journal of Engineering Mechanics (ASCE)",
+    "details": "121 (2), 322­338. DOI: 10.1061/(ASCE)0733-9399(1995)121:2(322)"
+  },
+  {
+    "id": "1995-quast-microcomputer-implementations-of-digital-control-strategies-for",
+    "authors": "Quast, P., Sain, M.K., Spencer, B.F., & Dyke, S.J.",
+    "year": 1995,
+    "title": "Microcomputer Implementations of Digital Control Strategies for Structural Response Reduction",
+    "url": "https://doi.org/10.1111/j.1467-8667.1995.tb00382.x",
+    "venue": "Microcomputers in Civil Engineering: Special Issue on New Directions in Computer Aided Structural System Analysis, Design and Optimization",
+    "details": "10, 13-25. DOI: 10.1111/j.1467-8667.1995.tb00382.x"
+  }
+]

@@ -1,0 +1,980 @@
+{
+  "current": [
+    {
+      "title": "Faculty",
+      "people": [
+        {
+          "name": "Shirley Dyke",
+          "photo": "assets/images/people_current/SDyke.jpg",
+          "link": "https://engineering.purdue.edu/CE/People/view_person?resource_id=57291",
+          "details": [
+            "Professor of Mechanical Engineering and Civil Engineering",
+            "Doctor of Philosophy in Civil Engineering, University of Notre Dame, Notre Dame, IN<br />Bachelor of Science in Aeronautical and Astronautical Engineering, University of Illinois, Champaign-Urbana, Illinois",
+            "Phone: (765) 494-7434<br />Email: <a href=\"mailto:sdyke@purdue.edu\">sdyke@purdue.edu</a>"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Graduate Students",
+      "people": [
+        {
+          "name": "Manuel Iván Salmerón Becerra",
+          "photo": "assets/images/people_current/Manuel.jpg",
+          "details": [
+            "Cyber-Physical Systems, Real-Time Hybrid Simulation, Damage and Degradation Modeling and Testing",
+            "Masters of Science in Structural Engineering, Universidad Nacional Autónoma de México, Coyoacán, México<br />Bachelor of Science in Civil Engineering, Universidad Nacional Autónoma de México, Ciudad de México, México",
+            "Email: <a href=\"mailto:salmeron@purdue.edu\">salmeron@purdue.edu</a>"
+          ]
+        },
+        {
+          "name": "Edwin Dielmig Patiño",
+          "photo": "assets/images/people_current/Edwin.jpg",
+          "details": [
+            "Real Time Hybrid Simulation, Seismic Isolation, Structural Health Monitoring",
+            "Bachelor of Science in Civil Engineering, Universidad Tecnológica de Panamá, David, Panamá",
+            "Email: <a href=\"mailto:patino7@purdue.edu\">patino7@purdue.edu</a>"
+          ]
+        },
+        {
+          "name": "Motahareh Mirfarah",
+          "photo": "assets/images/people_current/Motahareh.jpg",
+          "details": [
+            "Bayesian Inference, Uncertainty Quantification, Structural Health Monitoring, Cyber-Physical Systems",
+            "Master of Science in Mechanical Engineering, Sharif University of Technology, Tehran, Iran</br> Bachelor of Science in Mechanical Engineering, University of Tehran, Tehran, Iran",
+            "Email: <a href=\"mailto:mmirfara@purdue.edu\">mmirfara@purdue.edu</a>"
+          ]
+        },
+        {
+          "name": "Oscar Forero",
+          "photo": "assets/images/people_current/Forero Velez.jpg",
+          "details": [
+            "Structural control, Structural and Earthquake Engineering",
+            "Master of Science in Civil Engineering, Pontificia Universidad Javeriana, Cali, Colombia</br> Bachelor of Science in Civil Engineering, Pontificia Universidad Javeriana, Cali, Colombia",
+            "Email: <a href=\"mailto:oforerov@purdue.edu\">oforerov@purdue.edu</a>"
+          ]
+        },
+        {
+          "name": "Mohamed Gomaa",
+          "photo": "assets/images/people_current/Mohamed_Gomaa.png",
+          "details": [
+            "Real Time Hybrid Simulation, Control Systems",
+            "Bachelor of Science in Civil Engineering, Cairo University, Egypt",
+            "Master of Science in Civil Engineering, University at Buffalo, Buffalo, NY",
+            "Email: <a href=\"mailto:gomaam@purdue.edu\">gomaam@purdue.edu</a>"
+          ]
+        },
+        {
+          "name": "Juan Nicolas Villamizar",
+          "photo": "assets/images/people_current/Nicolas.jpg",
+          "details": [
+            "Earthquake Engineering, Experimental Evaluation of Structures, Structural Control, Machine Learning in Structural Engineering",
+            "Master of Science in Civil Engineering, Universidad de los Andes, Colombia",
+            "Bachelor of Arts in Economics, Universidad de los Andes, Colombia",
+            "Bachelor of Science in Civil Engineering, Universidad de los Andes, Colombia",
+            "Email: <a href=\"mailto:jvillam@purdue.edu\">jvillam@purdue.edu</a>"
+          ]
+        },
+        {
+          "name": "Lalit Dongare",
+          "photo": "assets/images/people_current/Lalit.png",
+          "details": [
+            "Cyber-Physical Systems, Real Time Hybrid Simulation",
+            "Bachelor of Technology in Civil Engineering, Vellore Institute of Technology, Vellore, India",
+            "Master of Technology in Civil Engineering (Specialization in Structural Engineering), Veermata Jijabai Technological Institute, Maharashtra, India",
+            "Email: <a href=\"mailto:ldongare@purdue.edu\">ldongare@purdue.edu</a>"
+          ]
+        },
+        {
+          "name": "Bahadir Gulesmen",
+          "photo": "assets/images/people_current/Bahadir_Gulesmen.png",
+          "details": [
+            "Computer vision, Structural and Earthquake Engineering, Deep Learning",
+            "Bachelor of Science in Civil Engineering, Yildiz Technical University, Istanbul, Turkey</br> Master of Science in Civil Engineering, Istanbul Technical University, Istanbul, Turkey",
+            "Email: <a href=\"mailto:bgulesme@purdue.edu\">bgulesme@purdue.edu</a>"
+          ]
+        },
+        {
+          "name": "Julian David Calonge Florez",
+          "photo": "assets/images/people_current/Julian_David_Calonge_Florez.jpg",
+          "details": [
+            "Structural Control, Computational Modeling, Resilient Extraterrestrial Habitats",
+            "Master of Science in Civil Engineering, Universidad del Valle, Cali, Colombia</br> Bachelor of Science in Civil Engineering, Universidad del Valle, Cali, Colombia",
+            "Email: <a href=\"mailto:jcalonge@purdue.edu\">jcalonge@purdue.edu</a>"
+          ]
+        }
+      ]
+    }
+  ],
+  "former": [
+    {
+      "title": "Former Post-Doctoral Researchers",
+      "people": [
+        {
+          "name": "Xiaoyu Liu",
+          "photo": "assets/images/people_current/Xiaoyu Liu.jpg",
+          "photoWidth": 115,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Alana Lund",
+          "photo": "assets/images/people_old/postdocs/Alana.jpg",
+          "photoWidth": 115,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Yuguang Fu",
+          "photo": "assets/images/people_old/postdocs/Yuguang.JPG",
+          "photoWidth": 115,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Ali Lenjani",
+          "photo": "assets/images/people_old/postdocs/Ali-Lenjani.jpeg",
+          "photoWidth": 115,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Amin Maghareh",
+          "photo": "assets/images/people_old/postdocs/Amin.png",
+          "photoWidth": 115,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Chul Min Yeum",
+          "photo": "assets/images/people_old/postdocs/Chul.JPG",
+          "photoWidth": 115,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Guirong Yan",
+          "photo": "assets/images/people_old/postdocs/Grace.jpg",
+          "photoWidth": 115,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "GunJin Yun",
+          "photo": "assets/images/people_old/postdocs/yun.jpg",
+          "photoWidth": 108,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Bong-Hwan Koh",
+          "photo": "assets/images/people_old/postdocs/bhk.jpg",
+          "photoWidth": 139,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Ping Tan",
+          "photo": "assets/images/people_old/postdocs/drtan1.jpg",
+          "photoWidth": 135,
+          "photoHeight": 140,
+          "details": []
+        }
+      ]
+    },
+    {
+      "title": "Former Doctoral Students",
+      "people": [
+        {
+          "name": "Herta Montoya",
+          "photo": "assets/images/people_current/herta.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Xin Zhang",
+          "photo": "assets/images/people_current/Xin.JPEG",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Lissette Janet Iturburu Altamirano",
+          "photo": "assets/images/people_current/Lissette.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Luca Vaccino",
+          "photo": "assets/images/people_current/Luca Vaccino.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Christina McNichol",
+          "photo": "assets/images/people_current/Christina.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Johnny Condori",
+          "photo": "assets/images/people_old/docs/JohnnyCondori.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Xiaoyu Liu",
+          "photo": "assets/images/people_old/docs/Xiaoyu%20Liu.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Alana Lund",
+          "photo": "assets/images/people_old/docs/Alana.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Ali Lenjani",
+          "photo": "assets/images/people_old/docs/Ali-Lenjani.jpeg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Jongseong 'Brad' Choi",
+          "photo": "assets/images/people_old/docs/brad.jpeg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Christian Silva",
+          "photo": "assets/images/people_old/docs/Christen.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Daniel Gomez",
+          "photo": "assets/images/people_old/docs/Daniel.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Francisco Pena",
+          "photo": "assets/images/people_old/docs/Francisco.png",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Amin Maghareh",
+          "photo": "assets/images/people_old/docs/Amin.png",
+          "photoWidth": 107,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Chul Min Yeum",
+          "photo": "assets/images/people_old/docs/Chul.JPG",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Ge 'Gaby' Ou",
+          "photo": "assets/images/people_old/docs/ge_ou.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Zhuoxiong 'Charlie' Sun",
+          "photo": "assets/images/people_old/docs/charlie.png",
+          "photoWidth": 107,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Ali Irmak Ozdagli",
+          "photo": "assets/images/people_old/docs/ali1.jpg",
+          "photoWidth": 93,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Nestor Castaneda",
+          "photo": "assets/images/people_old/docs/nestor.jpg",
+          "photoWidth": 114,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Tony Friedman",
+          "photo": "assets/images/people_old/docs/Tony.jpg",
+          "photoWidth": 112,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Xiuyu Gao",
+          "photo": "assets/images/people_old/docs/xiuyu.jpg",
+          "photoWidth": 122,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Wei Song",
+          "photo": "assets/images/people_old/docs/songwei.jpg",
+          "photoWidth": 123,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Chencheng Wu",
+          "photo": "assets/images/people_old/docs/chencheng.jpg",
+          "photoWidth": 131,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Diego Giraldo",
+          "photo": "assets/images/people_old/docs/diego.jpg",
+          "photoWidth": 119,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Yumei Wang",
+          "photo": "assets/images/people_old/docs/Yumei.jpg",
+          "photoWidth": 112,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Juan Martin Caicedo",
+          "photo": "assets/images/people_old/docs/juan.jpg",
+          "photoWidth": 135,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Osamu Yoshida",
+          "photo": "assets/images/people_old/docs/osamu.jpg",
+          "photoWidth": 135,
+          "photoHeight": 140,
+          "details": []
+        }
+      ]
+    },
+    {
+      "title": "Former Masters Students",
+      "people": [
+        {
+          "name": "Talha Faiz Mohammed",
+          "photo": "assets/images/people_current/Talha_Faiz_Mohammed.jpg",
+          "photoWidth": 110,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Benjamin Eric Wogen",
+          "photo": "assets/images/people_old/masters/Benjamin.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Sanjay Nayak",
+          "photo": "assets/images/people_old/masters/Sanjay%20Nayak.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Kenneth Alexander Pritchard",
+          "photo": "assets/images/people_old/masters/Kenneth%20Alexander%20Pritchard.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Nichole Criner",
+          "photo": "assets/images/people_old/masters/Nichole.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Jean Herfina Kwannandar",
+          "photo": "assets/images/people_old/masters/Jean.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Sunny A Sharma",
+          "photo": "assets/images/people_old/masters/Sunny.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Leslie S. Bonthron",
+          "photo": "assets/images/people_old/masters/Leslie.PNG",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Corey M Beck",
+          "photo": "assets/images/people_old/masters/corey.png",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Farida Mahmud",
+          "photo": "assets/images/people_old/masters/Farida.png",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Ziyi Zhao",
+          "photo": "assets/images/people_old/masters/Ziyi Zhao.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Ghazi Binarandi",
+          "photo": "assets/images/people_old/masters/Ghazi.JPG",
+          "photoWidth": 120,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Seungwook Seok",
+          "photo": "assets/images/people_old/masters/SeungwookSeok.jpg",
+          "photoWidth": 120,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Xinghuai Huang",
+          "photo": "assets/images/people_old/masters/Xinghuai Huang.jpg",
+          "photoWidth": 103,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Hu Huan",
+          "photo": "assets/images/people_old/masters/huanhu.jpg",
+          "photoWidth": 90,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Matthew Barnes",
+          "photo": "assets/images/people_old/masters/mbarnes.jpg",
+          "photoWidth": 93,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Sriram Sivaram Krishnan",
+          "photo": "assets/images/people_old/masters/krishnan_sriram.jpg",
+          "photoWidth": 93,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Waleed Barnawi",
+          "photo": "assets/images/people_old/masters/wally.jpg",
+          "photoWidth": 127,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Ellen Taylor",
+          "photo": "assets/images/people_old/masters/ellen.jpg",
+          "photoWidth": 113,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Erik Clayton",
+          "photo": "assets/images/people_old/masters/Erik.jpg",
+          "photoWidth": 132,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Steve Williams",
+          "photo": "assets/images/people_old/masters/Steve.jpg",
+          "photoWidth": 135,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Suzy Hyun",
+          "photo": "assets/images/people_old/masters/suzy.jpg",
+          "photoWidth": 135,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Fu Yi",
+          "photo": "assets/images/people_old/masters/FuYi.jpg",
+          "photoWidth": 135,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Laura Jansen",
+          "photo": "assets/images/people_old/masters/LauraJ.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": []
+        }
+      ]
+    },
+    {
+      "title": "Former Undergraduate Students",
+      "people": [
+        {
+          "name": "Kenzo Kamiya",
+          "photo": "assets/images/people_old/undergraduate/kenzo.PNG",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Jonghyun Kim",
+          "photo": "assets/images/people_old/undergraduate/JonghyunKim.png",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Wookjin Chung",
+          "photo": "assets/images/people_old/undergraduate/WookjinChung.png",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Luke F Wrede",
+          "photo": "assets/images/people_old/undergraduate/lucas.jpeg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Gun Wook 'Gary' Park",
+          "photo": "assets/images/people_old/undergraduate/Gary.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Parth Shadra",
+          "details": []
+        },
+        {
+          "name": "Yisong Yin",
+          "photo": "assets/images/people_old/undergraduate/Yisong.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Teal Dowd",
+          "photo": "assets/images/people_old/undergraduate/Dowd_Teal.jpg",
+          "photoWidth": 120,
+          "photoHeight": 150,
+          "details": []
+        },
+        {
+          "name": "Luke Stevenson",
+          "details": []
+        },
+        {
+          "name": "Shadman Jubaer",
+          "photo": "assets/images/people_old/undergraduate/ShadmanJubaer.jpg",
+          "photoWidth": 120,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Sarah Hacker",
+          "photo": "assets/images/people_old/undergraduate/Sarah_H.png",
+          "photoWidth": 120,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Tong Li",
+          "photo": "assets/images/people_old/undergraduate/Tong.png",
+          "photoWidth": 100,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Chris Beeler",
+          "photo": "assets/images/people_old/undergraduate/chrisBeeler.jpg",
+          "photoWidth": 105,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Yili Qian",
+          "photo": "assets/images/people_old/undergraduate/Yili.JPG",
+          "photoWidth": 90,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Craig Collins",
+          "photo": "assets/images/people_old/undergraduate/craigcollins.jpg",
+          "photoWidth": 93,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Jian Quyang",
+          "photo": "assets/images/people_old/undergraduate/OuyangJian.jpg",
+          "photoWidth": 120,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Zachary Feinstein",
+          "photo": "assets/images/people_old/undergraduate/feinstein.jpg",
+          "photoWidth": 128,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Le Yu",
+          "photo": "assets/images/people_old/undergraduate/Le_Yu.jpg",
+          "photoWidth": 112,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Yang Liu",
+          "photo": "assets/images/people_old/undergraduate/Yang_Liu.jpg",
+          "photoWidth": 99,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Lauren Linderman",
+          "photo": "assets/images/people_old/undergraduate/Lauren.jpg",
+          "photoWidth": 111,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Chris Ward",
+          "photo": "assets/images/people_old/undergraduate/chris.jpg",
+          "photoWidth": 100,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Catherine Whyte",
+          "photo": "assets/images/people_old/undergraduate/catherine.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Scott Johnson",
+          "photo": "assets/images/people_old/undergraduate/ScottJ.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Tyler Ranf",
+          "photo": "assets/images/people_old/undergraduate/Tyler.jpg",
+          "photoWidth": 138,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Euridice Oware",
+          "photo": "assets/images/people_old/undergraduate/Oware.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Stephen Frech",
+          "photo": "assets/images/people_old/undergraduate/frech.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": []
+        },
+        {
+          "name": "Keenan Bull",
+          "photo": "assets/images/people_old/undergraduate/keenan.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": []
+        }
+      ]
+    },
+    {
+      "title": "Former Visiting Scholars",
+      "people": [
+        {
+          "name": "Ingrid Elizabeth Madera Sierra",
+          "photo": "assets/images/people_old/visiting/Ingrid%20Elizabeth%20Madera%20Sierra.png",
+          "photoWidth": 103,
+          "photoHeight": 140,
+          "details": [
+            "GraduateResearcher"
+          ]
+        },
+        {
+          "name": "ShenKai-Peng",
+          "photo": "assets/images/people_old/visiting/ShenKai-Peng.jpg",
+          "photoWidth": 130,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Yunjia Tong",
+          "photo": "assets/images/people_old/visiting/yunjia.PNG",
+          "photoWidth": 113,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Jun Dai",
+          "photo": "assets/images/people_old/visiting/jun.jpg",
+          "photoWidth": 113,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Red Lee",
+          "photo": "assets/images/people_old/visiting/RedLee.JPG",
+          "photoWidth": 113,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Sherif Hassnien",
+          "photo": "assets/images/people_old/visiting/Sherif.jpg",
+          "photoWidth": 113,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Jie Liu",
+          "photo": "assets/images/people_old/visiting/JieLiu.png",
+          "photoWidth": 113,
+          "photoHeight": 140,
+          "details": [
+            "Visiting Professor"
+          ]
+        },
+        {
+          "name": "Felipe Castro",
+          "photo": "assets/images/people_old/visiting/Felipe.png",
+          "photoWidth": 113,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Feihong Xu",
+          "photo": "assets/images/people_old/visiting/Feihong Xu.jpg",
+          "photoWidth": 113,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Ge Yang",
+          "photo": "assets/images/people_old/visiting/GeYang.JPG",
+          "photoWidth": 113,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Dr. Bin Xu",
+          "photo": "assets/images/people_old/visiting/Bin Xu.jpg",
+          "photoWidth": 117,
+          "photoHeight": 140,
+          "details": [
+            "Curtis Visiting Professor"
+          ]
+        },
+        {
+          "name": "Fangshu Lin",
+          "photo": "assets/images/people_old/visiting/Fangshu.jpg",
+          "photoWidth": 120,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Xin 'Cindy' Li",
+          "photo": "assets/images/people_old/visiting/Cindy.jpg",
+          "photoWidth": 120,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Sara Arango",
+          "photo": "assets/images/people_old/visiting/saraArango2.jpg",
+          "photoWidth": 89,
+          "photoHeight": 140,
+          "details": [
+            "Undergraduate Researcher"
+          ]
+        },
+        {
+          "name": "Jie Liu",
+          "photo": "assets/images/people_old/visiting/liuj.jpg",
+          "photoWidth": 139,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Ken Ogorzalek",
+          "photo": "assets/images/people_old/visiting/Ken.jpg",
+          "photoWidth": 87,
+          "photoHeight": 140,
+          "details": [
+            "Undergraduate Researcher"
+          ]
+        },
+        {
+          "name": "Dr. Lin Liu",
+          "photo": "assets/images/people_old/visiting/LinLiu.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": [
+            "Research Professor"
+          ]
+        },
+        {
+          "name": "Mauricio Zapateiro",
+          "photo": "assets/images/people_old/visiting/mauricio.jpg",
+          "photoWidth": 130,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Dr. Faycal Ikhuane",
+          "photo": "assets/images/people_old/visiting/ikhouane.jpg",
+          "photoWidth": 128,
+          "photoHeight": 140,
+          "details": [
+            "Research Professor"
+          ]
+        },
+        {
+          "name": "Luca Giacosa",
+          "photo": "assets/images/people_old/visiting/Luca.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": [
+            "Undergraduate Researcher"
+          ]
+        },
+        {
+          "name": "Geoff Burrell",
+          "photo": "assets/images/people_old/visiting/Jeff.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": [
+            "Undergraduate Researcher"
+          ]
+        },
+        {
+          "name": "Anthony Mizumori",
+          "photo": "assets/images/people_old/visiting/Anthony.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": [
+            "Undergraduate Researcher"
+          ]
+        },
+        {
+          "name": "Kohei Takamura",
+          "photo": "assets/images/people_old/visiting/Kohei.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Manolo Soto-Fournier",
+          "photo": "assets/images/people_old/visiting/manolo2.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": [
+            "Undergraduate Researcher"
+          ]
+        },
+        {
+          "name": "Carlos Monroy",
+          "photo": "assets/images/people_old/visiting/carlos.jpg",
+          "photoWidth": 103,
+          "photoHeight": 140,
+          "details": [
+            "Graduate Researcher"
+          ]
+        },
+        {
+          "name": "Barbara Nepote",
+          "photo": "assets/images/people_old/visiting/BarbaraN.jpg",
+          "photoWidth": 140,
+          "photoHeight": 140,
+          "details": [
+            "Visiting Professor"
+          ]
+        }
+      ]
+    }
+  ]
+}

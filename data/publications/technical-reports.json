@@ -1,0 +1,101 @@
+[
+  {
+    "id": "iisl-report-011-empowering-the-indiana-bridge-inventory-database",
+    "number": "IISL_Report_011",
+    "authors": "Leslie Bonthron; Corey Beck; Alana Lund; Farida Mahmud; Xin Zhang; Rebeca Orellana Montano; Shirley Dyke; Julio Ramirez; Yenan Cao; George P. Mavroeidis",
+    "year": 2021,
+    "title": "Empowering the Indiana Bridge Inventory Database Toward Rapid Seismic Vulnerability Assessment",
+    "url": "https://docs.lib.purdue.edu/jtrp/1742/",
+    "details": ""
+  },
+  {
+    "id": "iisl-report-010-image-based-collection-and-measurements-for",
+    "number": "IISL_Report_010",
+    "authors": "Chul Min Yeum; Anup Mohan; Shirley Dyke; Mohanmmad Jahanshahi; Jongseong Choi; Ziyi Zhao; Ali Lenjani; Julio A. Ramirez",
+    "year": 2017,
+    "title": "Image-Based Collection and Measurements for Construction Pay Items",
+    "url": "https://docs.lib.purdue.edu/jtrp/1646/",
+    "details": ""
+  },
+  {
+    "id": "iisl-report-009-acceleration-based-automated-vehicle-classification-on",
+    "number": "IISL_Report_009",
+    "authors": "Chul Min Yeum; Shirley Dyke; Christian Silva; Ricardo Basora Rovira",
+    "year": 2015,
+    "title": "Acceleration-based Automated Vehicle Classification on Mobile Bridges using Computer Vision Techniques",
+    "url": "../Publications/Technical Reports/IISL_Report_009.pdf",
+    "details": ""
+  },
+  {
+    "id": "iisl-report-008-enabling-role-of-hybrid-simulation-within",
+    "number": "IISL_Report_008",
+    "authors": "Daniel Gomez; Shirley Dyke; Amin Maghareh",
+    "year": 2014,
+    "title": "Enabling role of hybrid simulation within the NEES infrastructure in advancing earthquake engineering practice and research",
+    "url": "../Publications/Technical Reports/IISL_Report_008.pdf",
+    "details": "https://nees.org/resources/13496."
+  },
+  {
+    "id": "iisl-report-007-development-of-an-arduino-based-wireless",
+    "number": "IISL_Report_007",
+    "authors": "Z. Sun, F. Pena, A. Wilbee and S.J. Dyke",
+    "year": 2014,
+    "title": "Development of an Arduino-Based Wireless Control System",
+    "url": "../Publications/Technical Reports/IISL_Report_007.pdf",
+    "details": "https://nees.org/resources/13294."
+  },
+  {
+    "id": "iisl-report-006-verification-of-real-time-hybrid-simulation",
+    "number": "IISL_Report_006",
+    "authors": "Ali I. Ozdagli; Wang Xi; Ge Ou; Shirley J. Dyke; Jian Zhang; Bin Wu",
+    "year": 2014,
+    "title": "Verification of Real-time Hybrid Simulation with Shake Table Tests for a Three Story Structure Equipped with MR Damper",
+    "url": "../Publications/Technical Reports/IISL_Report_006.pdf",
+    "details": "https://nees.org/resources/12822."
+  },
+  {
+    "id": "iisl-report-004-establishing-predictive-indicators-for-stability-and",
+    "number": "IISL_Report_004",
+    "authors": "Amin Maghareh; Shirley J. Dyke; Arun Prakash; Jeffrey F. Rhoads",
+    "year": 2013,
+    "title": "Establishing Predictive Indicators for Stability and Performance of SDOF Real-time Hybrid Simulation",
+    "url": "../Publications/Technical Reports/IISL_Report_004.pdf",
+    "details": "http://nees.org/resources/7332."
+  },
+  {
+    "id": "iisl-report-003-development-and-experimental-validation-of-a",
+    "number": "IISL_Report_003",
+    "authors": "Anthony Friedman; Shirley Dyke",
+    "year": 2013,
+    "title": "Development and Experimental Validation of a New Control Strategy Considering Device Dynamics for Large-Scale MR Dampers using Real-Time Hybrid Simulation",
+    "url": "../Publications/Technical Reports/IISL_Report_003.pdf",
+    "details": "http://nees.org/resources/6622."
+  },
+  {
+    "id": "iisl-report-002-development-and-validation-of-a-computational",
+    "number": "IISL_Report_002",
+    "authors": "Nestor Eduardo Castaneda-Aguilar; Xiuyu Gao; Shirley Dyke",
+    "year": 2012,
+    "title": "Development and Validation of a Computational Tool for Real-time Hybrid of Steel Frame Structures",
+    "url": "../Publications/Technical Reports/IISL_Report_002.pdf",
+    "details": "http://nees.org/resources/5080."
+  },
+  {
+    "id": "iisl-report-001-development-and-validation-of-a-robust",
+    "number": "IISL_Report_001",
+    "authors": "Xiuyu Gao; Nestor Eduardo Castaneda-Aguilar; Shirley Dyke",
+    "year": 2012,
+    "title": "Development and Validation of a Robust Actuator Motion Controller for Real-time Hybrid Simulation Applications",
+    "url": "../Publications/Technical Reports/IISL_Report_001.pdf",
+    "details": "http://nees.org/resources/4251."
+  },
+  {
+    "id": "1994-dyke-experimental-verification-of-acceleration-feedback-control-strategies",
+    "number": "NCEER-94-0024",
+    "authors": "Dyke, S.J., Spencer, B.F., Quast, P., Sain, M.K., Kaspari, D.C., & Soong, T.T.",
+    "year": 1994,
+    "title": "Experimental Verification of Acceleration Feedback Control Strategies for an Active Tendon System",
+    "url": "https://engineering.purdue.edu/IISL/Publications/Journal/Buffalo.report.pdf",
+    "details": "National Center for Earthquake Engineering Research, University at Buffalo."
+  }
+]

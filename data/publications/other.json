@@ -1,0 +1,29 @@
+[
+  {
+    "id": "2009-tidwell-towards-configurable-real-time-hybrid-structural-testing",
+    "authors": "Tidwell, T., Gao, X., Huang, H., Lu, C., Dyke, S.J., & Gill, C.",
+    "year": 2009,
+    "title": "Towards Configurable Real-Time Hybrid Structural Testing: A Cyber-Physical Systems Approach",
+    "url": "http://www.cse.wustl.edu/~lu/papers/isorc09-cirst.pdf",
+    "venue": "Proceedings of 12th IEEE International Symposium on Object/Component/Service-Oriented Real-Time Distributed Computing (ISORC'09)",
+    "details": ""
+  },
+  {
+    "id": "2016-wilbee-quantifying-recovery-for-structures-incorporating-control",
+    "authors": "Wilbee, A., Pena, F., Dyke, S.J., Bilionis, I., & Pandita, P.",
+    "year": 2016,
+    "title": "Quantifying Recovery for Structures Incorporating Control",
+    "url": "https://www.icevirtuallibrary.com/doi/abs/10.1680/tfitsi.61279.645",
+    "venue": "International Conference on Smart Infrastructure and Construction (ICSIC)",
+    "details": "Cambridge Centre for Smart Infrastructure and Construction, Cambridge, UK."
+  },
+  {
+    "id": "2015-wilbee-fragility-analysis-of-structures-incorporating-control",
+    "authors": "Wilbee, A., Pena, F., Condori, J., Sun, Z., & Dyke, S.J.",
+    "year": 2015,
+    "title": "Fragility Analysis of Structures Incorporating Control",
+    "url": "https://www.semanticscholar.org/paper/Fragility-Analysis-of-Structures-Incorporating-Wilbee-Pena/46b6336bbfd3d96436f44edf1cd875417894bd92",
+    "venue": "6th International Conference on Advances in Experimental Structural Engineering - 11th International Workshop on Advanced Smart Materials and Smart Structures Technology (6AESE/11ANCRiSST)",
+    "details": "University of Illinois, Urbana-Champaign, IL."
+  }
+]
