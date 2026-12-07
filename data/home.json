@@ -1,9 +1,8 @@
 {
   "latestNewsCount": 4,
   "lead": "Headed by Dr. Shirley J. Dyke at Purdue University, the lab works to bring technological advances to infrastructure design and implementation.",
-  "about": "The Intelligent Infrastructure Systems Laboratory works to bring technological advances to infrastructure design and implementation. Headed by Dr. Shirley J. Dyke, the lab joins the fields of Mechanical and Civil Engineering for the betterment of our building systems. Our projects range widely through the interconnections of these two fields. One of the primary focuses of the group is the development of the Real Time Hybrid Simulation technique, which couples physical and numerical systems to produce a full structural experiment. Several students also study structural control techniques, particularly methods incorporating base isolation devices and magneto-rheological dampers. Vision based monitoring strategies are also a focus of the group, as students develop and improve methods to detect and report structural damage.",
+  "about": "The lab joins the fields of Mechanical and Civil Engineering for the betterment of our building systems. Our projects range widely through the interconnections of these two fields. One of the primary focuses of the group is the development of the Real Time Hybrid Simulation technique, which couples physical and numerical systems to produce a full structural experiment. Several students also study structural control techniques, particularly methods incorporating base isolation devices and magneto-rheological dampers. Vision based monitoring strategies are also a focus of the group, as students develop and improve methods to detect and report structural damage.",
   "youtube": "https://www.youtube.com/channel/UCfPzbZDaMfjJmax22v6GCDg",
-  "facilityPoster": "assets/images/homepage/CIRST.png",
   "involved": [
     {
       "title": "Graduate students",
@@ -51,39 +50,55 @@
   "photos": [
     {
       "src": "assets/images/homepage/MSSC_2025_Purdue.jpg",
-      "alt": "Midwest Smart Structures Colloquium 2025 at Purdue"
+      "alt": "The lab at the 2025 Midwest Smart Structures Colloquium, Purdue",
+      "caption": "Midwest Smart Structures Colloquium, Purdue, 2025"
     },
     {
       "src": "assets/images/homepage/Colloquim.jpg",
-      "alt": "IISL members at a colloquium"
+      "alt": "IISL members at a colloquium",
+      "caption": "IISL members at a colloquium"
     },
     {
       "src": "assets/images/homepage/IISL_Team_in_2023.jpg",
-      "alt": "The IISL team in 2023"
+      "alt": "The IISL team at the 2023 Midwest Smart Structures Colloquium",
+      "caption": "IISL team, Midwest Smart Structures Colloquium, 2023",
+      "trimBottom": 0.06
     },
     {
       "src": "assets/images/homepage/Farewell Party for Alana and Ingrid.jpg",
-      "alt": "Farewell party for Alana and Ingrid"
+      "alt": "Farewell party for Alana Lund and Ingrid Elizabeth Madera Sierra",
+      "caption": "Farewell party for Alana Lund and Ingrid Elizabeth Madera Sierra, summer 2022",
+      "trimBottom": 0.06
     },
     {
       "src": "assets/images/homepage/EMI 2022_resize.jpg",
-      "alt": "IISL at the EMI 2022 conference"
+      "alt": "IISL members at the EMI 2022 awards banquet",
+      "caption": "EMI 2022 awards banquet, Johns Hopkins University, May 2022",
+      "trimBottom": 0.06
     },
     {
       "src": "assets/images/homepage/Happy_Hollow_2021_Summer.jpg",
-      "alt": "IISL summer 2021 gathering at Happy Hollow"
+      "alt": "IISL team picnic at Happy Hollow park",
+      "caption": "IISL team picnic, summer 2021",
+      "trimBottom": 0.06
     },
     {
       "src": "assets/images/homepage/ID_Truss.jpg",
-      "alt": "Highway sign truss test structure"
+      "alt": "A graduate researcher testing a highway sign truss in the lab",
+      "caption": "Identifying a highway sign truss, spring 2011",
+      "trimBottom": 0.06
     },
     {
       "src": "assets/images/homepage/IISL_Team.jpg",
-      "alt": "The IISL team"
+      "alt": "IISL research team members",
+      "caption": "IISL research team, fall 2014",
+      "trimBottom": 0.06
     },
     {
       "src": "assets/images/homepage/GabyGrad1.png",
-      "alt": "Graduation celebration"
+      "alt": "Graduation party for Gaby (Ge) Ou",
+      "caption": "Graduation party for Gaby (Ge) Ou, summer 2016",
+      "trimBottom": 0.06
     }
   ]
 }

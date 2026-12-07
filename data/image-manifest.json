@@ -1,29 +1,29 @@
 {
  "assets/images/facility/2storyexp.jpg": {
-  "hash": "1d2b02c1",
+  "hash": "0a0955b2",
   "role": "facility",
-  "w": 457,
+  "w": 429,
   "h": 685,
   "variants": [
    [
-    457,
-    "assets/opt/facility/2storyexp-1d2b02c1-457.webp"
+    429,
+    "assets/opt/facility/2storyexp-0a0955b2-429.webp"
    ]
   ]
  },
  "assets/images/facility/Bridge-BC.jpg": {
-  "hash": "703bda7f",
+  "hash": "3ceaeaeb",
   "role": "facility",
-  "w": 922,
-  "h": 1632,
+  "w": 1632,
+  "h": 922,
   "variants": [
    [
     480,
-    "assets/opt/facility/bridge-bc-703bda7f-480.webp"
+    "assets/opt/facility/bridge-bc-3ceaeaeb-480.webp"
    ],
    [
-    922,
-    "assets/opt/facility/bridge-bc-703bda7f-922.webp"
+    960,
+    "assets/opt/facility/bridge-bc-3ceaeaeb-960.webp"
    ]
   ]
  },
@@ -40,18 +40,18 @@
   ]
  },
  "assets/images/facility/HWY-Truss.jpg": {
-  "hash": "13a27235",
+  "hash": "95e0b707",
   "role": "facility",
-  "w": 922,
-  "h": 1632,
+  "w": 1632,
+  "h": 922,
   "variants": [
    [
     480,
-    "assets/opt/facility/hwy-truss-13a27235-480.webp"
+    "assets/opt/facility/hwy-truss-95e0b707-480.webp"
    ],
    [
-    922,
-    "assets/opt/facility/hwy-truss-13a27235-922.webp"
+    960,
+    "assets/opt/facility/hwy-truss-95e0b707-960.webp"
    ]
   ]
  },
@@ -72,18 +72,18 @@
   ]
  },
  "assets/images/facility/ShakeTable-Tele.jpg": {
-  "hash": "57dbc687",
+  "hash": "a5624a21",
   "role": "facility",
-  "w": 922,
-  "h": 1632,
+  "w": 1632,
+  "h": 922,
   "variants": [
    [
     480,
-    "assets/opt/facility/shaketable-tele-57dbc687-480.webp"
+    "assets/opt/facility/shaketable-tele-a5624a21-480.webp"
    ],
    [
-    922,
-    "assets/opt/facility/shaketable-tele-57dbc687-922.webp"
+    960,
+    "assets/opt/facility/shaketable-tele-a5624a21-960.webp"
    ]
   ]
  },
@@ -104,18 +104,18 @@
   ]
  },
  "assets/images/facility/ShakeTable-XPc.jpg": {
-  "hash": "3169320c",
+  "hash": "2018198d",
   "role": "facility",
-  "w": 922,
-  "h": 1632,
+  "w": 1632,
+  "h": 922,
   "variants": [
    [
     480,
-    "assets/opt/facility/shaketable-xpc-3169320c-480.webp"
+    "assets/opt/facility/shaketable-xpc-2018198d-480.webp"
    ],
    [
-    922,
-    "assets/opt/facility/shaketable-xpc-3169320c-922.webp"
+    960,
+    "assets/opt/facility/shaketable-xpc-2018198d-960.webp"
    ]
   ]
  },
@@ -164,130 +164,130 @@
   ]
  },
  "assets/images/homepage/EMI 2022_resize.jpg": {
-  "hash": "800ebd60",
+  "hash": "7c759fda",
   "role": "hero",
   "w": 940,
-  "h": 679,
+  "h": 638,
   "variants": [
    [
     640,
-    "assets/opt/homepage/emi-2022-resize-800ebd60-640.webp"
+    "assets/opt/homepage/emi-2022-resize-7c759fda-640.webp"
    ],
    [
     940,
-    "assets/opt/homepage/emi-2022-resize-800ebd60-940.webp"
+    "assets/opt/homepage/emi-2022-resize-7c759fda-940.webp"
    ]
   ]
  },
  "assets/images/homepage/Farewell Party for Alana and Ingrid.jpg": {
-  "hash": "625aeaa9",
+  "hash": "6ecf2ad7",
   "role": "hero",
   "w": 980,
-  "h": 736,
+  "h": 692,
   "variants": [
    [
     640,
-    "assets/opt/homepage/farewell-party-for-alana-and-ingrid-625aeaa9-640.webp"
+    "assets/opt/homepage/farewell-party-for-alana-and-ingrid-6ecf2ad7-640.webp"
    ],
    [
     980,
-    "assets/opt/homepage/farewell-party-for-alana-and-ingrid-625aeaa9-980.webp"
+    "assets/opt/homepage/farewell-party-for-alana-and-ingrid-6ecf2ad7-980.webp"
    ]
   ]
  },
  "assets/images/homepage/GabyGrad1.png": {
-  "hash": "14c25801",
+  "hash": "62acc0c7",
   "role": "hero",
   "w": 1497,
-  "h": 1121,
+  "h": 1054,
   "variants": [
    [
     640,
-    "assets/opt/homepage/gabygrad1-14c25801-640.webp"
+    "assets/opt/homepage/gabygrad1-62acc0c7-640.webp"
    ],
    [
     1280,
-    "assets/opt/homepage/gabygrad1-14c25801-1280.webp"
+    "assets/opt/homepage/gabygrad1-62acc0c7-1280.webp"
    ],
    [
     1497,
-    "assets/opt/homepage/gabygrad1-14c25801-1497.webp"
+    "assets/opt/homepage/gabygrad1-62acc0c7-1497.webp"
    ]
   ]
  },
  "assets/images/homepage/Happy_Hollow_2021_Summer.jpg": {
-  "hash": "ca927ff6",
+  "hash": "2422d765",
   "role": "hero",
   "w": 1190,
-  "h": 787,
+  "h": 740,
   "variants": [
    [
     640,
-    "assets/opt/homepage/happy-hollow-2021-summer-ca927ff6-640.webp"
+    "assets/opt/homepage/happy-hollow-2021-summer-2422d765-640.webp"
    ],
    [
     1190,
-    "assets/opt/homepage/happy-hollow-2021-summer-ca927ff6-1190.webp"
+    "assets/opt/homepage/happy-hollow-2021-summer-2422d765-1190.webp"
    ]
   ]
  },
  "assets/images/homepage/ID_Truss.jpg": {
-  "hash": "a6c76634",
+  "hash": "3802e112",
   "role": "hero",
   "w": 1605,
-  "h": 1123,
+  "h": 1056,
   "variants": [
    [
     640,
-    "assets/opt/homepage/id-truss-a6c76634-640.webp"
+    "assets/opt/homepage/id-truss-3802e112-640.webp"
    ],
    [
     1280,
-    "assets/opt/homepage/id-truss-a6c76634-1280.webp"
+    "assets/opt/homepage/id-truss-3802e112-1280.webp"
    ],
    [
     1605,
-    "assets/opt/homepage/id-truss-a6c76634-1605.webp"
+    "assets/opt/homepage/id-truss-3802e112-1605.webp"
    ]
   ]
  },
  "assets/images/homepage/IISL_Team_in_2023.jpg": {
-  "hash": "38676a7b",
+  "hash": "31cd63d3",
   "role": "hero",
   "w": 2977,
-  "h": 2237,
+  "h": 2103,
   "variants": [
    [
     640,
-    "assets/opt/homepage/iisl-team-in-2023-38676a7b-640.webp"
+    "assets/opt/homepage/iisl-team-in-2023-31cd63d3-640.webp"
    ],
    [
     1280,
-    "assets/opt/homepage/iisl-team-in-2023-38676a7b-1280.webp"
+    "assets/opt/homepage/iisl-team-in-2023-31cd63d3-1280.webp"
    ],
    [
     1920,
-    "assets/opt/homepage/iisl-team-in-2023-38676a7b-1920.webp"
+    "assets/opt/homepage/iisl-team-in-2023-31cd63d3-1920.webp"
    ]
   ]
  },
  "assets/images/homepage/IISL_Team.jpg": {
-  "hash": "5b555ab8",
+  "hash": "a256b6f3",
   "role": "hero",
   "w": 1650,
-  "h": 1096,
+  "h": 1030,
   "variants": [
    [
     640,
-    "assets/opt/homepage/iisl-team-5b555ab8-640.webp"
+    "assets/opt/homepage/iisl-team-a256b6f3-640.webp"
    ],
    [
     1280,
-    "assets/opt/homepage/iisl-team-5b555ab8-1280.webp"
+    "assets/opt/homepage/iisl-team-a256b6f3-1280.webp"
    ],
    [
     1650,
-    "assets/opt/homepage/iisl-team-5b555ab8-1650.webp"
+    "assets/opt/homepage/iisl-team-a256b6f3-1650.webp"
    ]
   ]
  },

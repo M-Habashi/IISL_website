@@ -18,13 +18,14 @@ The IISL pages are **generated**. All content lives in `data/` (structured recor
   - `data/image-manifest.json`: **generated** list of the resized photos (see "Photos" below). Do not edit it by hand.
 - `site/`: the generator (plain Node.js, no npm packages):
   - `site/build.mjs`: builds the pages. `node site/build.mjs --check` fails if a generated page is out of date.
-  - `site/config.mjs`: menus, the list of publication types and the list of designs.
+  - `site/config.mjs`: menus and the list of publication types.
   - `site/lib/`: shared page layout, renderers and data validation.
 - `index.html`, `pages/`: **generated** IISL pages (same URLs as before). Keep `index.html` at the repository root.
 - `publications_modern/`: the "modern view" of the publications (React/Vite). It reads the same `data/publications/*.json` files.
 - `assets/`: files used by the IISL pages:
-  - `assets/site/`: the stylesheets (`base.css` plus one `design-*.css` per design) and `site.js`.
-  - `assets/fonts/`: the fonts, hosted here so that pages do not call other servers.
+  - `assets/site/`: `site.css` (the look of every page) and `site.js` (menu, slideshow, fade-ins, publication filter, photo viewer).
+  - `assets/vendor/tsparticles-3.9.1/`: the particle library (tsParticles, MIT licence) behind the page titles. `site.js` loads it after the page has loaded.
+  - `assets/fonts/`: the font (Reddit Sans), hosted here so that pages do not call other servers.
   - `assets/images/`: the original photos. `assets/opt/`: **generated** resized WebP copies that the pages actually load.
   - `assets/videos/`
   - `assets/css/`, `assets/js/`, `assets/SpryAssets/`: files of the previous design, no longer used by the pages.
@@ -87,16 +88,16 @@ Optional `"linkNote": "full text available from May 2027"` prints a short note a
 ```json
 { "date": "2026-12-06",
   "text": ["First paragraph.", "Second paragraph, may contain <a href=\"https://...\">a link</a>."],
-  "images": [{ "src": "assets/images/News/2026/photo.jpg", "caption": "Optional caption" }] }
+  "images": [{ "src": "assets/images/News/2026/photo.jpg", "caption": "Optional caption", "alt": "Optional description for screen readers" }] }
 ```
 
-`images` is optional. The homepage shows the latest `latestNewsCount` items (`data/home.json`).
+`images` is optional. An optional `"title"` is shown as the item's headline; without one, the headline is the talk or paper title quoted in the text (`titled "..."`), if there is one. The homepage shows the latest `latestNewsCount` items (`data/home.json`), one per date, so that several items about the same event do not fill it.
 
-**Homepage:** `data/home.json`. `lead` is the line under the lab name, `about` the paragraph below it, `photos` the hero photos (`src` and `alt`), `involved` the "Join the lab" blocks and `visit` the address lines.
+**Homepage:** `data/home.json`. `lead` is the line under the lab name, `about` the paragraph below it, `photos` the hero photos (`src`, `alt`, a short `caption` shown under the photo, and an optional `trimBottom`, the fraction of the height to cut off the bottom, for photos that have a caption printed on them; run the photo tool after changing it), `involved` the "Join the lab" blocks and `visit` the address lines.
 
-**Research pages:** `data/projects.json`. Each page has `title` and `sections`; a section is `{"heading", "text": [paragraphs], "video"?}`.
+**Research pages:** `data/projects.json`. Each page has `title` and `sections`; a section is `{"heading", "text": [paragraphs], "video"?, "poster"?}` (`poster`: the still image shown before the video plays).
 
-**Facilities page:** `data/facilities.json`: groups (`title`) of items `{"name", "image", "text": [paragraphs]}`.
+**Facilities page:** `data/facilities.json`: groups (`title`) of items `{"name", "image", "text": [paragraphs]}`. Optional: `"poster"` (an image opened from a "Facility overview poster" link) `"ignoreOrientation": true` for a photo that the camera's orientation tag turns sideways, and `"trimSides"` (a fraction of the width) to cut lines off a photo's left and right edges (run the photo tool after changing either). The homepage shows the first photo of each group.
 
 **Photos:** pages do not load the original photos. They load resized WebP copies from `assets/opt/`. After adding or replacing a photo under `assets/images/`, run:
 
@@ -112,7 +113,7 @@ Commit the new files in `assets/opt/` and `data/image-manifest.json` together wi
 
 **Menus:** `site/config.mjs`.
 
-**Designs:** the look of the site is one stylesheet, `assets/site/design-*.css`, listed in `DESIGNS` in `site/config.mjs`. The first one in the list is the default. While `PREVIEW_SWITCHER` is `true`, every page shows a small "Design" switch at the bottom, and adding `?design=a` (or `b`, `c`) to an address opens that design directly. To settle on one design, keep only that entry in `DESIGNS`, set `PREVIEW_SWITCHER` to `false` and rebuild.
+**Look:** colours, type sizes and corner radii are the variables at the top of `assets/site/site.css` (`:root`). The site uses flat colours only (no gradients). The particle network is drawn where the markup has a `data-particles` element (homepage hero and the top of inner pages); visitors who ask their system for reduced motion or to save data get no particles and no animation.
 
 ## Local Preview
 

@@ -41,7 +41,7 @@
           "photo": "assets/images/people_current/Motahareh.jpg",
           "details": [
             "Bayesian Inference, Uncertainty Quantification, Structural Health Monitoring, Cyber-Physical Systems",
-            "Master of Science in Mechanical Engineering, Sharif University of Technology, Tehran, Iran</br> Bachelor of Science in Mechanical Engineering, University of Tehran, Tehran, Iran",
+            "Master of Science in Mechanical Engineering, Sharif University of Technology, Tehran, Iran<br /> Bachelor of Science in Mechanical Engineering, University of Tehran, Tehran, Iran",
             "Email: <a href=\"mailto:mmirfara@purdue.edu\">mmirfara@purdue.edu</a>"
           ]
         },
@@ -50,7 +50,7 @@
           "photo": "assets/images/people_current/Forero Velez.jpg",
           "details": [
             "Structural control, Structural and Earthquake Engineering",
-            "Master of Science in Civil Engineering, Pontificia Universidad Javeriana, Cali, Colombia</br> Bachelor of Science in Civil Engineering, Pontificia Universidad Javeriana, Cali, Colombia",
+            "Master of Science in Civil Engineering, Pontificia Universidad Javeriana, Cali, Colombia<br /> Bachelor of Science in Civil Engineering, Pontificia Universidad Javeriana, Cali, Colombia",
             "Email: <a href=\"mailto:oforerov@purdue.edu\">oforerov@purdue.edu</a>"
           ]
         },
@@ -90,7 +90,7 @@
           "photo": "assets/images/people_current/Bahadir_Gulesmen.png",
           "details": [
             "Computer vision, Structural and Earthquake Engineering, Deep Learning",
-            "Bachelor of Science in Civil Engineering, Yildiz Technical University, Istanbul, Turkey</br> Master of Science in Civil Engineering, Istanbul Technical University, Istanbul, Turkey",
+            "Bachelor of Science in Civil Engineering, Yildiz Technical University, Istanbul, Turkey<br /> Master of Science in Civil Engineering, Istanbul Technical University, Istanbul, Turkey",
             "Email: <a href=\"mailto:bgulesme@purdue.edu\">bgulesme@purdue.edu</a>"
           ]
         },
@@ -99,7 +99,7 @@
           "photo": "assets/images/people_current/Julian_David_Calonge_Florez.jpg",
           "details": [
             "Structural Control, Computational Modeling, Resilient Extraterrestrial Habitats",
-            "Master of Science in Civil Engineering, Universidad del Valle, Cali, Colombia</br> Bachelor of Science in Civil Engineering, Universidad del Valle, Cali, Colombia",
+            "Master of Science in Civil Engineering, Universidad del Valle, Cali, Colombia<br /> Bachelor of Science in Civil Engineering, Universidad del Valle, Cali, Colombia",
             "Email: <a href=\"mailto:jcalonge@purdue.edu\">jcalonge@purdue.edu</a>"
           ]
         }

@@ -1,5 +1,5 @@
-// The page shell shared by every generated page: head, header, menu, footer and the design switcher.
-import { DESIGNS, MENU, PREVIEW_SWITCHER, SITE_NAME, SITE_SUFFIX } from '../config.mjs';
+// The page shell shared by every generated page: head, header, menu and footer.
+import { MENU, SITE_NAME, SITE_SUFFIX } from '../config.mjs';
 import { esc } from './html.mjs';
 
 export const GENERATED_NOTE =
@@ -7,34 +7,18 @@ export const GENERATED_NOTE =
 
 const pageHref = (root, page) => (root ? page : `pages/${page}`);
 
-// Runs before first paint: picks the design (?design=b, else the saved one, else the first),
-// preloads its fonts and adds its stylesheet.
-function designLoader(root, ver) {
-  const ids = DESIGNS.map((d) => d.id).join('');
-  const fonts = JSON.stringify(Object.fromEntries(DESIGNS.map((d) => [d.id, d.fonts])));
-  return `(function(){var d=document.documentElement,k='iisl-design',m=/[?&]design=([${ids}])(?:&|$)/.exec(location.search),c=m&&m[1];try{if(c)localStorage.setItem(k,c);else c=localStorage.getItem(k)}catch(e){}if(!c||'${ids}'.indexOf(c)<0)c='${ids[0]}';d.setAttribute('data-design',c);var h='',f=${fonts}[c];for(var i=0;i<f.length;i++)h+='<link rel="preload" as="font" type="font/woff2" crossorigin href="${root}assets/fonts/'+f[i]+'.woff2">';document.write(h+'<link rel="stylesheet" id="design-css" href="${root}assets/site/design-'+c+'.css?v=${ver}">')})();`;
-}
-
-function designLinks(root, ver) {
-  const first = DESIGNS[0];
-  const fixed = first.fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${root}assets/fonts/${f}.woff2" />`).join('\n\t')
-    + `\n\t<link rel="stylesheet" id="design-css" href="${root}assets/site/design-${first.id}.css?v=${ver}" />`;
-  if (!PREVIEW_SWITCHER || DESIGNS.length < 2) return fixed;
-  return `<script>${designLoader(root, ver)}</script>\n\t<noscript><link rel="stylesheet" href="${root}assets/site/design-${first.id}.css?v=${ver}" /></noscript>`;
-}
-
 function header(p) {
   const links = MENU.map((m) => {
     const current = m.section === p.section ? ' aria-current="page"' : '';
     return `<li><a href="${pageHref(p.root, m.page)}"${current}>${esc(m.title)}</a></li>`;
   }).join('\n\t\t\t\t');
-  return `<header class="site-header">
+  return `<header class="site-header" data-header>
 	<div class="wrap site-header__in">
 		<a class="brand" href="${p.root}index.html" aria-label="${esc(SITE_NAME)}: home">
 			${p.images.img('logo.png', { root: p.root, alt: '', sizes: '80px', eager: true, cls: 'brand__mark' })}
 			<span class="brand__name">Intelligent Infrastructure<br />Systems Laboratory</span>
 		</a>
-		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__text">Menu</span></button>
 		<nav id="site-nav" class="site-nav" aria-label="Main">
 			<ul>
 				${links}
@@ -50,11 +34,16 @@ function footer(p) {
   return `<footer class="site-footer">
 	<div class="wrap site-footer__in">
 		<div class="site-footer__about">
+			<a class="site-footer__brand" href="${p.root}index.html">${p.images.img('logo.png', { root: p.root, alt: 'IISL', sizes: '80px', cls: 'site-footer__mark' })}</a>
 			<p class="site-footer__name">${esc(SITE_NAME)}</p>
-			<p>Purdue University</p>
+			<p>Purdue University, West Lafayette, Indiana</p>
 		</div>
-		<address class="site-footer__address">${address}</address>
+		<div>
+			<h2 class="site-footer__h">Visit</h2>
+			<address>${address}</address>
+		</div>
 		<nav aria-label="Footer">
+			<h2 class="site-footer__h">Explore</h2>
 			<ul class="site-footer__links">
 				${links}
 				<li><a href="${esc(p.home.youtube)}">YouTube channel</a></li>
@@ -62,13 +51,6 @@ function footer(p) {
 		</nav>
 	</div>
 </footer>`;
-}
-
-function switcher() {
-  if (!PREVIEW_SWITCHER || DESIGNS.length < 2) return '';
-  const buttons = DESIGNS.map((d, i) =>
-    `<button type="button" data-set-design="${d.id}" aria-pressed="${i === 0}">${esc(d.name)}</button>`).join('');
-  return `\n<div class="switcher" role="group" aria-label="Preview a design"><span class="switcher__label">Design</span>${buttons}</div>`;
 }
 
 /**
@@ -87,28 +69,30 @@ function switcher() {
  */
 export function layout(p) {
   const title = p.fullTitle ? p.title : `${p.title} | ${SITE_SUFFIX}`;
-  const description = p.description ? `\n\t<meta name="description" content="${esc(p.description)}" />` : '';
+  const text = p.description ?? `${p.title}: ${SITE_NAME} (IISL), Purdue University.`;
+  const description = `\n\t<meta name="description" content="${esc(text)}" />`;
   return `<!doctype html>
-<html lang="en" data-design="${DESIGNS[0].id}" data-page="${p.pageType ?? 'text'}">
+<html lang="en" data-page="${p.pageType ?? 'text'}">
 ${GENERATED_NOTE}
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>${esc(title)}</title>${description}
-	<meta name="theme-color" content="${DESIGNS[0].theme}" />
+	<meta name="theme-color" content="#000000" />
 	<link rel="icon" type="image/png" href="${p.root}favicon.png" />
-	<script>document.documentElement.classList.add('js')</script>
-	<link rel="stylesheet" href="${p.root}assets/site/base.css?v=${p.ver}" />
-	${designLinks(p.root, p.ver)}${p.head ? `\n\t${p.head}` : ''}
+	<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.IISL)document.documentElement.classList.remove('js')},4000)</script>
+	<link rel="preload" as="font" type="font/woff2" crossorigin href="${p.root}assets/fonts/reddit-sans-var.woff2" />
+	<link rel="stylesheet" href="${p.root}assets/site/site.css?v=${p.ver}" />${p.head ? `\n\t${p.head}` : ''}
 	<script src="${p.root}assets/site/site.js?v=${p.ver}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 ${header(p)}
 <main id="main">
 ${p.main.trim()}
 </main>
-${footer(p)}${switcher()}
+${footer(p)}
 </body>
 </html>
 `;

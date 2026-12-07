@@ -33,17 +33,18 @@ const ROLES = {
 const json = (p) => JSON.parse(readFileSync(join(ROOT, 'data', p), 'utf8'));
 
 function collect() {
-  const wanted = new Map(); // src -> role (first role wins; hero before others)
-  const add = (src, role) => { if (src && !wanted.has(src)) wanted.set(src, role); };
+  const wanted = new Map(); // src -> { role, trim, raw, sides } (first role wins; hero before others)
+  // raw: ignore the camera's orientation tag (for photos whose tag is wrong and turns them sideways)
+  // sides: cut this fraction off the left and the right edge (for photos with lines along their edges)
+  const add = (src, role, trim = 0, raw = false, sides = 0) => { if (src && !wanted.has(src)) wanted.set(src, { role, trim, raw, sides }); };
   const home = json('home.json');
-  for (const p of home.photos ?? []) add(p.src, 'hero');
-  add(home.facilityPoster, 'poster');
+  for (const p of home.photos ?? []) add(p.src, 'hero', p.trimBottom ?? 0); // trimBottom: cut a caption strip off the bottom
   add('logo.png', 'logo');
   const people = json('people.json');
   for (const g of people.current ?? []) for (const p of g.people) add(p.photo, 'person');
   for (const g of people.former ?? []) for (const p of g.people) add(p.photo, 'former');
   for (const n of json('news.json')) for (const i of n.images ?? []) add(i.src, 'news');
-  for (const g of json('facilities.json')) for (const i of g.items) add(i.image, 'facility');
+  for (const g of json('facilities.json')) for (const i of g.items) { add(i.image, 'facility', 0, Boolean(i.ignoreOrientation), i.trimSides ?? 0); add(i.poster, 'poster'); }
   return wanted;
 }
 
@@ -68,12 +69,12 @@ async function run() {
   const keep = new Set();
   let made = 0, skipped = 0, missing = 0, bytesIn = 0, bytesOut = 0;
 
-  for (const [src, role] of wanted) {
+  for (const [src, { role, trim, raw, sides }] of wanted) {
     const file = join(ROOT, decodeURIComponent(src));
     if (!existsSync(file)) { console.warn(`  missing photo (skipped): ${src}`); missing++; continue; }
     const data = readFileSync(file);
     bytesIn += data.length;
-    const hash = createHash('sha1').update(data).update(role + (ROLES[role].cutBlack ? ':cut' : '')).digest('hex').slice(0, 8);
+    const hash = createHash('sha1').update(data).update(role + (ROLES[role].cutBlack ? ':cut' : '') + (trim ? `:trim${trim}` : '') + (raw ? ':raw' : '') + (sides ? `:sides${sides}` : '')).digest('hex').slice(0, 8);
     const prev = old[src];
     if (prev && prev.hash === hash && prev.variants.every(([, f]) => existsSync(join(ROOT, f)))) {
       manifest[src] = prev; prev.variants.forEach(([, f]) => keep.add(f)); skipped++;
@@ -81,12 +82,20 @@ async function run() {
       continue;
     }
     const { widths, quality, cutBlack } = ROLES[role];
-    let image = sharp(data, { failOn: 'none' }).rotate(); // honour camera orientation
+    // honour camera orientation, then cut a caption strip off the bottom if asked
+    const base = sharp(data, { failOn: 'none' });
+    let image = sharp(await (raw ? base : base.rotate()).toBuffer());
+    if (sides) {
+      const m = await image.metadata();
+      const cut = Math.round(m.width * sides);
+      image = sharp(await image.extract({ left: cut, top: 0, width: m.width - 2 * cut, height: m.height }).toBuffer());
+    }
+    if (trim) {
+      const m = await image.metadata();
+      image = sharp(await image.extract({ left: 0, top: 0, width: m.width, height: Math.round(m.height * (1 - trim)) }).toBuffer());
+    }
     if (cutBlack) image = await blackToTransparent(image);
-    const meta = await image.metadata();
-    const turned = (meta.orientation ?? 1) >= 5;
-    const w = turned ? meta.height : meta.width;
-    const h = turned ? meta.width : meta.height;
+    const { width: w, height: h } = await image.metadata();
     const targets = [...new Set(widths.map((x) => Math.min(x, w)))];
     const sub = join(OUT_DIR, dirname(src).replace(/^assets\/images\/?/, '').replace(/^\.$/, '').replace(/[^A-Za-z0-9/_-]+/g, '-'));
     mkdirSync(join(ROOT, sub), { recursive: true });

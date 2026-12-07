@@ -88,6 +88,11 @@ export function loadData(root) {
 
   const home = readJson(join(dataDir, 'home.json'));
   for (const key of ['lead', 'about', 'photos', 'involved', 'visit']) if (!home[key]) problems.add('data/home.json', `needs "${key}"`);
+  (home.photos ?? []).forEach((ph, i) => {
+    const at = `data/home.json [photo ${i + 1}]`;
+    if (!ph.src || !ph.alt) problems.add(at, 'a photo needs "src" and "alt"');
+    if (ph.trimBottom !== undefined && !(ph.trimBottom >= 0 && ph.trimBottom < 0.3)) problems.add(at, '"trimBottom" is a fraction of the height, from 0 to 0.3');
+  });
 
   const projects = readJson(join(dataDir, 'projects.json'));
   projects.forEach((p) => {

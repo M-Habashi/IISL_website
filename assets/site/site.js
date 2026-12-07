@@ -1,305 +1,253 @@
-/* IISL website behaviour. No libraries. Everything here adds to pages that already work without it. */
+/* IISL website behaviour. Everything here adds to pages that already work without it.
+   The only library is tsParticles (assets/vendor), loaded after the page is idle. */
 (() => {
 	'use strict';
+	window.IISL = true;   // tells the inline head script that this file is running
 	const root = document.documentElement;
 	const $ = (s, c = document) => c.querySelector(s);
 	const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 	const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-	const design = () => root.getAttribute('data-design');
+	const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
 
 	/* ---------- menu on small screens ---------- */
 	const toggle = $('.nav-toggle');
+	const behind = () => [$('main'), $('.site-footer'), $('.skip')].filter(Boolean);
+	const setMenu = (open) => {
+		if (open === root.classList.contains('nav-open')) return;
+		root.classList.toggle('nav-open', open);
+		if (open) { $('[data-header]')?.classList.remove('is-away'); root.classList.remove('header-away'); }
+		toggle?.setAttribute('aria-expanded', String(open));
+		const t = $('.nav-toggle__text', toggle ?? document);
+		if (t) t.textContent = open ? 'Close' : 'Menu';
+		behind().forEach((el) => { el.inert = open; });
+		if (open) $('.site-nav a')?.focus({ preventScroll: true });
+		else toggle?.focus({ preventScroll: true });
+	};
 	if (toggle) {
-		const set = (open) => {
-			root.classList.toggle('nav-open', open);
-			toggle.setAttribute('aria-expanded', String(open));
-			toggle.textContent = open ? 'Close' : 'Menu';
-		};
-		toggle.addEventListener('click', () => set(!root.classList.contains('nav-open')));
-		addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-		$$('.site-nav a').forEach((a) => a.addEventListener('click', () => set(false)));
+		toggle.addEventListener('click', () => setMenu(!root.classList.contains('nav-open')));
+		addEventListener('keydown', (e) => {
+			if (!root.classList.contains('nav-open')) return;
+			if (e.key === 'Escape') setMenu(false);
+			if (e.key === 'Tab') {   // keep the keyboard inside the open menu
+				const items = [$('.brand'), toggle, ...$$('.site-nav a')].filter(Boolean);
+				const i = items.indexOf(document.activeElement);
+				const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+				e.preventDefault(); items[next].focus();
+			}
+		});
+		$$('.site-nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+		matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 	}
 
-	/* a round pause/play button: returns a function that says whether it is paused */
-	function pauseControl(btn, label) {
-		let paused = false;
+	/* ---------- header: solid once the page scrolls; steps aside while reading down ---------- */
+	const header = $('[data-header]');
+	const progress = $('.progress');
+	const progressByScript = progress && !CSS.supports('animation-timeline: scroll()');
+	let lastY = scrollY, queued = false;
+	const onScrollFrame = () => {
+		queued = false;
+		const y = scrollY;
+		if (header) {
+			header.classList.toggle('is-scrolled', y > 8);
+			if (Math.abs(y - lastY) > 6) {
+				const away = y > 320 && y > lastY && !root.classList.contains('nav-open') && !header.contains(document.activeElement);
+				header.classList.toggle('is-away', away);
+				root.classList.toggle('header-away', away);
+				lastY = y;
+			}
+		}
+		if (progressByScript) {
+			const max = document.documentElement.scrollHeight - innerHeight;
+			progress.style.setProperty('--scroll', max > 0 ? (y / max).toFixed(4) : '0');
+		}
+		lightUp();
+	};
+	addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScrollFrame); } }, { passive: true });
+	header?.addEventListener('focusin', () => { header.classList.remove('is-away'); root.classList.remove('header-away'); });
+
+	/* ---------- things fade in as they come into view ---------- */
+	// Only what starts below the fold waits; what is on screen at load is shown at once.
+	const reveals = $$('[data-reveal]');
+	if (reveals.length && !reduced && 'IntersectionObserver' in window) {
+		const io = new IntersectionObserver((entries) => {
+			for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+		}, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
+		const fold = innerHeight * 0.95;
+		const below = reveals.filter((el) => el.getBoundingClientRect().top > fold);
+		below.forEach((el) => { el.classList.add('pending'); io.observe(el); });
+		// Jumping to a part of the page: show what lands on screen at once, without the fade.
+		const showAt = (target) => {
+			if (!target) return;
+			const top = target.getBoundingClientRect().top + scrollY;
+			for (const el of $$('[data-reveal].pending:not(.is-in)')) {
+				const y = el.getBoundingClientRect().top + scrollY;
+				if (y > top - innerHeight * 0.5 && y < top + innerHeight * 1.3) { el.classList.remove('pending'); io.unobserve(el); }
+			}
+		};
+		const fromHash = () => { try { showAt(location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))); } catch { /* not an id */ } };
+		document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash.length > 1) showAt(document.getElementById(decodeURIComponent(a.hash.slice(1)))); });
+		addEventListener('hashchange', fromHash);
+		fromHash();
+	}
+
+	/* ---------- hero: the lab's photographs ----------
+	   Each photo is shown whole, on the black page. The ring around the current circle fills
+	   while the photo is shown; when it is full the next photo comes in. The ring waits while the pointer
+	   or keyboard is on the photos, while the tab is hidden, and when the pause button is pressed. */
+	function slideshow(media) {
+		const dots = $$('.dot', media), btn = $('[data-slides-pause]', media), cap = $('[data-caption]', media);
+		const SIZES = '(min-width: 1300px) 1000px, 92vw';
+		const stage = $('.hero__media', media);
+		// the caption and the circles line up with the edges of the photo on show
+		const fit = () => { const f = $$('.slide__frame', stage).at(-1); if (f) media.style.setProperty("--pw", `${f.offsetWidth}px`); };
+		fit();
+		addEventListener('resize', fit);
+		let index = 0, busy = false, wanted = null, paused = false, hover = false, focus = false;
+		const sync = () => media.classList.toggle('is-held', paused || hover || focus || document.hidden);
+		const image = (d, cls, alt) => {
+			const im = new Image();
+			im.className = cls; im.alt = alt; im.sizes = SIZES; im.decoding = 'async';
+			if (d.dataset.srcset) im.srcset = d.dataset.srcset;
+			im.src = d.dataset.photo;
+			return im;
+		};
+		const go = (i) => {
+			i = (i + dots.length) % dots.length;
+			if (busy) { wanted = i; return; }
+			if (i === index) return;
+			busy = true; index = i;
+			const d = dots[i];
+			const fig = document.createElement('figure');
+			fig.className = 'slide slide--in';
+			const frame = document.createElement('span');
+			frame.className = 'slide__frame';
+			frame.style.setProperty('--ar', d.dataset.ar || '1.7778');
+			const fg = image(d, 'slide__img', d.dataset.alt);
+			frame.append(fg);
+			fig.append(frame);
+			const show = () => {
+				const old = $$('.slide', stage);
+				old.at(-1).after(fig);
+				dots.forEach((x) => { if (x === d) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+				if (document.activeElement?.classList.contains('dot') && media.contains(document.activeElement) && wanted === null) d.focus({ preventScroll: true });
+				cap.classList.add('is-changing');
+				setTimeout(() => { cap.textContent = d.dataset.caption; cap.classList.remove('is-changing'); }, reduced ? 0 : 320);
+				fit();
+				requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.add('is-in')));
+				setTimeout(() => {
+					old.forEach((o) => o.remove());
+					fig.classList.remove('slide--in', 'is-in');
+					busy = false;
+					if (wanted !== null) { const w = wanted; wanted = null; go(w); return; }
+					idle(() => image(dots[(index + 1) % dots.length], '', ''));   // fetch the next photo early
+				}, reduced ? 0 : 1150);
+			};
+			fg.decode().then(show, show);
+		};
+		media.addEventListener('animationend', (e) => { if (e.animationName === 'slide-progress') go(index + 1); });
+		media.addEventListener('click', (e) => { const d = e.target.closest('.dot'); if (d) go(dots.indexOf(d)); });
+		media.addEventListener('keydown', (e) => {
+			if (!e.target.closest('.hero__dots')) return;
+			if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+				e.preventDefault();
+				go((wanted ?? index) + (e.key === 'ArrowRight' ? 1 : -1));
+				dots[wanted ?? index]?.focus();
+			}
+		});
+		// swipe on touch screens
+		let sx = null, sy = 0;
+		stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+		stage.addEventListener('pointerup', (e) => {
+			if (sx === null) return;
+			const dx = e.clientX - sx, dy = e.clientY - sy;
+			sx = null;
+			if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index + (dx < 0 ? 1 : -1));
+		});
 		btn?.addEventListener('click', () => {
 			paused = !paused;
 			btn.setAttribute('aria-pressed', String(paused));
-			btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the ${label}`);
+			btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the slideshow`);
+			sync();
 		});
-		return () => paused;
+		if (reduced) { if (btn) btn.hidden = true; return; }
+		media.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+		media.addEventListener('pointerleave', () => { hover = false; sync(); });
+		media.addEventListener('focusin', () => { focus = true; sync(); });
+		media.addEventListener('focusout', (e) => { if (!media.contains(e.relatedTarget)) { focus = false; sync(); } });
+		document.addEventListener('visibilitychange', sync);
+		idle(() => image(dots[1] ?? dots[0], '', ''));
 	}
-
-	/* ---------- hero, design "Signal": a quiet seismograph trace ----------
-	   A single-storey structure (one mass on a spring with a little damping) rides on ground that
-	   trembles faintly. Moving the pointer adds a little motion to the ground. The pen draws the response. */
-	function seismograph(canvas) {
-		const ctx = canvas.getContext('2d');
-		const btn = $('[data-pause]');
-		const isPaused = pauseControl(btn, 'animation');
-		const STEP = 3, SPEED = 52, DT = 1 / 120;      // px per sample, px per second, simulation step
-		const W1 = 2 * Math.PI * 0.9, W2 = 2 * Math.PI * 2.7, Z = 0.05;
-		let w = 0, h = 0, buf = new Float32Array(0), raf = 0, last = 0, acc = 0, sample = 0;
-		let t = 0, x1 = 0, v1 = 0, x2 = 0, v2 = 0, kick = 0, on = false, seen = true, px = null, py = null;
-
-		const ground = () => {
-			const tremor = 0.34 * Math.sin(t * 1.9) + 0.24 * Math.sin(t * 4.7 + 1) + 0.2 * Math.sin(t * 9.3 + 2);
-			const swell = 1.1 * Math.sin(t * 5.4) * Math.max(0, Math.sin(t * 0.21)) ** 6;   // a slow, occasional rise
-			const shake = kick * Math.sin(t * 7.3);
-			kick *= 0.988;
-			return tremor + swell + shake;
-		};
-		const step = () => {
-			const a = ground();
-			v1 += (-2 * Z * W1 * v1 - W1 * W1 * x1 - a) * DT; x1 += v1 * DT;
-			v2 += (-2 * Z * W2 * v2 - W2 * W2 * x2 - a) * DT; x2 += v2 * DT;
-			t += DT; sample += DT;
-			if (sample >= STEP / SPEED) {
-				sample -= STEP / SPEED;
-				buf.copyWithin(0, 1);
-				buf[buf.length - 1] = x1 * 2.2 + x2 * 7;
-			}
-		};
-		const draw = () => {
-			const mid = h * 0.52, amp = h * 0.44, css = getComputedStyle(root);
-			ctx.clearRect(0, 0, w, h);
-			ctx.lineWidth = 1;
-			ctx.strokeStyle = css.getPropertyValue('--line').trim() || 'rgba(255,255,255,.12)';
-			ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
-			ctx.strokeStyle = css.getPropertyValue('--accent').trim() || '#cfb991';
-			ctx.lineWidth = 1.5; ctx.lineJoin = 'round';
-			ctx.beginPath();
-			for (let i = 0; i < buf.length; i++) {
-				const y = mid - Math.tanh(buf[i]) * amp;
-				if (i) ctx.lineTo(i * STEP, y); else ctx.moveTo(0, y);
-			}
-			ctx.stroke();
-		};
-		const resize = () => {
-			const r = canvas.getBoundingClientRect();
-			if (!r.width) return;
-			const dpr = Math.min(devicePixelRatio || 1, 1.5);
-			w = Math.round(r.width); h = Math.round(r.height);
-			canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-			const n = Math.ceil(w / STEP) + 1;
-			if (buf.length !== n) {
-				// fill the strip with a recorded past, so the trace is whole from the first frame
-				buf = new Float32Array(n);
-				t = 0; x1 = v1 = x2 = v2 = 0; sample = 0;
-				for (let i = Math.round((n * STEP / SPEED) / DT); i > 0; i--) step();
-			}
-			draw();
-		};
-		const frame = (now) => {
-			raf = requestAnimationFrame(frame);
-			const dt = Math.min((now - last) / 1000, 0.1); last = now;
-			if (isPaused()) return;
-			acc += dt;
-			while (acc >= DT) { step(); acc -= DT; }
-			if (seen) draw();
-		};
-		const move = (e) => {
-			if (px !== null) kick = Math.min(kick + Math.hypot(e.clientX - px, e.clientY - py) * 0.01, 4.5);
-			px = e.clientX; py = e.clientY;
-		};
-		const io = new IntersectionObserver(([en]) => { seen = en.isIntersecting; });
-		return {
-			start() {
-				if (on) return; on = true;
-				resize();
-				addEventListener('resize', resize);
-				if (reduced) { if (btn) btn.hidden = true; return; }
-				io.observe(canvas);
-				addEventListener('pointermove', move, { passive: true });
-				last = performance.now(); raf = requestAnimationFrame(frame);
-			},
-			stop() {
-				if (!on) return; on = false;
-				cancelAnimationFrame(raf); io.disconnect();
-				removeEventListener('resize', resize); removeEventListener('pointermove', move);
-			},
-		};
-	}
-
-	/* ---------- hero, design "Test frame": a four-storey frame on a shake table ----------
-	   A shear building: four floors joined by springs and dampers. Moving the pointer across the
-	   panel moves the table a little; the floors follow as the equations of motion say, then settle. */
-	function shakeTable(el) {
-		const floors = $$('[data-floor]', el), table = $('[data-table]', el), brace = $('[data-damper-line]', el);
-		const cols = Object.fromEntries($$('[data-col]', el).map((c) => [c.dataset.col, c]));
-		const N = 4, K = 300, C0 = 2.4, CD = 26, DT = 1 / 240;
-		const u = new Float64Array(N), v = new Float64Array(N), a = new Float64Array(N);
-		let xg = 0, vg = 0, target = 0, raf = 0, last = 0, acc = 0, on = false, timers = [];
-
-		const step = () => {
-			const ag = 64 * (target - xg) - 16 * vg;     // the table follows the pointer slowly, without jerks
-			vg += ag * DT; xg += vg * DT;
-			for (let i = 0; i < N; i++) {
-				const ub = i ? u[i - 1] : 0, vb = i ? v[i - 1] : 0, c = C0 + (i === 0 ? CD : 0);
-				let f = -K * (u[i] - ub) - c * (v[i] - vb);
-				if (i < N - 1) f += K * (u[i + 1] - u[i]) + C0 * (v[i + 1] - v[i]);
-				a[i] = f - ag;
-			}
-			for (let i = 0; i < N; i++) { v[i] += a[i] * DT; u[i] += v[i] * DT; }
-		};
-		const draw = () => {
-			const xs = [xg, ...Array.from(u, (d) => xg + clamp(d, -60, 60))];
-			table.setAttribute('transform', `translate(${xs[0].toFixed(2)})`);
-			floors.forEach((f, i) => f.setAttribute('transform', `translate(${xs[i + 1].toFixed(2)})`));
-			for (let i = 0; i < N; i++) {
-				for (const [side, x] of [['l', 112], ['r', 248]]) {
-					cols[i + side].setAttribute('x1', (x + xs[i]).toFixed(2));
-					cols[i + side].setAttribute('x2', (x + xs[i + 1]).toFixed(2));
-				}
-			}
-			brace.setAttribute('x1', (112 + xs[0]).toFixed(2));
-			brace.setAttribute('x2', (248 + xs[1]).toFixed(2));
-		};
-		const moving = () => {
-			let e = Math.abs(target - xg) + Math.abs(vg) * 0.02;
-			for (let i = 0; i < N; i++) e += Math.abs(u[i]) + Math.abs(v[i]) * 0.05;
-			return e > 0.02;
-		};
-		const frame = (now) => {
-			const dt = Math.min((now - last) / 1000, 0.05); last = now;
-			acc += dt;
-			while (acc >= DT) { step(); acc -= DT; }
-			draw();
-			raf = moving() ? requestAnimationFrame(frame) : 0;   // rest once everything has settled
-		};
-		const wake = () => { if (!raf && on) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } };
-		const move = (e) => {
-			const r = el.getBoundingClientRect();
-			target = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5) * 36;
-			wake();
-		};
-		const leave = () => { target = 0; wake(); };
-		return {
-			start() {
-				if (on) return; on = true;
-				draw();
-				if (reduced) return;
-				el.addEventListener('pointermove', move);
-				el.addEventListener('pointerleave', leave);
-				// one small push on load, so the frame shows that it moves
-				timers = [[500, 9], [900, -5], [1300, 0]].map(([ms, x]) => setTimeout(() => { target = x; wake(); }, ms));
-			},
-			stop() {
-				if (!on) return; on = false;
-				cancelAnimationFrame(raf); raf = 0; timers.forEach(clearTimeout);
-				el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave);
-			},
-		};
-	}
-
-	/* ---------- hero, design "Field": a slow slideshow of the lab's photographs ----------
-	   Changes by itself every few seconds; the circles jump to a photo; it waits while the pointer or
-	   the keyboard is on it, while the tab is hidden, and when the pause button is pressed. */
-	function slideshow(media) {
-		const dots = $$('.dot', media), btn = $('[data-slides-pause]', media);
-		const isPaused = pauseControl(btn, 'slideshow');
-		const EVERY = 6500, FADE = 950;
-		let index = 0, timer = 0, held = false, busy = false, on = false;
-
-		const go = (i) => {
-			if (i === index || busy) return;
-			busy = true; index = i;
-			const d = dots[i];
-			dots.forEach((x) => x.setAttribute('aria-pressed', String(x === d)));
-			const next = new Image();
-			next.className = 'hero__photo hero__photo--in';
-			next.alt = d.dataset.alt; next.sizes = 'min(100vw, 1200px)';
-			if (d.dataset.srcset) next.srcset = d.dataset.srcset;
-			next.src = d.dataset.photo;
-			const show = () => {
-				const old = $$('.hero__photo', media);
-				media.prepend(next);
-				old.forEach((o) => media.prepend(o));           // the new photo sits above the old one
-				requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('is-in')));
-				setTimeout(() => {
-					old.forEach((o) => o.remove());
-					next.classList.remove('hero__photo--in', 'is-in'); next.style.animation = 'none';
-					busy = false;
-				}, reduced ? 0 : FADE);
-			};
-			next.decode().then(show, show);
-		};
-		const tick = () => { if (!held && !isPaused() && !document.hidden) go((index + 1) % dots.length); };
-		const pick = (e) => { const d = e.target.closest('.dot'); if (d) go(dots.indexOf(d)); };
-		const hold = () => { held = true; };
-		const release = () => { held = false; };
-		return {
-			start() {
-				if (on) return; on = true;
-				media.addEventListener('click', pick);
-				if (reduced) { if (btn) btn.hidden = true; return; }
-				media.addEventListener('pointerenter', hold); media.addEventListener('pointerleave', release);
-				media.addEventListener('focusin', hold); media.addEventListener('focusout', release);
-				timer = setInterval(tick, EVERY);
-			},
-			stop() {
-				if (!on) return; on = false;
-				clearInterval(timer);
-				media.removeEventListener('click', pick);
-				media.removeEventListener('pointerenter', hold); media.removeEventListener('pointerleave', release);
-				media.removeEventListener('focusin', hold); media.removeEventListener('focusout', release);
-			},
-		};
-	}
-
-	const heroes = {};
-	const canvas = $('[data-seismo]'), rig = $('[data-rig]'), media = $('.hero__media');
-	if (canvas) heroes.a = seismograph(canvas);
-	if (rig) heroes.b = shakeTable(rig);
-	if (media) heroes.c = slideshow(media);
-	const activate = () => {
-		for (const [id, h] of Object.entries(heroes)) if (id !== design()) h.stop();
-		heroes[design()]?.start();
-	};
-	activate();
+	const slides = $('[data-slides]');
+	if (slides) slideshow(slides);
 
 	/* ---------- the statement lights up as it is read (follows the scroll, both ways) ---------- */
 	const statement = $('[data-moment="words"]');
 	let lightUp = () => {};
 	if (statement && !reduced && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)')) {
 		statement.classList.add('lit');
-		let queued = false;
 		lightUp = () => {
-			queued = false;
 			const r = statement.getBoundingClientRect();
-			statement.style.setProperty('--p', clamp((innerHeight * 0.82 - r.top) / (r.height * 0.72), 0, 1).toFixed(3));
+			statement.style.setProperty('--p', clamp((innerHeight * 0.88 - r.top) / (r.height * 0.6), 0, 1).toFixed(3));
 		};
-		addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(lightUp); } }, { passive: true });
 		addEventListener('resize', lightUp);
 		lightUp();
 	}
 
-	/* ---------- design switcher (preview only) ---------- */
-	const switcher = $('.switcher');
-	if (switcher) {
-		const sync = () => $$('button', switcher).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setDesign === design())));
-		sync();
-		switcher.addEventListener('click', (e) => {
-			const b = e.target.closest('[data-set-design]');
-			const old = $('#design-css');
-			if (!b || !old || b.dataset.setDesign === design()) return;
-			const id = b.dataset.setDesign;
-			const link = old.cloneNode();
-			link.href = old.href.replace(/design-\w+\.css/, `design-${id}.css`);
-			link.onload = () => {
-				root.setAttribute('data-design', id);
-				old.remove();
-				sync(); activate(); lightUp();
-			};
-			old.after(link);
-			try { localStorage.setItem('iisl-design', id); } catch { /* private mode */ }
-			const u = new URL(location.href);
-			if (u.searchParams.has('design')) { u.searchParams.set('design', id); history.replaceState(null, '', u); }
+	/* ---------- particles: a slow network of points behind the page title ----------
+	   tsParticles (MIT licence) is loaded only after the page has finished loading, only where it is
+	   wanted, and never for visitors who ask for less motion or to save data. */
+	function particles() {
+		const hosts = $$('[data-particles]');
+		const me = $('script[src*="assets/site/site.js"]');
+		if (!hosts.length || !me || reduced || navigator.connection?.saveData) return;
+		const small = innerWidth < 700;
+		const options = (kind) => ({
+			fullScreen: { enable: false },
+			fpsLimit: small ? 30 : 60,
+			detectRetina: true,
+			pauseOnBlur: true,
+			pauseOnOutsideViewport: true,
+			background: { color: { value: 'transparent' } },
+			particles: {
+				number: { value: kind === 'hero' ? (small ? 26 : 64) : (small ? 16 : 40), density: { enable: true, width: 1440, height: 900 } },
+				color: { value: ['#ebd99f', '#ddb945', '#cfb991', '#f7f4ee', '#5fc4b1'] },
+				opacity: { value: { min: 0.15, max: 0.7 }, animation: { enable: true, speed: 0.3, sync: false } },
+				size: { value: { min: 0.8, max: 2.2 } },
+				links: { enable: true, distance: small ? 110 : 150, color: { value: '#cfb991' }, opacity: 0.12, width: 1 },
+				move: { enable: true, speed: 0.32, direction: 'none', random: false, straight: false, outModes: { default: 'out' } },
+			},
+			interactivity: {
+				detectsOn: 'window',
+				events: { onHover: { enable: finePointer, mode: 'grab' }, resize: { enable: true } },
+				modes: { grab: { distance: 200, links: { opacity: 0.42, color: '#ebd99f' } } },
+			},
 		});
+		const start = () => {
+			const s = document.createElement('script');
+			s.src = me.src.replace(/assets\/site\/site\.js.*$/, 'assets/vendor/tsparticles-3.9.1/tsparticles.bundle.min.js');
+			s.async = true;
+			s.onload = async () => {
+				const w = window;
+				if (!w.tsParticles || !w.loadBasic) return;
+				try {
+					await w.loadBasic(w.tsParticles);
+					await w.loadParticlesLinksInteraction?.(w.tsParticles);
+					await w.loadExternalGrabInteraction?.(w.tsParticles);
+					for (const [i, el] of hosts.entries()) {
+						el.id ||= `particles-${i}`;
+						await w.tsParticles.load({ id: el.id, element: el, options: options(el.dataset.particles) });
+						requestAnimationFrame(() => el.classList.add('is-on'));
+					}
+				} catch { /* the page is complete without them */ }
+			};
+			document.head.append(s);
+		};
+		if (document.readyState === 'complete') idle(start);
+		else addEventListener('load', () => idle(start), { once: true });
 	}
+	particles();
 
 	/* ---------- publications: filter the list as you type ---------- */
 	const filter = $('[data-filter]');
@@ -317,31 +265,57 @@
 				r.el.hidden = !ok;
 				if (ok) shown++;
 			}
-			for (const g of groups) g.hidden = !g.querySelector('.pub:not([hidden])');
+			for (const g of groups) { g.hidden = !g.querySelector('.pub:not([hidden])'); g.classList.remove('pending'); }
+			const pubs = $('.pubs');
+			if (pubs && pubs.getBoundingClientRect().top < 0) pubs.scrollIntoView({ block: 'start' });
 			count.textContent = words.length ? `${shown} of ${rows.length}` : '';
+			$('.pubs')?.classList.toggle('is-filtering', words.length > 0);
 			empty.hidden = shown > 0;
 		};
 		filter.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 90); });
 	}
 
-	/* ---------- news photos open large ---------- */
+	/* ---------- news photos open large; arrows move between the photos of one item ---------- */
 	if (window.HTMLDialogElement) {
+		let box = null, set = [], at = 0;
+		const show = () => {
+			const a = set[at], img = $('img', box);
+			img.src = a.href;
+			img.alt = $('img', a)?.alt || a.dataset.label || '';
+			box.setAttribute('aria-label', img.alt || 'Photo');
+			$('.lightbox__full', box).href = a.href;
+			$('.lightbox__caption', box).textContent = a.closest('figure')?.querySelector('figcaption')?.textContent ?? '';
+			$('.lightbox__count', box).textContent = set.length > 1 ? `${at + 1} / ${set.length}` : '';
+			$$('[data-step]', box).forEach((b) => { b.hidden = set.length < 2; });
+		};
+		const build = () => {
+			box = document.createElement('dialog');
+			box.className = 'lightbox';
+			box.setAttribute('aria-label', 'Photo');
+			box.innerHTML = '<img alt="" /><p class="lightbox__caption"></p><div class="lightbox__bar"><button type="button" data-step="-1" aria-label="Previous photo">&larr;</button><span class="lightbox__count"></span><button type="button" data-step="1" aria-label="Next photo">&rarr;</button><a class="lightbox__full" target="_blank" rel="noopener">Full size</a><button type="button" data-close>Close</button></div>';
+			box.addEventListener('click', (ev) => {
+				if (ev.target === box || ev.target.closest('[data-close]')) box.close();
+				const step = ev.target.closest('[data-step]');
+				if (step) { at = (at + Number(step.dataset.step) + set.length) % set.length; show(); }
+			});
+			box.addEventListener('keydown', (ev) => {
+				if (set.length < 2) return;
+				if (ev.key === 'ArrowRight') { at = (at + 1) % set.length; show(); }
+				if (ev.key === 'ArrowLeft') { at = (at - 1 + set.length) % set.length; show(); }
+			});
+			document.body.append(box);
+		};
 		document.addEventListener('click', (e) => {
 			const a = e.target.closest('a[data-lightbox]');
 			if (!a) return;
 			e.preventDefault();
-			let box = $('.lightbox');
-			if (!box) {
-				box = document.createElement('dialog');
-				box.className = 'lightbox';
-				box.innerHTML = '<img alt="" /><form method="dialog"><button>Close</button></form>';
-				box.addEventListener('click', (ev) => { if (ev.target === box) box.close(); });
-				document.body.append(box);
-			}
-			const img = $('img', box);
-			img.src = a.href;
-			img.alt = $('img', a)?.alt ?? '';
+			if (!box) build();
+			const group = a.closest('.news-item__photos') ?? a.parentElement;
+			set = $$('a[data-lightbox]', group);
+			at = Math.max(0, set.indexOf(a));
+			show();
 			box.showModal();
+			$('[data-close]', box)?.focus();
 		});
 	}
 })();

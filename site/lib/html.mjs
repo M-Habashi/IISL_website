@@ -71,6 +71,7 @@ export function createImages(rootDir) {
     return `<img${cls} src="${o.root}${fallback}" srcset="${srcset}" sizes="${o.sizes ?? '100vw'}" width="${m.w}" height="${m.h}" alt="${esc(o.alt ?? '')}"${load} />`;
   }
   const largest = (src, root) => (manifest[src] ? root + manifest[src].variants.at(-1)[1] : url(root, src));
+  const smallest = (src, root) => (manifest[src] ? root + manifest[src].variants[0][1] : url(root, src));
   const srcset = (src, root) => (manifest[src] ? manifest[src].variants.map(([w, f]) => `${root}${f} ${w}w`).join(', ') : '');
-  return { img, exists, largest, srcset };
+  return { img, exists, largest, smallest, srcset, size: (src) => manifest[src] ? [manifest[src].w, manifest[src].h] : null };
 }

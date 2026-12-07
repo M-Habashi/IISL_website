@@ -7,7 +7,9 @@
         "image": "assets/images/facility/2storyexp.jpg",
         "text": [
           "Real-time hybrid testing combines simulation and physical testing to help in assessing structural integrity in large scale civil infrastructure. The RTHS test frame in the IISL allows for configurable testing of the real components in the system, while actuators impose forces determined by the numerical components."
-        ]
+        ],
+        "poster": "assets/images/homepage/CIRST.png",
+        "trimSides": 0.03
       }
     ]
   },
@@ -25,7 +27,7 @@
         "name": "Single Degree of Freedom WinCon Shake Table",
         "image": "assets/images/facility/ShakeTable-Wincon.jpg",
         "text": [
-          "This shake table was constructed byÂ <a href=\"http://www.quanser.com/\">Quanser Consulting</a> and serves as the standard shake table of theÂ <a href=\"https://engineering.purdue.edu/UCIST/\">UCIST</a> consortium. The shake table operation is controlled through WinCon and MatLab."
+          "This shake table was constructed by <a href=\"http://www.quanser.com/\">Quanser Consulting</a> and serves as the standard shake table of the <a href=\"https://engineering.purdue.edu/UCIST/\">UCIST</a> consortium. The shake table operation is controlled through WinCon and MatLab."
         ]
       },
       {
@@ -33,12 +35,14 @@
         "image": "assets/images/facility/ShakeTable-Tele.jpg",
         "text": [
           "This shake table operates in both local and remote applications, enabling joint research projects with various laboratories. The shake table operation is controlled through LabVIEW."
-        ]
+        ],
+        "ignoreOrientation": true
       },
       {
         "name": "Single Degree of Freedom XPc Shake Table",
         "image": "assets/images/facility/ShakeTable-XPc.jpg",
-        "text": []
+        "text": [],
+        "ignoreOrientation": true
       }
     ]
   },
@@ -57,14 +61,16 @@
         "image": "assets/images/facility/Bridge-BC.jpg",
         "text": [
           "Used to study the response modification of bridges, particularly under the influence of pedestrian traffic."
-        ]
+        ],
+        "ignoreOrientation": true
       },
       {
         "name": "Full-Scale Highway Sign Truss",
         "image": "assets/images/facility/HWY-Truss.jpg",
         "text": [
           "Used to study the structural health monitoring applications."
-        ]
+        ],
+        "ignoreOrientation": true
       }
     ]
   },

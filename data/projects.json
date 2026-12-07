@@ -18,12 +18,13 @@
           "Magnetorheological damper is a type of advanced damping system that can reduce the impact of earthquakes on structures. This video demonstrates the project that applies magnetorheological damper in large scale. Real-time Hybrid Simulation and Over-Driven Clipped Optimal Control are used in this project, and their performances are validated through experiments.",
           "Graduate Students: Tony Friedman, Ali Irmak Ozdagli, Tong Li"
         ],
-        "video": "assets/videos/CIRST_Video.mp4"
+        "video": "assets/videos/CIRST_Video.mp4",
+        "poster": "assets/videos/CIRST_Video-poster.jpg"
       },
       {
         "heading": "CyberMech - a Novel Run-time Substrate for Cyber Mechanical Systems",
         "text": [
-          "The core objective of this collaborative research is to develop a novel run-time substrate, CyberMech, to enhance the performance of real-time cyber-mechanical experiments through an integrated set of advances in (1) cyber-physical co-design of how control and simulation computations are decomposed for real-time parallel executions; (2) conï¬gurable and adaptive platform concurrency and communication mechanisms to deal with physical and computational timing constraints; (3) design, conduct, and evaluation of representative real-time hybrid experiment that demonstrate the tight integration of timing, sequencing, and value semantics across cyber and physical domains. The CyberMech substrate will be directly applicable to the highly multidisciplinary ï¬eld of earthquake engineering which includes researchers and professional engineers, social scientists, emergency responders, hazard management personnel, and public policy makers.",
+          "The core objective of this collaborative research is to develop a novel run-time substrate, CyberMech, to enhance the performance of real-time cyber-mechanical experiments through an integrated set of advances in (1) cyber-physical co-design of how control and simulation computations are decomposed for real-time parallel executions; (2) configurable and adaptive platform concurrency and communication mechanisms to deal with physical and computational timing constraints; (3) design, conduct, and evaluation of representative real-time hybrid experiment that demonstrate the tight integration of timing, sequencing, and value semantics across cyber and physical domains. The CyberMech substrate will be directly applicable to the highly multidisciplinary field of earthquake engineering which includes researchers and professional engineers, social scientists, emergency responders, hazard management personnel, and public policy makers.",
           "<strong>Grant</strong>: NSF-1136075<br /> <strong>Sponsor</strong>: National Science Foundation<br /> <strong>Collaborative Institutes</strong>: Purdue University and Washington University in St. Louis<br /> <strong>Faculty Investigators</strong>: Dr. Shirley Dyke (Purdue University), Dr. Arun Prakash (Purdue University), Dr. Chris Gill (Washington University), Dr. Chenyang Lu (Washington University), Dr. Kunal Agrawal (Washington University)<br /> <strong>Graduate Students</strong>: Amin Maghareh (Purdue University), Gregory Bunting (Purdue University), Payton Lindsay (Purdue University), Jordan Krage (Washington University), David Ferry (Washington University)"
         ]
       }
@@ -47,7 +48,8 @@
           "Magnetorheological damper is a type of advanced damping system that can reduce the impact of earthquakes on structures. This video demonstrates the project that applies magnetorheological damper in large scale. Real-time Hybrid Simulation and Over-Driven Clipped Optimal Control are used in this project, and their performances are validated through experiments.",
           "Graduate Students: Tony Friedman, Ali Irmak Ozdagli, Tong Li"
         ],
-        "video": "assets/videos/CIRST_Video.mp4"
+        "video": "assets/videos/CIRST_Video.mp4",
+        "poster": "assets/videos/CIRST_Video-poster.jpg"
       },
       {
         "heading": "Cyber-Physical Co-Design of Wireless Monitoring and Control for Civil Infrastructure",
@@ -87,8 +89,8 @@
       {
         "heading": "Benchmark Problems on NEESHUB",
         "text": [
-          "All benchmark problems for structural control and monitoring have been uploaded to the NEESHUB where you can conveniently find them organized and all in one place. Please follow the above link.",
-          "<a href=\"https://datacenterhub.org/resources/257#NEES:%20Database%20for%20Structural%20Control%20and%20Monitoring%20Benchmark%20Problems\">Benchmarks Problems for Structural Control and Monitoring</a>"
+          "All benchmark problems for structural control and monitoring have been uploaded to the NEESHUB where you can conveniently find them organized and all in one place. Please follow the link below.",
+          "<a href=\"https://datacenterhub.org/resources/257#NEES:%20Database%20for%20Structural%20Control%20and%20Monitoring%20Benchmark%20Problems\">Benchmark Problems for Structural Control and Monitoring</a>"
         ]
       }
     ]
