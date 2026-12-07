@@ -79,7 +79,7 @@ Optional `"linkNote": "full text available from May 2027"` prints a short note a
 
 **Add a technical report:** `data/publications/technical-reports.json`, with `"number"` (e.g. `"FHWA/IN/JTRP-2026/14"` or `"IISL_Report_012"`), `"authors"`, `"year"`, `"title"`, `"url"` and optional `"details"`. Reports are shown in file order, so add new ones at the top.
 
-**Put a paper on a topic page:** add its `id` to that topic's `entries` in `data/publications/topics.json`.
+**Put a paper on a topic page:** add its `id` to that topic's `entries` in `data/publications/topics.json`. Each topic also has a short `tag`, the label of its filter button on the publications page. Every publications page holds every publication and only opens with a different filter (`publicationjo.html` journal papers, `publicationdoc.html` dissertations, a topic page that topic); visitors filter by kind, by several topics at once and by text without reloading.
 
 **People:** `data/people.json`. `current` and `former` are lists of groups (`"title"` plus `"people"`). A person is `{"name", "photo", "details": [...]}`. `photo` is a path from the site root (e.g. `assets/images/people_current/Name.jpg`). Each `details` line is a short line of text and may contain simple HTML such as an email link. A person without a photo file is shown with their initials.
 
@@ -87,15 +87,17 @@ Optional `"linkNote": "full text available from May 2027"` prints a short note a
 
 ```json
 { "date": "2026-12-06",
+  "title": "Jane Doe presents hybrid simulation work at EMI 2026",
+  "category": "Conferences",
   "text": ["First paragraph.", "Second paragraph, may contain <a href=\"https://...\">a link</a>."],
   "images": [{ "src": "assets/images/News/2026/photo.jpg", "caption": "Optional caption", "alt": "Optional description for screen readers" }] }
 ```
 
-`images` is optional. An optional `"title"` is shown as the item's headline; without one, the headline is the talk or paper title quoted in the text (`titled "..."`), if there is one. The homepage shows the latest `latestNewsCount` items (`data/home.json`), one per date, so that several items about the same event do not fill it.
+`title` is the headline: say what happened and who it was about, in sentence case, at most about 70 characters. `category` is one of `Awards`, `Conferences`, `Milestones`, `Lab life`, `Other` (the list is `NEWS_CATEGORIES` in `site/config.mjs`; the news page filters by it). `images` is optional; an item without a photo gets a placeholder on the homepage. The homepage shows the latest `latestNewsCount` items (`data/home.json`), one per date, so that several items about the same event do not fill it.
 
-**Homepage:** `data/home.json`. `lead` is the line under the lab name, `about` the paragraph below it, `photos` the hero photos (`src`, `alt`, a short `caption` shown under the photo, and an optional `trimBottom`, the fraction of the height to cut off the bottom, for photos that have a caption printed on them; run the photo tool after changing it), `involved` the "Join the lab" blocks and `visit` the address lines.
+**Homepage:** `data/home.json`. `lead` is the line under the lab name, `about` the text below it (a list of paragraphs), `photos` the hero photos (`src`, `alt`, a short `caption` shown under the photo, and an optional `trimBottom`, the fraction of the height to cut off the bottom, for photos that have a caption printed on them; run the photo tool after changing it), `involved` the "Join the lab" blocks and `visit` the address lines.
 
-**Research pages:** `data/projects.json`. Each page has `title` and `sections`; a section is `{"heading", "text": [paragraphs], "video"?, "poster"?}` (`poster`: the still image shown before the video plays).
+**Research pages:** `data/projects.json`. Each page has `title` and `sections`; a section is `{"heading", "text": [paragraphs], "video"?, "poster"?}` (`poster`: the still image shown before the video plays). Each research area also has an `image` (shown in the homepage research section; run the photo tool after changing it).
 
 **Facilities page:** `data/facilities.json`: groups (`title`) of items `{"name", "image", "text": [paragraphs]}`. Optional: `"poster"` (an image opened from a "Facility overview poster" link) `"ignoreOrientation": true` for a photo that the camera's orientation tag turns sideways, and `"trimSides"` (a fraction of the width) to cut lines off a photo's left and right edges (run the photo tool after changing either). The homepage shows the first photo of each group.
 
@@ -111,7 +113,9 @@ node site/build.mjs
 
 Commit the new files in `assets/opt/` and `data/image-manifest.json` together with the photo. A photo that has no copies yet still works: the page then loads the original file.
 
-**Menus:** `site/config.mjs`.
+**Menus:** `site/config.mjs`. There too: `AREAS_LAYOUT` (`a`, `b` or `c`), the layout of the homepage research section, and `AREAS_PREVIEW`, which shows a small switch to compare the three layouts; set it to `false` once one is chosen.
+
+**How pages behave:** `assets/site/site.js` moves between the site's own pages without reloading them (it fetches the next page, often already while the pointer rests on its link, and swaps the header, main part and footer in place; Back and Forward keep the reader's place). Filters keep their state in the address (`publications.html?type=dissertations&topics=shm`, `news.html?cat=awards&q=housner`), so a filtered view can be shared or bookmarked. `pages/publications.html` lists everything; the older publication addresses still work and open with their own filter. Without JavaScript every page still works as a plain page.
 
 **Look:** colours, type sizes and corner radii are the variables at the top of `assets/site/site.css` (`:root`). The site uses flat colours only (no gradients). The particle network is drawn where the markup has a `data-particles` element (homepage hero and the top of inner pages); visitors who ask their system for reduced motion or to save data get no particles and no animation.
 

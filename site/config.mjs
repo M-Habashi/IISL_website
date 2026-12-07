@@ -11,7 +11,7 @@ export const MENU = [
   { title: 'Research', page: 'RTHT.html', section: 'research' },
   { title: 'Facilities', page: 'facility.html', section: 'facilities' },
   { title: 'People', page: 'people.html', section: 'people' },
-  { title: 'Publications', page: 'publicationjo.html', section: 'publications' },
+  { title: 'Publications', page: 'publications.html', section: 'publications' },
   { title: 'News', page: 'news.html', section: 'news' },
 ];
 
@@ -28,3 +28,11 @@ export const OTHER_PUBLICATIONS_FILE = 'other.json';
 
 // Status values allowed for unpublished work.
 export const PUBLICATION_STATUSES = ['in review', 'in press', 'in preparation'];
+
+// News categories, in the order shown on the news page. Every item in data/news.json has one.
+export const NEWS_CATEGORIES = ['Awards', 'Conferences', 'Milestones', 'Lab life', 'Other'];
+
+// While true, the homepage research-areas section shows a small switch to compare its three layouts
+// (also ?areas=a|b|c). When one is chosen, set AREAS_LAYOUT to it and AREAS_PREVIEW to false.
+export const AREAS_LAYOUT = 'c';
+export const AREAS_PREVIEW = true;

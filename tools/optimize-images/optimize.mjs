@@ -23,6 +23,7 @@ const MANIFEST = join(ROOT, 'data', 'image-manifest.json');
 const ROLES = {
   hero: { widths: [640, 1280, 1920], quality: 68 },
   poster: { widths: [640, 1100], quality: 80 },
+  area: { widths: [480, 960, 1440], quality: 72 },
   news: { widths: [480, 960, 1600], quality: 70 },
   facility: { widths: [480, 960], quality: 72 },
   person: { widths: [240, 480], quality: 74 },
@@ -44,7 +45,13 @@ function collect() {
   for (const g of people.current ?? []) for (const p of g.people) add(p.photo, 'person');
   for (const g of people.former ?? []) for (const p of g.people) add(p.photo, 'former');
   for (const n of json('news.json')) for (const i of n.images ?? []) add(i.src, 'news');
-  for (const g of json('facilities.json')) for (const i of g.items) { add(i.image, 'facility', 0, Boolean(i.ignoreOrientation), i.trimSides ?? 0); add(i.poster, 'poster'); }
+  // photos whose camera orientation tag is wrong (facilities.json ignoreOrientation), wherever they are used
+  const rawOnes = new Set(json('facilities.json').flatMap((g) => g.items.filter((i) => i.ignoreOrientation).map((i) => i.image)));
+  for (const p of json('projects.json')) add(p.image, 'area', 0, rawOnes.has(p.image));
+  for (const g of json('facilities.json')) {
+    if (g.tile) add(g.tile, 'facility', 0, rawOnes.has(g.tile));
+    for (const i of g.items) { add(i.image, 'facility', 0, Boolean(i.ignoreOrientation), i.trimSides ?? 0); add(i.poster, 'poster'); }
+  }
   return wanted;
 }
 

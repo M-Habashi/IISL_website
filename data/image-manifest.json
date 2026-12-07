@@ -28,30 +28,34 @@
   ]
  },
  "assets/images/facility/bridge.jpg": {
-  "hash": "a96b7e39",
-  "role": "facility",
+  "hash": "dd7c4adc",
+  "role": "area",
   "w": 386,
   "h": 480,
   "variants": [
    [
     386,
-    "assets/opt/facility/bridge-a96b7e39-386.webp"
+    "assets/opt/facility/bridge-dd7c4adc-386.webp"
    ]
   ]
  },
  "assets/images/facility/HWY-Truss.jpg": {
-  "hash": "95e0b707",
-  "role": "facility",
+  "hash": "188275e7",
+  "role": "area",
   "w": 1632,
   "h": 922,
   "variants": [
    [
     480,
-    "assets/opt/facility/hwy-truss-95e0b707-480.webp"
+    "assets/opt/facility/hwy-truss-188275e7-480.webp"
    ],
    [
     960,
-    "assets/opt/facility/hwy-truss-95e0b707-960.webp"
+    "assets/opt/facility/hwy-truss-188275e7-960.webp"
+   ],
+   [
+    1440,
+    "assets/opt/facility/hwy-truss-188275e7-1440.webp"
    ]
   ]
  },
@@ -88,18 +92,22 @@
   ]
  },
  "assets/images/facility/ShakeTable-Wincon.jpg": {
-  "hash": "9ebe9c66",
-  "role": "facility",
+  "hash": "a8b4dfd8",
+  "role": "area",
   "w": 1520,
   "h": 2688,
   "variants": [
    [
     480,
-    "assets/opt/facility/shaketable-wincon-9ebe9c66-480.webp"
+    "assets/opt/facility/shaketable-wincon-a8b4dfd8-480.webp"
    ],
    [
     960,
-    "assets/opt/facility/shaketable-wincon-9ebe9c66-960.webp"
+    "assets/opt/facility/shaketable-wincon-a8b4dfd8-960.webp"
+   ],
+   [
+    1440,
+    "assets/opt/facility/shaketable-wincon-a8b4dfd8-1440.webp"
    ]
   ]
  },
@@ -2948,6 +2956,38 @@
    [
     320,
     "assets/opt/people_old/visiting/yunjia-5ddc77c7-320.webp"
+   ]
+  ]
+ },
+ "assets/images/research/rths-control-room.jpg": {
+  "hash": "ffa11899",
+  "role": "area",
+  "w": 960,
+  "h": 540,
+  "variants": [
+   [
+    480,
+    "assets/opt/research/rths-control-room-ffa11899-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/research/rths-control-room-ffa11899-960.webp"
+   ]
+  ]
+ },
+ "assets/videos/CIRST_Video-poster.jpg": {
+  "hash": "cf807129",
+  "role": "area",
+  "w": 960,
+  "h": 540,
+  "variants": [
+   [
+    480,
+    "assets/opt/assets/videos/cirst-video-poster-cf807129-480.webp"
+   ],
+   [
+    960,
+    "assets/opt/assets/videos/cirst-video-poster-cf807129-960.webp"
    ]
   ]
  },

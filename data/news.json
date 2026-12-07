@@ -1,6 +1,8 @@
 [
   {
     "date": "2025-06-01",
+    "title": "Mohamed Gomaa presents adaptive uncertainty quantification at EMI 2025",
+    "category": "Conferences",
     "text": [
       "During the EMI 2025 conference in Anaheim, California, Mohamed Gomaa presented his research on May 28, 2025. His presentation was titled \"Adaptive Model Uncertainty Quantification in Real-Time Hybrid Simulation\"."
     ],
@@ -12,6 +14,8 @@
   },
   {
     "date": "2025-06-01",
+    "title": "Edwin D. Patino presents multi-actuator cascade control at EMI 2025",
+    "category": "Conferences",
     "text": [
       "During the EMI 2025 conference in Anaheim, California, Edwin D. Patino presented his research on May 28, 2025. His presentation was titled \"Cascade Control Strategy for Multi-Actuator Transfer Systems in Hybrid Simulation\"."
     ],
@@ -23,6 +27,8 @@
   },
   {
     "date": "2025-06-01",
+    "title": "Lalit Dongare presents heat pump identification at EMI 2025",
+    "category": "Conferences",
     "text": [
       "During the EMI 2025 conference in Anaheim, California, Lalit Dongare presented his research on May 28, 2025. His presentation was titled \"System identification of heat pump dynamics for cyber physical testing of space habitats\"."
     ],
@@ -34,6 +40,8 @@
   },
   {
     "date": "2025-06-01",
+    "title": "Manuel Salmeron presents RTHS damage assessment at EMI 2025",
+    "category": "Conferences",
     "text": [
       "During the EMI 2025 conference in Anaheim, California, Manuel Salmeron presented his research on May 29, 2025. His presentation was titled \"RTHS for Damage and Degradation Assessment: Challenges and Recent Advances\"."
     ],
@@ -45,6 +53,8 @@
   },
   {
     "date": "2025-05-25",
+    "title": "Francisco Peña becomes President-Elect of the Indiana SEA",
+    "category": "Milestones",
     "text": [
       "On May 22, 2025, Francisco Peña, Ph.D., P.E., assumed the role of President-Elect of the Indiana Structural Engineers Association (ISEA). Dr. Peña, a structural engineer at Wiss, Janney, Elstner Associates, Inc. in Indianapolis, brings extensive experience structural failure investigation, vibration monitoring, and probabilistic analysis under natural hazards, among other areas."
     ],
@@ -56,24 +66,32 @@
   },
   {
     "date": "2025-05-25",
+    "title": "IISL members join the 7th Midwest Smart Structures Colloquium",
+    "category": "Lab life",
     "text": [
       "From May 20 to May 22, 2025, the 7th Midwest Smart Structures Colloquium (MSSC7) was held at the 4-H Memorial Camp in Monticello, Illinois, drawing participants from UIUC and Purdue universities. The event featured student-led PechaKucha-style presentations across multiple sessions, a keynote lecture by Dr. Brian Eick, outdoor team-building activities, karaoke night, and group socializing. The camp provided an ideal environment for academic exchange and networking."
     ]
   },
   {
     "date": "2024-06-01",
+    "title": "Oscar Forero presents a lunar habitat isolation device at EMI 2024",
+    "category": "Conferences",
     "text": [
       "During the EMI 2024 conference in Chicago, Illinois, Oscar Forero presented his research on May 31, 2024. His presentation was titled \"Experimental Development of a Seismic Isolation Device for Lunar Surface Habitat Resilience.\""
     ]
   },
   {
     "date": "2024-06-01",
+    "title": "Lissette Iturburu presents LLM-based structure drawings at EMI 2024",
+    "category": "Conferences",
     "text": [
       "During the EMI 2024 conference in Chicago, Illinois, Lissette Iturburu presented her research on May 30, 2024. Her presentation was titled \"Llm-based structure drawing generation from natural language description using retrieval-augmented generation technique\"."
     ]
   },
   {
     "date": "2024-06-01",
+    "title": "Herta Montoya presents thermomechanical RTHS at EMI 2024",
+    "category": "Conferences",
     "text": [
       "During the EMI 2024 conference in Chicago, Illinois, Herta Montoya presented her research on May 31, 2024. Her presentation was titled \"Thermomechanical Real-Time Hybrid Simulation for Lunar Habitats\"."
     ],
@@ -85,6 +103,8 @@
   },
   {
     "date": "2024-06-01",
+    "title": "Manuel Salmerón wins second place in student paper contest at EMI 2024",
+    "category": "Awards",
     "text": [
       "During the EMI 2024 conference in Chicago, Illinois, Manuel Salmerón achieved notable recognition by winning second place in the Structural Health Monitoring and Control Committee Student Paper Competition on May 29, 2024. His award-winning paper was titled \"Real-Time Hybrid Simulation for Infrastructure Degradation Assessment: Conceptual Framework and Illustrative Application.\""
     ],
@@ -96,6 +116,8 @@
   },
   {
     "date": "2024-06-01",
+    "title": "Manuel Salmerón gives two presentations at EMI 2024",
+    "category": "Conferences",
     "text": [
       "During the EMI 2024 conference in Chicago, Illinois, Manuel Salmerón delivered two presentations on May 30, 2024. His first presentation was titled \"Real-Time Hybrid Simulation for Infrastructure Degradation Assessment: Conceptual Framework and Illustrative Application,\" and his second was \"Reinforcement Learning-based Bridge Inspection Management.\""
     ],
@@ -107,6 +129,8 @@
   },
   {
     "date": "2024-04-29",
+    "title": "Dr. Alana Lund gives the keynote at the sixth MSSC",
+    "category": "Conferences",
     "text": [
       "During the sixth Midwest Smart Structures Colloquium (MSSC) on April 26, 2024, Dr. Alana Lund delivered the keynote presentation titled \"Development and Experimental Verification of Track Nonlinear Energy Sink with Rotational Mass for Seismically-Excited Buildings.\""
     ],
@@ -118,12 +142,16 @@
   },
   {
     "date": "2024-04-29",
+    "title": "IISL hosts the sixth Midwest Smart Structures Colloquium",
+    "category": "Lab life",
     "text": [
       "The sixth Midwest Smart Structures Colloquium (MSSC) took place from April 26th to 28th at Camp Tecumseh YMCA in West Lafayette, with a total of 37 attendees. Each student delivered a presentation in the Pecha Kucha style."
     ]
   },
   {
     "date": "2024-04-16",
+    "title": "Oscar Forero presents at ASCE Earth & Space 2024",
+    "category": "Conferences",
     "text": [
       "During the <em>ASCE Earth & Space 2024 Conference</em>, on Apr 16, 2024, Ph.D. student Oscar Forero gave a presentation titled \"Seismic Vulnerability Assessment of Non-Structural Elements Inside an Inflatable Lunar Habitat\"."
     ],
@@ -135,6 +163,8 @@
   },
   {
     "date": "2024-03-12",
+    "title": "Manuel Salmeron presents at the 2024 Purdue Road School",
+    "category": "Conferences",
     "text": [
       "During the <em>2024 Purdue Road School</em>, on Mar 12, 2024, Ph.D. student Manuel Salmeron gave a presentation titled \"Cost Quantification of Construction Defects on Concrete Decks\"."
     ],
@@ -146,14 +176,18 @@
   },
   {
     "date": "2024-02-15",
+    "title": "Christina McNichol receives an ISEA Scholarship",
+    "category": "Awards",
     "text": [
       "Graduate student Christina McNichol was awarded Indiana Structural Engineers Association (ISEA) Scholarship."
     ]
   },
   {
     "date": "2023-09-12",
+    "title": "Prof. Dyke receives the 2021 SHM person-of-the-year award",
+    "category": "Awards",
     "text": [
-      "During <em>14th International Workshop on Structural Health Monitoring</em> in San Jose, California, Sep 12-14, 2023, Professor Shirley Dyke was awared \"2021 SHM person-of-the-year\" award."
+      "During <em>14th International Workshop on Structural Health Monitoring</em> in San Jose, California, Sep 12-14, 2023, Professor Shirley Dyke was awarded \"2021 SHM person-of-the-year\" award."
     ],
     "images": [
       {
@@ -163,18 +197,24 @@
   },
   {
     "date": "2023-09-12",
+    "title": "Prof. Dyke presents at the 14th International Workshop on SHM",
+    "category": "Conferences",
     "text": [
       "During <em>14th International Workshop on Structural Health Monitoring</em> in San Jose, California, Sep 12-14, 2023, Professor Shirley Dyke gave a presentation titled Reinforcement Learning-based Bridge Inspection Management."
     ]
   },
   {
     "date": "2023-06-06",
+    "title": "Herta Montoya wins first place for student paper at EMI 2023",
+    "category": "Awards",
     "text": [
       "During the <em>Engineering Mechanics Institute Conference 2023</em> in Atlanta, Georgia, Jun 6-Jun 9, 2023, PhD Student Herta Montoya won first place in the best student paper competition."
     ]
   },
   {
     "date": "2023-06-06",
+    "title": "IISL students present four papers at EMI 2023",
+    "category": "Conferences",
     "text": [
       "During the <em>Engineering Mechanics Institute Conference 2023</em> in Atlanta, Georgia, Jun 6-Jun 9, 2023,",
       "<u>Automated Image Localization to Support Rapid Building Reconnaissance in A Large-scale Area</u> presented by Xiaoyu Liu",
@@ -189,6 +229,8 @@
   },
   {
     "date": "2023-04-21",
+    "title": "Herta Montoya wins second place for poster at CEGSAC Symposium",
+    "category": "Awards",
     "text": [
       "During the <em>CEGSAC Research Symposium</em> in Purdue University, April 21, 2023, PhD student Herta Montoya was awarded with the 2nd place for the best poster presentation award"
     ],
@@ -200,12 +242,16 @@
   },
   {
     "date": "2023-04-21",
+    "title": "Prof. Dyke receives a 2023 Faculty and Lecturer Excellence Award",
+    "category": "Awards",
     "text": [
       "Prof. Shirley Dyke was awarded the <em>2023 Faculty and Lecturer Excellence Awards</em>, which is to honor outstanding faculty and lecturers. <a href=\"https://engineering.purdue.edu/Engr/People/Awards/Institutional/Faculty/2023/ptIndexYear\">See the 2023 award recipients</a>."
     ]
   },
   {
     "date": "2022-05-31",
+    "title": "IISL members present research at EMI 2022",
+    "category": "Conferences",
     "text": [
       "During the <em>Engineering Mechanics Institute Conference 2022</em> in Baltimore, Maryland, May 31-Jun 4, 2022,",
       "<u>Using Information Fusion and Image Classification to Automatically Classify Post-Event Building Damage State</u> presented by Xiaoyu Liu, with co-authors Lissette Iturburu, Shirley Dyke, Ali Lenjani, Julio Ramirez, Xin Zhang",
@@ -221,6 +267,8 @@
   },
   {
     "date": "2022-04-20",
+    "title": "Prof. Dyke receives the 2022 Housner Medal",
+    "category": "Awards",
     "text": [
       "Prof. Dyke was awarded the <em>2022 George W. Housner Structural Control and Monitoring Medal</em> in recognition of outstanding research contributions to the broad field of structural control and health monitoring. <a href=\"https://www.asce.org/career-growth/awards-and-honors/george-w-housner-structural-control-and-monitoring-medal\">About the Housner Medal</a>."
     ],
@@ -232,6 +280,8 @@
   },
   {
     "date": "2022-04-14",
+    "title": "IISL students win presentation awards at the fifth MSSC",
+    "category": "Awards",
     "text": [
       "In the <em>5th Midwest Smart Structure Colloquium</em> in University of Illinois Urbana Champaign, April 14 - 16, 2023, we visited 4-H camp and participated several activities with UIUC SSTL team. several members of the IISL were recognized for the quality of their presentations, as listed below",
       "<strong>1st Place</strong><br /> Herta Montoya",
@@ -276,72 +326,96 @@
   },
   {
     "date": "2022-03-03",
+    "title": "Prof. Dyke and students present at the ISEA Spring Conference",
+    "category": "Conferences",
     "text": [
       "Prof. Shirley Dyke, Herta Montoya, Juan Park and Zixin Wang delivered a presentation entitled <em>Resilient Extra Terrestrial Habitats</em> at <em>Indiana Structural Engineering Association Spring Conference</em> in Indianapolis March 03, 2022."
     ]
   },
   {
     "date": "2022-02-07",
+    "title": "Alana Lund presents on digital twins at a machine learning conference",
+    "category": "Conferences",
     "text": [
       "Alana Lund, post doctor in civil engineering, delivered a presentation at <em>Mechanistic Machine Learning and Digital Twins for Computational Science Conference</em> in San Diego, entitled <em>The Role of Digital Twins for Cyber-Physical Testing</em>."
     ]
   },
   {
     "date": "2021-09-26",
+    "title": "Herta Montoya presents at the 40th Modal Analysis Conference",
+    "category": "Conferences",
     "text": [
       "Montoya Herta, PhD in civil engineering, gave a presentation at <em>40th International Modal Analysis Conference</em> in Orlando, entitled <em>Variational filter for Predictive Modeling of Structural Systems</em>."
     ]
   },
   {
     "date": "2021-08-01",
+    "title": "Dr. Yuguang Fu joins Nanyang Technological University",
+    "category": "Milestones",
     "text": [
-      "Dr. Yuguang Fu joined the faculty in the School of Civil and Environmental Engineering at the <em>Nanyang Technological Univeristy</em>, Singapore."
+      "Dr. Yuguang Fu joined the faculty in the School of Civil and Environmental Engineering at the <em>Nanyang Technological University</em>, Singapore."
     ]
   },
   {
     "date": "2020-11-17",
+    "title": "Alana Lund gives a seminar on Bayesian inference",
+    "category": "Conferences",
     "text": [
       "Alana Lund, a fourth year PhD student in civil engineering gave a seminar at Purdue University School of Civil Engineering entitled, <em>Bayesian Inference: A Tool for Predictive Modeling and Design</em>."
     ]
   },
   {
     "date": "2020-11-06",
+    "title": "Prof. Dyke joins a panel at the SPARC Space Symposium",
+    "category": "Conferences",
     "text": [
       "Prof. Dyke was invited to participate in a panel discussion to represent the Resilient Extraterrestrial Habitats institute. The panel was titled <em>Enabling a Sustained Human Presence on the Moon</em>, at the SPARC Space Symposium, University of Washington Space Policy & Research Center."
     ]
   },
   {
     "date": "2020-10-13",
+    "title": "Dr. Yuguang Fu gives a seminar on smart IoT systems",
+    "category": "Conferences",
     "text": [
       "Dr. Yuguang Fu gave a seminar at Purdue University School of Civil Engineering entitled, <em>Smart Internet of Things Systems for Sustainable Civil Infrastructure Management under Multiple Hazards</em>."
     ]
   },
   {
     "date": "2020-08-01",
+    "title": "Dr. Jongseong (Brad) Choi joins SUNY Korea",
+    "category": "Milestones",
     "text": [
       "Dr. Jongseong (Brad) Choi joined the faculty in the Department of Mechanical Engineering at the <em>The State University of New York at Korea (SUNY Korea), Stony Brook University</em>."
     ]
   },
   {
     "date": "2020-05-07",
+    "title": "Condori Uribe and Salmerón design an RTHS experiment at IISL",
+    "category": "Other",
     "text": [
       "Johnny Condori Uribe and Manuel Salmerón, PhD students in civil engineering at Purdue, designed a <em>real-time hybrid simulation (RTHS) experiment</em> in Purdue’s Intelligent Infrastructure Systems Laboratory (IISL)."
     ]
   },
   {
     "date": "2020-02-20",
+    "title": "Alana Lund is selected for the Rising Stars workshop",
+    "category": "Awards",
     "text": [
       "Alana Lund, a fourth year PhD student in civil engineering, was selected to participate in the <em>Rising Stars in Computation and Data Science Workshop</em>. Hosted by the Oden Institute for Computational Engineering and Sciences at UT Austin, Rising Stars is an intensive workshop for female graduate students and postdocs who are interested in pursuing academic and research careers."
     ]
   },
   {
     "date": "2020-01-15",
+    "title": "Corey Beck receives an Eisenhower Transportation Fellowship",
+    "category": "Awards",
     "text": [
       "Corey Beck, a second year master student in civil engineering, was awarded Dwight D. Eisenhower Transportation Fellowship. The project is entitled: <u>Rapid Vulnerability Assessment of Interconnected Infrastructure Networks: A Probabilistic Approach</u>. The project focuses on developing a probabilistic methodology for rapidly assessing the overall vulnerability of bridge networks to hazards such as seismic risk. The methodology focuses on developing fragility functions for independent bridges and assessing the overall vulnerability of connected bridges (e.g. a series of adjacent bridges on a route) using a joint probability distribution."
     ]
   },
   {
     "date": "2019-06-02",
+    "title": "Herta Montoya wins second place for student paper at EMI 2019",
+    "category": "Awards",
     "text": [
       "Herta Montoya, a first year PhD student in civil engineering, was awarded 2nd place in the <em>ASCE Dynamics Committee student paper presentation at the Engineering Mechanics Conference</em> in Pasadena California on July 18-21, 2019. The title of her talk was: <u>Experimental Verification of Servo-Hydraulic Actuator Modeling for RTHS of a Multi-Degree-Of-Freedom System</u>, presented by Herta Montoya, with co-authors Amin Maghareh, Johnny Condori, and Shirley Dyke."
     ],
@@ -353,6 +427,8 @@
   },
   {
     "date": "2019-06-02",
+    "title": "IISL members present five papers at EMI 2019",
+    "category": "Conferences",
     "text": [
       "During the <em> ASCE Engineering Mechanics Institute Conference</em> in Pasadena, California June 19-21, 2019,",
       "<u>Evaluation of Energy and Power Flow in a Nonlinear Energy Sink Attached to a Linear Primary Dynamic System</u> Presented by Christian Silva, with co-authors Shirley Dyke, Amin Maghareh, James Gibert",
@@ -364,6 +440,8 @@
   },
   {
     "date": "2019-06-02",
+    "title": "Dr. Daniel Gomez presents at a Colombian earthquake conference",
+    "category": "Conferences",
     "text": [
       "Dr. Daniel Gomez presented \"Problema de Referencia para Simulaciones Híbridas en Tiempo Real” at the recent IX Colombian Earthquake Engineering Conference held in Cali Colombia May 29-31, 2019."
     ],
@@ -375,12 +453,16 @@
   },
   {
     "date": "2019-06-02",
+    "title": "Prof. Dyke gives a keynote at a Colombian earthquake conference",
+    "category": "Conferences",
     "text": [
       "Prof. Shirley Dyke delivered a keynote talk entitled “The pursuit for resilience: Harnessing cyber-physical simulation.” at the recent IX Colombian Earthquake Engineering Conference held in Cali Colombia May 29-31, 2019."
     ]
   },
   {
     "date": "2019-04-16",
+    "title": "IISL members join the 4th Midwest Smart Structures Colloquium",
+    "category": "Lab life",
     "text": [
       "The<em> 4th Midwest Smart Structures Colloquium </em> was held in Purdue University, West Lafayette, IN on April 12 - 13, 2019. Dr. Mohammad Jahanshahi's group was the first to participate in this event. All IISL members enjoyed the badminton competition, the BBQ time, Neil Armstrong exhibition, and on-campus tour just as much as enjoyed all the presentations. Several members of the IISL were recognized for the quality of their presentations, as listed below.",
       "<strong>1st Place</strong><br /> Alana Lund",
@@ -417,8 +499,10 @@
   },
   {
     "date": "2019-03-25",
+    "title": "Herta Montoya receives an Eisenhower Transportation Graduate Fellowship",
+    "category": "Awards",
     "text": [
-      "Herta Motoya has been awarded Dwight David Eisenhower Transportation Graduate Fellowship on March 23, 2019. DDETFP Graduate Fellowship provides funding for students to pursue Master's or Doctoral degrees in transportation-related disciplines."
+      "Herta Montoya has been awarded Dwight David Eisenhower Transportation Graduate Fellowship on March 23, 2019. DDETFP Graduate Fellowship provides funding for students to pursue Master's or Doctoral degrees in transportation-related disciplines."
     ],
     "images": [
       {
@@ -428,6 +512,8 @@
   },
   {
     "date": "2019-02-09",
+    "title": "Yeum et al. paper is named Editor's Choice",
+    "category": "Awards",
     "text": [
       "This recently published paper has been selected as the Editor's Choice. The paper is available for free during the next two months. See here: <a href=\"https://ascelibrary.org/journal/jpcfev\">link</a>",
       "Yeum, C. M., Dyke, S.J., Benes, B., Hacker, T., Ramirez, J., Lund, A., &amp; Pujol, S., (2019). <a href=\"https://ascelibrary.org/doi/10.1061/%28ASCE%29CF.1943-5509.0001253\">Postevent Reconnaissance Image Documentation Using Automated Classification</a>.<em> Journal of Performance of Constructed Facilities</em>. 33(1), 04018103. DOI: 10.1061/(ASCE)CF.1943-5509.0001253.",
@@ -436,48 +522,64 @@
   },
   {
     "date": "2018-10-12",
+    "title": "Prof. Akira Wada gives a special talk at Bowen Laboratory",
+    "category": "Lab life",
     "text": [
       "<strong>Prof. Akira Wada,</strong> excutive director, Japan academic network for disaster reduction, delivered a special talk in Bowen Laboratory in Purude University. He is one of Japan's leading experts in structural engineering, with an emphasis on seismic design and vibration mitigation technologies. In the presentation, he presented a summarized version of one of his proposals entitled &quot;Moving toward cities where earthquakes will not cause a grievous disaster&quot;. IISL members were invited to this seminar and had exellent time with his talk."
     ]
   },
   {
     "date": "2018-08-19",
+    "title": "Prof. Dyke and Ilias Bilionis receive a CRISP seed grant",
+    "category": "Awards",
     "text": [
       "<strong>Prof. Shirley Dyke</strong> and <strong> Ilias Bilionis</strong> with the Center for Resilient Infrastructures, Systems, and Processes (<a href=\"https://engineering.purdue.edu/CRISP\">CRISP</a>) received seed grant award from College of Engineering center at Purdue University. The title of this research is &quot;Automating Exposure and Probabilistic Vulnerability Quantification for Assets in the Built Environment using Street-View Images&quot;."
     ]
   },
   {
     "date": "2018-08-19",
+    "title": "Prof. Dyke teaches a short course on RTHS in Bogota",
+    "category": "Conferences",
     "text": [
       "<strong>Prof. Shirley Dyke</strong> taught a short course on Real-time Hybrid Simulation at the Escuela Colombiana de Ingenieria Julio Garavito in Bogota, Colombia on August 13-16, 2018. The focus of the first part of the course was on the essentails of experimental structural dynamics methods. The second part introduced the fundamentals of the RTHS method, components of an RTHS, and how to configure a successful RTHS and design controllers.In the final part she discuss some of the recent developments in this important emerging class of cyber-physical experimentation, and specifically the ways in which it has been used across the US.Several case studies were presented and the new benchmark control problem on RTHS was discussed."
     ]
   },
   {
     "date": "2018-04-27",
+    "title": "Francisco Peña receives the 2018 Magoon Award for Excellence",
+    "category": "Awards",
     "text": [
       "<strong>Francisco Peña</strong> received the 2018 Magoon Award for Excellence in Teaching from the College of Engineering. The Magoon award recognizes outstanding teaching assistants and instructors. Francisco was nominated for his outstanding collaboration as TA in CE49800 - Civil Engineering Design (Senior Design)"
     ]
   },
   {
     "date": "2018-04-03",
+    "title": "Alana Lund receives the P.E.O. Scholar Award",
+    "category": "Awards",
     "text": [
       "<strong>Alana Lund</strong> as been selected as one of just 100 women across the nation to receive the P.E.O. Scholar Award for the 2018-2019 academic year. Being selected as a P.E.O. Scholar is a prestigious award recognizing scholarly excellence, academic achievement, and aggressive career goals. Alana’s significant contributions toward advancing nonlinear system identification and disaster informatics are enabling new generation of data-based methods to respond to and recover from catastrophic events."
     ]
   },
   {
     "date": "2018-03-27",
+    "title": "Prof. Dyke joins a Smart and Connected Communities panel",
+    "category": "Conferences",
     "text": [
       "<strong>Prof. Shirley Dyke</strong> was a panelist at the Smart and Connected Communities PI Meeting in Kansas City on March 26th, 2018. The panel session was organized by the FHWA/NSF and the topic was Active Infrastructure of the Future."
     ]
   },
   {
     "date": "2017-12-10",
+    "title": "Amin Maghareh receives the CE Best Dissertation Award",
+    "category": "Awards",
     "text": [
       "<strong>Amin Maghareh</strong> was recipient of the Spring/Summer 2017 CE Best Dissertation Award with the dissertation entitled <u>Nonlinear Robust Framework for Real-time Hybrid Simulation of Structural Systems: Design, Implementation, and Validation</u>"
     ]
   },
   {
     "date": "2017-10-10",
+    "title": "IISL members win presentation awards at the third MSSC",
+    "category": "Awards",
     "text": [
       "The<em> 3rd Midwest Smart Structures Colloquium </em> was held in and around the University of Illinois on October 6 - October 8, 2017. The IISL members enjoyed evening at the country park, introduced ourselves to fellow researchers, shared ideas, and helped to make this year's colloquium successfully. Several members of the IISL were recognized for the quality of their presentations, as listed below.",
       "<strong>Alana Lund</strong> was awarded 2nd place for the Best Presentation award at the 3rd Midwest Smart Structures Colloquium held in Champaign, Illinois on October 6 - 8th 2017.",
@@ -512,30 +614,40 @@
   },
   {
     "date": "2017-09-30",
+    "title": "Chul Min Yeum presents UAV inspection at the 11th IWSHM",
+    "category": "Conferences",
     "text": [
       "<strong>Chul Min Yeum</strong>, PhD in Civil Engineering, delivered a presentation at the <em>11th IWSHM</em> in Stanford California given on Thursday, Sep 14th, 2017. His talk was entitled <u> Autonomous Visual Inspection for Civil Infrastructure using UAVs</u>. Here is the <a href=\"https://www.youtube.com/watch?v=7Gf__1Bz2ac&t=1s\">link</a> for the video demonstration."
     ]
   },
   {
     "date": "2017-08-05",
+    "title": "Daniel Gomez receives a 2017 SURF Best Mentor award",
+    "category": "Awards",
     "text": [
       "<strong>Daniel Gomez</strong>, PhD Candidate in Civil Engineering, was awarded a 2017 SURF &ldquo;Best Mentor&rdquo; award on August 4th. Daniel advised two undergraduate researchers on independent projects during the 2017 summer. The two projects were titled <u>Hazard Assessment of Meteoroid Impact for the Design of Lunar Habitats</u> by Herta Montoya, and <u>Evaluation of Radiation and Design Criteria for a Lunar Habitat</u> by Hayley Bower. These projects were related to the RETH, Resilient ExtraTerrestrial Habitats, project funded by the Purdue Provost&rsquo;s Office."
     ]
   },
   {
     "date": "2017-07-22",
+    "title": "Prof. Dyke gives a keynote at the 9th ANCRiSST",
+    "category": "Conferences",
     "text": [
       "<strong>Prof. Shirley Dyke</strong> delivered a keynote presentation at the <em>9th ANCRISST</em> in Tokyo Japan. Her talk was entitled <u> Hybrid Cyber-Physical Experimentation for Smart Structures</u> was given on Saturday, July 22nd, 2017."
     ]
   },
   {
     "date": "2017-07-22",
+    "title": "Prof. Dyke gives an invited talk in Tokyo",
+    "category": "Conferences",
     "text": [
       "<strong>Prof. Shirley Dyke</strong> was invited to deliver a talk at the <em>Asia-Pacific Program in Smart Structures</em> in Tokyo Japan. Her talk was entitled <u> Real-time Hybrid Simulation to Enable Multi-Hazard Engineering</u> was given on Thursday, July 20th, 2017."
     ]
   },
   {
     "date": "2017-06-07",
+    "title": "IISL members present research at EMI 2017",
+    "category": "Conferences",
     "text": [
       "<strong>Prof. Shirley Dyke</strong>, <strong>Amin Maghareh</strong>, <strong>Francisco Pena</strong>, <strong>Johnny Condori </strong>, and <strong>Alana Lund</strong> presented their recent research at the <em>2017 Engineering Mechanics Institute Conference</em> in San Diego, California on June 4-7. The work presented included the presentations:",
       "<u> Image Localization for Computer-Enhanced Visual Inspection of Civil Infrastructure</u>, authored by S.J. Dyke, C.M. Yeum, and J. Choi",
@@ -547,30 +659,40 @@
   },
   {
     "date": "2017-01-24",
+    "title": "Chul Min Yeum is named Fall 2016 CE Outstanding Graduate Student",
+    "category": "Awards",
     "text": [
       "<strong>Chul Min Yeum</strong> was recognized as the Fall 2016 CE Outstanding Graduate Student. Chul Min graduated in December 2016 with the dissertation entitled <u> Computer Vision-Based Structural Assessment Exploiting Large Volumes of Images</u>"
     ]
   },
   {
     "date": "2017-01-24",
+    "title": "Prof. Dyke gives an invited lecture at the PRE-EMPTIVE Workshop",
+    "category": "Conferences",
     "text": [
       "<strong>Prof. Shirley Dyke</strong> was invited to deliver a lecture at the <em>PRE-EMPTIVE Workshop</em> in Santiago Chile. Her talk was entitled <u> Cyber-Physical Testing for Examining Protective Devices: …our approach to test design and execution</u> was given on Saturday, January 7th, 2017."
     ]
   },
   {
     "date": "2017-01-24",
+    "title": "Daniel Gomez and Prof. Dyke present at the 16th WCEE",
+    "category": "Conferences",
     "text": [
       "<strong>Daniel Gomez </strong>and <strong> Prof. Shirley Dyke </strong> presented papers at the <em>16th World Conference on Earthquake Engineering</em> in Santiago Chile January 9-13, 2017. The papers were: <br /> <u> Hybrid Simulation: Empowering Earthquake Engineering Experimentation</u>, authored by D. Gomez, S.J. Dyke and A. Maghareh <br /> <u> Structured Annotation of Semantic Contents on Earthquake Reconnaissance Images</u>, authored by C.M. Yeum, S.J. Dyke, J. Ramirez, T. Hacker, S. Pujol, and C. Sim"
     ]
   },
   {
     "date": "2017-01-24",
+    "title": "Amin Maghareh gives a seminar at the University of Illinois",
+    "category": "Conferences",
     "text": [
       "<strong>Amin Maghareh</strong> was invited to deliver a seminar at the University of Illinois on Tuesday, January 24th. The title of his seminar was <u>Nonlinear Robust Framework for Real-time Hybrid Simulation of Structural Systems: Design, Implementation, and Validation</u>"
     ]
   },
   {
     "date": "2016-12-02",
+    "title": "Prof. Dyke hosts FHWA and INDOT visitors at Bowen Laboratory",
+    "category": "Lab life",
     "text": [
       "Along with other Purdue Faculty members, Dr. Dyke helped host members of the <em>Federal Highway Administration</em> and the <em>Indiana Department of Transportation</em> at their visit to Purdue. After a brief presentation on the research conducted at the Intelligent Infrastructure Systems Laboratory, Dr. Dyke and Alana Wilbee led the visitors on a tour of the Bowen Laboratory."
     ],
@@ -587,6 +709,8 @@
   },
   {
     "date": "2016-11-05",
+    "title": "IISL students win presentation awards at the second MSSC",
+    "category": "Awards",
     "text": [
       "The IISL hosted the <em> 2nd Midwest Smart Structures Colloquium </em> at Purdue University on September 30 - October 2. The group was pleased to welcome Dr. Chung-Bang Yun as the Keynote Speaker. In addition to learning from his lecture, participants from the IISL and SSTL shared their research in seminar sessions and socialized at various group activities.",
       "Several members of the IISL were recognized for the quality of their presentations, as listed below.",
@@ -621,6 +745,8 @@
   },
   {
     "date": "2016-10-05",
+    "title": "Ghazi Binarandi gives a talk on novel sensing technologies",
+    "category": "Conferences",
     "text": [
       "<strong>Ghazi Binarandi</strong> was invited to give a talk at the <em>Institution of Civil Engineers Technical Meeting</em> on Thursday, 29 September 2016. His talk was entitled <u>Novel Sensing Technologies in Civil Engineering</u> and focused on developments in sensing, data acquisition, and data processing that can be applied to enrich the field of structural health monitoring. Ghazi is a recent Masters graduate of the IISL."
     ],
@@ -632,6 +758,8 @@
   },
   {
     "date": "2016-07-15",
+    "title": "Alana Wilbee and Ghazi Binarandi attend the APESS summer school",
+    "category": "Conferences",
     "text": [
       "The <em> 2016 Asia-Pacific-Euro Summer School on Smart Structures Technology </em>is a three-week programme of coursework, lectures, laboratory exercises and non-academic activities, where participants learn about smart structures technologies and their application. This year, the APESS was held at Cambridge University from June 24th-July 13th, 2016.",
       "<strong>Alana Wilbee </strong>and <strong>Ghazi Binarandi </strong>had the opportunity to travel to the U.K. to participate in the summer school. Alana’s team won the SHM competition held as part of the summer school. Ghazi served as the leader of his team.",
@@ -640,6 +768,8 @@
   },
   {
     "date": "2016-06-30",
+    "title": "IISL members present at the Smart Infrastructure conference",
+    "category": "Conferences",
     "text": [
       "The <em>International Conference on Smart Infrastructure and Construction</em> was held from June 27-30, 2016. Hosted by the Cambridge Center for Smart Infrastructure and Construction, the conference brought together researchers from the fields of asset management, resilient infrastructure planning, and structural health monitoring to discuss the value of smart infrastructure to society.",
       "At this conference, <strong>Prof. Shirley Dyke</strong> presented the paper, <u>Big Visual Data Analytics for Damage Classification in Civil Engineering</u>. <strong>Alana Wilbee</strong> presented a poster on the paper, <u>Quantifying Recovery for Structures Incorporating Control</u>. Both papers were published in the proceedings of the ICSIC.",
@@ -648,6 +778,8 @@
   },
   {
     "date": "2016-05-02",
+    "title": "Yeum and Prof. Dyke receive the 2015 Hojjat Adeli Award",
+    "category": "Awards",
     "text": [
       "<strong>Chul Min Yeum </strong>(PhD Candidate) and <strong>Professor Shirley J Dyke </strong>have been awarded the <em>2015 Hojjat Adeli Award for Innovation in Computing</em>.  This award is in recognition for the manuscript authors by them and entitled &quot;<u>Vision based Automated Crack Detection for Bridge Inspection</u>&rdquo; published in the top-ranked journal <em>Computer-Aided Civil and Infrastructure Engineering</em> in May 2015.",
       "See: <a href=\"http://onlinelibrary.wiley.com/doi/10.1111/mice.12141/abstract\">DOI: 10.1111/mice.12141</a>"
@@ -655,6 +787,8 @@
   },
   {
     "date": "2016-03-22",
+    "title": "IISL students receive scholarship and teaching awards in 2016",
+    "category": "Awards",
     "text": [
       "<strong>Francisco Pena</strong> is a recipient of the 2015 SE Solutions Scholarship, awarded by the School of Civil Engineering, for a Master&rsquo;s student for his considerable service to the school and university, including mentoring for the seismic design competition and minority outreach events, and support for his peers inside and outside of the classroom.",
       "<strong>Christian Silva</strong> is a recipient of the 2016 Magoon Award for Excellence in Teaching, awarded by the College of Engineering. This award is presented for his dedication to outstanding classroom teaching, and exceptional interactions with undergraduate students.",
@@ -663,6 +797,8 @@
   },
   {
     "date": "2015-11-01",
+    "title": "IISL students win presentation awards at the first MSSC",
+    "category": "Awards",
     "text": [
       "Graduate students from Bowen Laboratory attended the <strong><em>1st Midwest Smart Structures Technology Colloquium</em></strong> in Grafton, Illinois, held on October 31, 2015. This colloquium provided a unique opportunity for these students to meet and interact with an elite group of peers who are performing research on establishing smart structures capabilities in civil and mechanical engineering. Three Purdue University students were awarded best presentation awards, including:",
       "2nd place, &quot;Gaby&quot; Ge Ou, <u>Model Updating in Hybrid Simulation</u>,",
@@ -672,12 +808,16 @@
   },
   {
     "date": "2015-08-02",
+    "title": "Zhuoxiong Sun presents at a structural engineering conference",
+    "category": "Conferences",
     "text": [
       "Zhuoxiong &quot;Charlie&quot; Sun, PhD student in the School of Mechanical Engineering, made a research presentations during the <a href=\"http://sstl.cee.illinois.edu/aeseancrisst15/\"><em>6th International Conference on Advances in Experimental Structural Engineering</em> &amp; <em>11th International Workshop on Advanced Smart Materials and Smart Structures Technology</em></a> held jointly at the University of Illinois, August 1-2, 2015. The topic of the presentation was Wireless Structural Control Benchmark Problem"
     ]
   },
   {
     "date": "2015-08-02",
+    "title": "IISL students present six papers at a structural engineering event",
+    "category": "Conferences",
     "text": [
       "Several graduate students from the Lyles School of Civil Engineering made presentations on their research during the <a href=\"http://sstl.cee.illinois.edu/aeseancrisst15/\"><em>6th International Conference on Advances in Experimental Structural Engineering</em> &amp; <em>11th International Workshop on Advanced Smart Materials and Smart Structures Technology</em></a><em></em> held jointly at the University of Illinois, August 1-2, 2015. The titles of the presentations are:",
       "RTHS with Concurrent Model Updating on A <br /> Distributed Platform, presented by Ge (Gaby) Ou",
@@ -690,72 +830,96 @@
   },
   {
     "date": "2015-05-26",
+    "title": "IISL hosts a mini-symposium with visitors from Chinese universities",
+    "category": "Lab life",
     "text": [
       "A mini-symposium was held in Bowen lab at Purdue university. Nine vistors from top Chinese research universities and members of the IISL exchanged their latest research findings."
     ]
   },
   {
     "date": "2014-10-27",
+    "title": "Prof. Bin Xu publishes two conference papers on PZT-based monitoring",
+    "category": "Conferences",
     "text": [
       "Prof. Bin Xu published two conference papers: &quot;Cracking Monitoring of RC Joints under Cyclic Loadings Based on Wavelet Packet Analysis on Embedded PZT Measurements&quot; and &quot;Icing Monitoring for a Wind Turbine Model Blade with Active PZT Technology&quot; at the proceedings of the 14th ASCE International Conference on Engineering, Science, Construction and Operations."
     ]
   },
   {
     "date": "2013-08-01",
+    "title": "Ozdagli and Maghareh win the 2013 NEES Simulation Competition",
+    "category": "Awards",
     "text": [
       "Ali Imrak Ozdagli and Amin Maghareh won the 2013 NEES Simulation Competition in Reno, USA. The model can be found <a href=\"https://nees.org/resources/6416\">here</a>."
     ]
   },
   {
     "date": "2013-06-17",
+    "title": "Amin Maghareh presents at ICOSSAR 2013",
+    "category": "Conferences",
     "text": [
       "Amin Maghareh gave presentation in the 11th International Conference on Structural Safety &amp; Reliability, ICOSSAR 2013. His presenetation was entitled, &ldquo;Investigation of the effect of Transfer System Delay on Multi-degree of Freedom Real-time Hybrid Simulation.&ldquo;"
     ]
   },
   {
     "date": "2013-01-28",
+    "title": "Amin Maghareh presents at ICNC 2013",
+    "category": "Conferences",
     "text": [
       "Amin Maghareh gave presentation in the International Conference on Computing, Networking, and Communications, ICNC 2013. His presenetation was entitled, &ldquo;<a href=\"http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6504082\">Investigation of Uncertainties Associated with Actuation Modeling Error and Sensor Noise on Real-Time Hybrid Simulation Performance</a>.&ldquo;"
     ]
   },
   {
     "date": "2012-12-10",
+    "title": "Xiuyu Gao defends his doctoral dissertation",
+    "category": "Milestones",
     "text": [
       "Xiuyu Gao successfully defended his PhD. The title of his dissertation is &quot;<a href=\"https://engineering.purdue.edu/IISL/Publications/DSc_Dissertations/Xiuyu_Gao.pdf\">Development of a Robust Framework for Real-Time Hybrid Simulation: From Dynamical System, Motion Control to Experimental Error Verification</a>.&quot;"
     ]
   },
   {
     "date": "2012-12-10",
+    "title": "Nestor E. Castaneda Aguilar defends his doctoral dissertation",
+    "category": "Milestones",
     "text": [
       "Nestor E. Castaneda Aguilar successfully defended his PhD. The title of his dissertation is &quot;<a href=\"https://engineering.purdue.edu/IISL/Publications/DSc_Dissertations/Nestor_Castaneda.pdf\">Development and Validation of a Real-Time Computational Framework for Hybrid Simulation of Dynamically-Excited Steel Frame Structures</a><a href=\"https://engineering.purdue.edu/IISL/Publications/DSc_Dissertations/Tony_Friedman.pdf\"></a>&quot;."
     ]
   },
   {
     "date": "2012-11-20",
+    "title": "Tony Friedman defends his doctoral dissertation",
+    "category": "Milestones",
     "text": [
       "Tony Friedman successfully defended his PhD. The title of his dissertation is &quot;<a href=\"https://engineering.purdue.edu/IISL/Publications/DSc_Dissertations/Tony_Friedman.pdf\">Development and Experimental Validation of a New Control Strategy Considering Device Dynamics for Large-Scale MR Dampers using Real-Time Hybrid Simulatio</a>.&quot;"
     ]
   },
   {
     "date": "2012-09-24",
+    "title": "Ali Irmak Ozdagli presents at the 15th WCEE",
+    "category": "Conferences",
     "text": [
       "Ali Irmak Ozdagli gave presentation during the 15th World Conference on Earthquake Engineering, held September 24-28, 2012, in Lisbon, Portugal. His presentation was entitled &ldquo;Verification of Real-Time Hybrid Simulation with Shake Table Tests&rdquo;"
     ]
   },
   {
     "date": "2011-12-09",
+    "title": "Prof. Dyke gives a plenary lecture at a China-US workshop",
+    "category": "Conferences",
     "text": [
       "Prof. Shirley Dyke participated in the 2nd Workshop on <b>China-US Collaboration for Disaster Evolution/Resilience of Civil Infrastructure and Urban Environment</b> <br /> <br /> Her plenary lecture was entitled <b>&quot;Emerging Opportunities in Real-time and Distributed Hybrid Simulation&quot;</b>"
     ]
   },
   {
     "date": "2011-10-10",
+    "title": "Xiuyu Gao and Ali Irmak Ozdagli present at an RTHS workshop",
+    "category": "Conferences",
     "text": [
       "<b>Xiuyu Gao</b> and <b>Ali Irmak Ozdagli</b> gave presentations during the <b>Advances in Real-Time Hybrid Simulation</b> workshop, held October 10-11, 2011, at the Lehigh Network for Earthquake Engineering Simulation (NEES) facility. <br /> <br /> Xiuyu's presentation was entitled <b>“Real Time Hybrid Testing from System, Control to Experimental Error&quot;</b> <br /> <br /> Ali's presentation was entitled <b>&quot;Control-oriented System Identification of a Large Frame for RTHS”</b>"
     ]
   },
   {
     "date": "2011-09-02",
+    "title": "IISL holds an open house at Bowen Laboratory",
+    "category": "Lab life",
     "text": [
       "On Friday September 2nd we will be holding an Open House for the IISL Laboratory.",
       "The event will be held at the Bowen Laboratory (see address below) from 3:00-6:00pm. It will include live demos geared towards learning what happens during an earthquake and how to test buildings to destruction!",
@@ -765,30 +929,40 @@
   },
   {
     "date": "2011-06-29",
+    "title": "Xiuyu Gao and Wei Song present papers at the 2011 ACC",
+    "category": "Conferences",
     "text": [
       "Xiuyu Gao and Wei Song presented papers &quot;Application of pseudospectral method in stochastic optimal control of nonlinear structural systems&quot; and &quot;Experimental Validation of a Scaled Instrument for Real-time Hybrid Testing&quot; respectively at the 2011 American Control Conference in San Francisco, CA."
     ]
   },
   {
     "date": "2011-03-20",
+    "title": "Sriram Krishnan presents at the SPIE Smart Structures symposium",
+    "category": "Conferences",
     "text": [
       "Sriram Krishnan presented a paper entitled &quot;Validation of a Multi-level Damage Detection Approach Using a Full Scale Highway Truss,&quot; at the SPIE Smart Structures and Nondestructive Evaluation Symposium, San Diego, California, March 15-18, 2011"
     ]
   },
   {
     "date": "2011-02-09",
+    "title": "Gaby Ou presents in the NEEShub Bootcamp webinar",
+    "category": "Conferences",
     "text": [
       "Gaby (Ge) Ou participated in holding the NEEShub Bootcamp webinar on  Friday, February 4th. She made a presentation focusing on how to upload data and use the collaborative tools within the NEEShub."
     ]
   },
   {
     "date": "2011-02-09",
+    "title": "Sriram Krishnan and Charlie Sun present at a cyber-physical workshop",
+    "category": "Conferences",
     "text": [
       "Sriram Krishnan and Charlie (Zhuxiong) Sun participated in the recent Workshop on Cyber-Physical Co-Design of Wireless Monitoring and Control for Civil Infrastructure, held at the University of Illinois Seibel Center from February 17-18th. They each made presentations entitled Evaluating the Performance of Distributed Approaches (Krishnan) and for Modal Identification Review of Recent Smart Sensor Research for SHM using the Truss in the SSTL (Sun)."
     ]
   },
   {
     "date": "2011-02-09",
+    "title": "Nestor Castaneda receives a SIRG fellowship",
+    "category": "Awards",
     "text": [
       "Nestor Castaneda recently was awarded a SIRG fellowship from Purdue University's Cybercenter to partially support his education this year."
     ]

@@ -1,7 +1,10 @@
 {
   "latestNewsCount": 4,
   "lead": "Headed by Dr. Shirley J. Dyke at Purdue University, the lab works to bring technological advances to infrastructure design and implementation.",
-  "about": "The lab joins the fields of Mechanical and Civil Engineering for the betterment of our building systems. Our projects range widely through the interconnections of these two fields. One of the primary focuses of the group is the development of the Real Time Hybrid Simulation technique, which couples physical and numerical systems to produce a full structural experiment. Several students also study structural control techniques, particularly methods incorporating base isolation devices and magneto-rheological dampers. Vision based monitoring strategies are also a focus of the group, as students develop and improve methods to detect and report structural damage.",
+  "about": [
+    "The lab joins the fields of Mechanical and Civil Engineering for the betterment of our building systems. Our projects range widely through the interconnections of these two fields.",
+    "One of the primary focuses of the group is the development of the Real Time Hybrid Simulation technique, which couples physical and numerical systems to produce a full structural experiment. Several students also study structural control techniques, particularly methods incorporating base isolation devices and magneto-rheological dampers. Vision based monitoring strategies are also a focus of the group, as students develop and improve methods to detect and report structural damage."
+  ],
   "youtube": "https://www.youtube.com/channel/UCfPzbZDaMfjJmax22v6GCDg",
   "involved": [
     {
@@ -51,7 +54,7 @@
     {
       "src": "assets/images/homepage/MSSC_2025_Purdue.jpg",
       "alt": "The lab at the 2025 Midwest Smart Structures Colloquium, Purdue",
-      "caption": "Midwest Smart Structures Colloquium, Purdue, 2025"
+      "caption": "Smart Structures Colloquium, Purdue, 2025"
     },
     {
       "src": "assets/images/homepage/Colloquim.jpg",
@@ -61,19 +64,19 @@
     {
       "src": "assets/images/homepage/IISL_Team_in_2023.jpg",
       "alt": "The IISL team at the 2023 Midwest Smart Structures Colloquium",
-      "caption": "IISL team, Midwest Smart Structures Colloquium, 2023",
+      "caption": "IISL team at the 2023 colloquium",
       "trimBottom": 0.06
     },
     {
       "src": "assets/images/homepage/Farewell Party for Alana and Ingrid.jpg",
       "alt": "Farewell party for Alana Lund and Ingrid Elizabeth Madera Sierra",
-      "caption": "Farewell party for Alana Lund and Ingrid Elizabeth Madera Sierra, summer 2022",
+      "caption": "Farewell party for Alana and Ingrid, 2022",
       "trimBottom": 0.06
     },
     {
       "src": "assets/images/homepage/EMI 2022_resize.jpg",
       "alt": "IISL members at the EMI 2022 awards banquet",
-      "caption": "EMI 2022 awards banquet, Johns Hopkins University, May 2022",
+      "caption": "EMI 2022 awards banquet",
       "trimBottom": 0.06
     },
     {
@@ -85,7 +88,7 @@
     {
       "src": "assets/images/homepage/ID_Truss.jpg",
       "alt": "A graduate researcher testing a highway sign truss in the lab",
-      "caption": "Identifying a highway sign truss, spring 2011",
+      "caption": "Testing a highway sign truss, 2011",
       "trimBottom": 0.06
     },
     {
@@ -97,8 +100,9 @@
     {
       "src": "assets/images/homepage/GabyGrad1.png",
       "alt": "Graduation party for Gaby (Ge) Ou",
-      "caption": "Graduation party for Gaby (Ge) Ou, summer 2016",
-      "trimBottom": 0.06
+      "caption": "Graduation party for Gaby Ou, 2016",
+      "trimBottom": 0.06,
+      "focus": "50% 45%"
     }
   ]
 }

@@ -1,5 +1,9 @@
-/* IISL website behaviour. Everything here adds to pages that already work without it.
-   The only library is tsParticles (assets/vendor), loaded after the page is idle. */
+/* IISL website behaviour. Every page works without it; this adds smooth page changes, the slideshow,
+   filters, fade-ins and pop-up cards. The only library is tsParticles (assets/vendor), loaded when idle.
+
+   Page changes: links between the site's own pages are fetched and swapped in place (header, main,
+   footer), so moving between pages, tabs and filters never reloads the whole page. Each page feature
+   below is a function that sets itself up on the current page and returns a function that undoes it. */
 (() => {
 	'use strict';
 	window.IISL = true;   // tells the inline head script that this file is running
@@ -10,45 +14,48 @@
 	const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 	const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 	const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
+	const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+	const me = $('script[src*="assets/site/site.js"]');
+	const SITE = new URL('../../', me ? me.src : location.href);   // the site's root folder
+	const slow = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType ?? '');
 
-	/* ---------- menu on small screens ---------- */
-	const toggle = $('.nav-toggle');
+	let shownSearch = location.search;   // the ?filters now applied
+
+	/* ================================================================ menu on small screens */
 	const behind = () => [$('main'), $('.site-footer'), $('.skip')].filter(Boolean);
-	const setMenu = (open) => {
+	function setMenu(open, byKeyboard = true) {
 		if (open === root.classList.contains('nav-open')) return;
+		const toggle = $('.nav-toggle');
 		root.classList.toggle('nav-open', open);
 		if (open) { $('[data-header]')?.classList.remove('is-away'); root.classList.remove('header-away'); }
 		toggle?.setAttribute('aria-expanded', String(open));
-		const t = $('.nav-toggle__text', toggle ?? document);
+		const t = $('.nav-toggle__text');
 		if (t) t.textContent = open ? 'Close' : 'Menu';
 		behind().forEach((el) => { el.inert = open; });
-		if (open) $('.site-nav a')?.focus({ preventScroll: true });
-		else toggle?.focus({ preventScroll: true });
-	};
-	if (toggle) {
-		toggle.addEventListener('click', () => setMenu(!root.classList.contains('nav-open')));
-		addEventListener('keydown', (e) => {
-			if (!root.classList.contains('nav-open')) return;
-			if (e.key === 'Escape') setMenu(false);
-			if (e.key === 'Tab') {   // keep the keyboard inside the open menu
-				const items = [$('.brand'), toggle, ...$$('.site-nav a')].filter(Boolean);
-				const i = items.indexOf(document.activeElement);
-				const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
-				e.preventDefault(); items[next].focus();
-			}
-		});
-		$$('.site-nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-		matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
+		if (open && byKeyboard) $('.site-nav a')?.focus({ preventScroll: true });
+		else if (!open && byKeyboard) toggle?.focus({ preventScroll: true });
 	}
+	document.addEventListener('click', (e) => {
+		if (e.target.closest('.nav-toggle')) setMenu(!root.classList.contains('nav-open'), e.detail === 0);
+		else if (e.target.closest('.site-nav a')) setMenu(false, false);
+	});
+	addEventListener('keydown', (e) => {
+		if (!root.classList.contains('nav-open')) return;
+		if (e.key === 'Escape') setMenu(false);
+		if (e.key === 'Tab') {   // keep the keyboard inside the open menu
+			const items = [$('.brand'), $('.nav-toggle'), ...$$('.site-nav a')].filter(Boolean);
+			const i = items.indexOf(document.activeElement);
+			const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+			e.preventDefault(); items[next].focus();
+		}
+	});
+	matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
-	/* ---------- header: solid once the page scrolls; steps aside while reading down ---------- */
-	const header = $('[data-header]');
-	const progress = $('.progress');
-	const progressByScript = progress && !CSS.supports('animation-timeline: scroll()');
-	let lastY = scrollY, queued = false;
-	const onScrollFrame = () => {
+	/* ================================================================ header: solid once scrolled; steps aside while reading down */
+	let lastY = scrollY, queued = false, lightUp = () => {};
+	function onScrollFrame() {
 		queued = false;
-		const y = scrollY;
+		const y = scrollY, header = $('[data-header]');
 		if (header) {
 			header.classList.toggle('is-scrolled', y > 8);
 			if (Math.abs(y - lastY) > 6) {
@@ -58,26 +65,36 @@
 				lastY = y;
 			}
 		}
-		if (progressByScript) {
-			const max = document.documentElement.scrollHeight - innerHeight;
-			progress.style.setProperty('--scroll', max > 0 ? (y / max).toFixed(4) : '0');
-		}
 		lightUp();
-	};
-	addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScrollFrame); } }, { passive: true });
-	header?.addEventListener('focusin', () => { header.classList.remove('is-away'); root.classList.remove('header-away'); });
+	}
+	let saving = 0;
+	addEventListener('scroll', () => {
+		if (!queued) { queued = true; requestAnimationFrame(onScrollFrame); }
+		clearTimeout(saving);
+		saving = setTimeout(() => history.replaceState({ ...(history.state ?? {}), scroll: scrollY }, ''), 150);
+	}, { passive: true });
+	document.addEventListener('focusin', (e) => {
+		if (e.target.closest?.('[data-header]')) { $('[data-header]')?.classList.remove('is-away'); root.classList.remove('header-away'); }
+	});
 
-	/* ---------- things fade in as they come into view ---------- */
-	// Only what starts below the fold waits; what is on screen at load is shown at once.
-	const reveals = $$('[data-reveal]');
-	if (reveals.length && !reduced && 'IntersectionObserver' in window) {
+	/* ================================================================ page features */
+
+	// listeners added by page features end with the page (see mount/unmount)
+	let life = new AbortController();
+	const on = (el, type, fn, opts = {}) => el?.addEventListener(type, fn, { ...opts, signal: life.signal });
+	// filters write the address through this, so Back/Forward can tell when it changed
+	const setAddress = (u) => { history.replaceState(history.state, '', u); shownSearch = new URL(u, location.href).search; };
+
+	/* things come into view gently as the page scrolls. What is on screen at load is shown at once. */
+	function reveal() {
+		const els = $$('[data-reveal]');
+		if (!els.length || reduced || !('IntersectionObserver' in window)) return null;
 		const io = new IntersectionObserver((entries) => {
 			for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-		}, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
-		const fold = innerHeight * 0.95;
-		const below = reveals.filter((el) => el.getBoundingClientRect().top > fold);
-		below.forEach((el) => { el.classList.add('pending'); io.observe(el); });
-		// Jumping to a part of the page: show what lands on screen at once, without the fade.
+		}, { rootMargin: '0px 0px -16% 0px', threshold: 0 });
+		const fold = innerHeight * 0.9;
+		for (const el of els) if (el.getBoundingClientRect().top > fold) { el.classList.add('pending'); io.observe(el); }
+		// jumping to a part of the page shows what lands on screen at once
 		const showAt = (target) => {
 			if (!target) return;
 			const top = target.getBoundingClientRect().top + scrollY;
@@ -86,33 +103,47 @@
 				if (y > top - innerHeight * 0.5 && y < top + innerHeight * 1.3) { el.classList.remove('pending'); io.unobserve(el); }
 			}
 		};
-		const fromHash = () => { try { showAt(location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))); } catch { /* not an id */ } };
-		document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash.length > 1) showAt(document.getElementById(decodeURIComponent(a.hash.slice(1)))); });
-		addEventListener('hashchange', fromHash);
-		fromHash();
+		const byHash = (hash) => { try { return hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch { return null; } };
+		const onClick = (e) => { const a = e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname) showAt(byHash(a.hash)); };
+		const onHash = () => showAt(byHash(location.hash));
+		const onFocus = (e) => { const el = e.target.closest?.('[data-reveal].pending'); if (el) { el.classList.add('is-in'); io.unobserve(el); } };
+		on(document, 'click', onClick);
+		on(document, 'focusin', onFocus);
+		addEventListener('hashchange', onHash);
+		onHash();
+		return () => { io.disconnect(); document.removeEventListener('click', onClick); document.removeEventListener('focusin', onFocus); removeEventListener('hashchange', onHash); };
 	}
 
-	/* ---------- hero: the lab's photographs ----------
-	   Each photo is shown whole, on the black page. The ring around the current circle fills
-	   while the photo is shown; when it is full the next photo comes in. The ring waits while the pointer
-	   or keyboard is on the photos, while the tab is hidden, and when the pause button is pressed. */
-	function slideshow(media) {
-		const dots = $$('.dot', media), btn = $('[data-slides-pause]', media), cap = $('[data-caption]', media);
-		const SIZES = '(min-width: 1300px) 1000px, 92vw';
-		const stage = $('.hero__media', media);
-		// the caption and the circles line up with the edges of the photo on show
-		const fit = () => { const f = $$('.slide__frame', stage).at(-1); if (f) media.style.setProperty("--pw", `${f.offsetWidth}px`); };
-		fit();
-		addEventListener('resize', fit);
-		let index = 0, busy = false, wanted = null, paused = false, hover = false, focus = false;
-		const sync = () => media.classList.toggle('is-held', paused || hover || focus || document.hidden);
-		const image = (d, cls, alt) => {
+	/* the hero's photographs: a new one every 10 seconds; the circles jump to one. It waits while the
+	   pointer or the keyboard is on the photos and while the tab is hidden. */
+	function slideshow() {
+		const media = $('[data-slides]');
+		if (!media) return null;
+		const stage = $('.hero__media', media), cap = $('[data-caption]', media), dots = $$('.dot', media);
+		const SIZES = '(min-width: 1000px) 720px, 92vw', EVERY = 10000, FADE = 800;
+		let index = 0, busy = false, wanted = null, hover = false, focus = false, timer = 0, chosen = false;
+		const held = () => hover || focus || document.hidden;
+		let alive = true;
+		const abs = (u) => new URL(u, document.baseURI).href;
+		for (const d of dots) {
+			d.dataset.photo = abs(d.dataset.photo);
+			if (d.dataset.srcset) d.dataset.srcset = d.dataset.srcset.split(',').map((c) => { const [u, w] = c.trim().split(/\s+/); return `${abs(u)} ${w}`; }).join(', ');
+		}
+		const image = (d) => {
 			const im = new Image();
-			im.className = cls; im.alt = alt; im.sizes = SIZES; im.decoding = 'async';
+			im.className = 'slide__img'; im.alt = d.dataset.alt; im.sizes = SIZES; im.decoding = 'async';
 			if (d.dataset.srcset) im.srcset = d.dataset.srcset;
 			im.src = d.dataset.photo;
+			if (d.dataset.focus) im.style.objectPosition = d.dataset.focus;
 			return im;
 		};
+		const schedule = () => { clearTimeout(timer); if (!reduced && !chosen) timer = setTimeout(tick, EVERY); };
+		let resume = 0;
+		const choose = (i) => {
+			chosen = true; clearTimeout(timer); clearTimeout(resume); go(i);
+			resume = setTimeout(() => { chosen = false; schedule(); }, 30000);   // carries on after 30 s
+		};
+		const tick = () => { if (held()) timer = setTimeout(tick, 800); else go(index + 1); };
 		const go = (i) => {
 			i = (i + dots.length) % dots.length;
 			if (busy) { wanted = i; return; }
@@ -120,88 +151,95 @@
 			busy = true; index = i;
 			const d = dots[i];
 			const fig = document.createElement('figure');
-			fig.className = 'slide slide--in';
-			const frame = document.createElement('span');
-			frame.className = 'slide__frame';
-			frame.style.setProperty('--ar', d.dataset.ar || '1.7778');
-			const fg = image(d, 'slide__img', d.dataset.alt);
-			frame.append(fg);
-			fig.append(frame);
+			fig.className = 'slide';
+			const im = image(d);
+			fig.append(im);
 			const show = () => {
+				if (!alive || !stage.isConnected) return;
 				const old = $$('.slide', stage);
-				old.at(-1).after(fig);
+				stage.append(fig);
 				dots.forEach((x) => { if (x === d) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
 				if (document.activeElement?.classList.contains('dot') && media.contains(document.activeElement) && wanted === null) d.focus({ preventScroll: true });
 				cap.classList.add('is-changing');
-				setTimeout(() => { cap.textContent = d.dataset.caption; cap.classList.remove('is-changing'); }, reduced ? 0 : 320);
-				fit();
-				requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.add('is-in')));
+				setTimeout(() => { cap.textContent = d.dataset.caption; cap.classList.remove('is-changing'); }, reduced ? 0 : 300);
+				// the new photo fades in while the old one fades out, so nothing lingers behind it
+				old.forEach((o) => { o.classList.add('is-leaving'); o.classList.remove('is-current'); });
+				requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.add('is-current')));
 				setTimeout(() => {
 					old.forEach((o) => o.remove());
-					fig.classList.remove('slide--in', 'is-in');
 					busy = false;
 					if (wanted !== null) { const w = wanted; wanted = null; go(w); return; }
-					idle(() => image(dots[(index + 1) % dots.length], '', ''));   // fetch the next photo early
-				}, reduced ? 0 : 1150);
+					schedule();
+					idle(() => { if (alive) image(dots[(index + 1) % dots.length]); });   // fetch the next photo early
+				}, reduced ? 0 : FADE + 60);
 			};
-			fg.decode().then(show, show);
+			im.decode().then(show, show);
 		};
-		media.addEventListener('animationend', (e) => { if (e.animationName === 'slide-progress') go(index + 1); });
-		media.addEventListener('click', (e) => { const d = e.target.closest('.dot'); if (d) go(dots.indexOf(d)); });
-		media.addEventListener('keydown', (e) => {
-			if (!e.target.closest('.hero__dots')) return;
-			if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-				e.preventDefault();
-				go((wanted ?? index) + (e.key === 'ArrowRight' ? 1 : -1));
-				dots[wanted ?? index]?.focus();
-			}
+		on(media, 'click', (e) => { const d = e.target.closest('.dot'); if (d) choose(dots.indexOf(d)); });
+		on(media, 'keydown', (e) => {
+			if (!e.target.closest('.hero__dots') || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+			e.preventDefault();
+			choose((wanted ?? index) + (e.key === 'ArrowRight' ? 1 : -1));
+			dots[wanted ?? index]?.focus();
 		});
-		// swipe on touch screens
-		let sx = null, sy = 0;
-		stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
-		stage.addEventListener('pointerup', (e) => {
+		let sx = null, sy = 0;   // swipe on touch screens
+		on(stage, 'pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+		on(stage, 'pointerup', (e) => {
 			if (sx === null) return;
 			const dx = e.clientX - sx, dy = e.clientY - sy;
 			sx = null;
-			if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index + (dx < 0 ? 1 : -1));
+			if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(index + (dx < 0 ? 1 : -1));
 		});
-		btn?.addEventListener('click', () => {
-			paused = !paused;
-			btn.setAttribute('aria-pressed', String(paused));
-			btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the slideshow`);
-			sync();
-		});
-		if (reduced) { if (btn) btn.hidden = true; return; }
-		media.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; sync(); } });
-		media.addEventListener('pointerleave', () => { hover = false; sync(); });
-		media.addEventListener('focusin', () => { focus = true; sync(); });
-		media.addEventListener('focusout', (e) => { if (!media.contains(e.relatedTarget)) { focus = false; sync(); } });
-		document.addEventListener('visibilitychange', sync);
-		idle(() => image(dots[1] ?? dots[0], '', ''));
+		on(media, 'pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+		on(media, 'pointerleave', () => { hover = false; });
+		on(media, 'focusin', () => { focus = true; });
+		on(media, 'focusout', (e) => { if (!media.contains(e.relatedTarget)) focus = false; });
+		schedule();
+		idle(() => { if (alive) image(dots[1] ?? dots[0]); });
+		return () => { alive = false; clearTimeout(timer); clearTimeout(resume); };
 	}
-	const slides = $('[data-slides]');
-	if (slides) slideshow(slides);
 
-	/* ---------- the statement lights up as it is read (follows the scroll, both ways) ---------- */
-	const statement = $('[data-moment="words"]');
-	let lightUp = () => {};
-	if (statement && !reduced && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)')) {
-		statement.classList.add('lit');
+	/* the statement lights up as it is read (follows the scroll, both ways) */
+	function statement() {
+		const el = $('[data-moment="words"]');
+		if (!el || reduced || !CSS.supports('color', 'color-mix(in srgb, red 50%, blue)')) return null;
+		el.classList.add('lit');
 		lightUp = () => {
-			const r = statement.getBoundingClientRect();
-			statement.style.setProperty('--p', clamp((innerHeight * 0.88 - r.top) / (r.height * 0.6), 0, 1).toFixed(3));
+			if (!el.isConnected) return;
+			const r = el.getBoundingClientRect();
+			el.style.setProperty('--p', clamp((innerHeight * 0.88 - r.top) / (r.height * 0.6), 0, 1).toFixed(3));
 		};
 		addEventListener('resize', lightUp);
 		lightUp();
+		return () => { removeEventListener('resize', lightUp); lightUp = () => {}; };
 	}
 
-	/* ---------- particles: a slow network of points behind the page title ----------
-	   tsParticles (MIT licence) is loaded only after the page has finished loading, only where it is
-	   wanted, and never for visitors who ask for less motion or to save data. */
+	/* particles: a slow network of gold and white points behind page titles (tsParticles, MIT licence).
+	   Loaded once, after the page is idle; never for visitors who ask for less motion or to save data. */
+	let particlesLib = null;
+	const loadParticles = () => {
+		particlesLib ??= new Promise((resolve, reject) => {
+			const s = document.createElement('script');
+			s.src = new URL('assets/vendor/tsparticles-3.9.1/tsparticles.bundle.min.js', SITE).href;
+			s.async = true;
+			s.onload = async () => {
+				const w = window;
+				try {
+					await w.loadBasic(w.tsParticles);
+					await w.loadParticlesLinksInteraction?.(w.tsParticles);
+					await w.loadExternalGrabInteraction?.(w.tsParticles);
+					resolve(w.tsParticles);
+				} catch (err) { reject(err); }
+			};
+			s.onerror = reject;
+			document.head.append(s);
+		});
+		return particlesLib;
+	};
+	let firstLoad = true;
 	function particles() {
 		const hosts = $$('[data-particles]');
-		const me = $('script[src*="assets/site/site.js"]');
-		if (!hosts.length || !me || reduced || navigator.connection?.saveData) return;
+		if (!hosts.length || reduced || slow) return null;
 		const small = innerWidth < 700;
 		const options = (kind) => ({
 			fullScreen: { enable: false },
@@ -211,73 +249,299 @@
 			pauseOnOutsideViewport: true,
 			background: { color: { value: 'transparent' } },
 			particles: {
-				number: { value: kind === 'hero' ? (small ? 26 : 64) : (small ? 16 : 40), density: { enable: true, width: 1440, height: 900 } },
-				color: { value: ['#ebd99f', '#ddb945', '#cfb991', '#f7f4ee', '#5fc4b1'] },
-				opacity: { value: { min: 0.15, max: 0.7 }, animation: { enable: true, speed: 0.3, sync: false } },
-				size: { value: { min: 0.8, max: 2.2 } },
-				links: { enable: true, distance: small ? 110 : 150, color: { value: '#cfb991' }, opacity: 0.12, width: 1 },
-				move: { enable: true, speed: 0.32, direction: 'none', random: false, straight: false, outModes: { default: 'out' } },
+				number: { value: kind === 'hero' ? (small ? 42 : 96) : (small ? 28 : 64), density: { enable: true, width: 1440, height: 900 } },
+				color: { value: ['#ebd99f', '#ddb945', '#cfb991', '#ffffff', '#f7f4ee'] },
+				opacity: { value: { min: 0.3, max: 0.95 }, animation: { enable: true, speed: 0.35, sync: false } },
+				size: { value: { min: 1, max: 2.8 } },
+				links: { enable: true, distance: small ? 120 : 160, color: { value: '#d9c58f' }, opacity: 0.3, width: 1.1 },
+				move: { enable: true, speed: 0.45, direction: 'none', random: false, straight: false, outModes: { default: 'out' } },
 			},
 			interactivity: {
 				detectsOn: 'window',
 				events: { onHover: { enable: finePointer, mode: 'grab' }, resize: { enable: true } },
-				modes: { grab: { distance: 200, links: { opacity: 0.42, color: '#ebd99f' } } },
+				modes: { grab: { distance: 220, links: { opacity: 0.7, color: '#ebd99f' } } },
 			},
 		});
-		const start = () => {
-			const s = document.createElement('script');
-			s.src = me.src.replace(/assets\/site\/site\.js.*$/, 'assets/vendor/tsparticles-3.9.1/tsparticles.bundle.min.js');
-			s.async = true;
-			s.onload = async () => {
-				const w = window;
-				if (!w.tsParticles || !w.loadBasic) return;
-				try {
-					await w.loadBasic(w.tsParticles);
-					await w.loadParticlesLinksInteraction?.(w.tsParticles);
-					await w.loadExternalGrabInteraction?.(w.tsParticles);
-					for (const [i, el] of hosts.entries()) {
-						el.id ||= `particles-${i}`;
-						await w.tsParticles.load({ id: el.id, element: el, options: options(el.dataset.particles) });
-						requestAnimationFrame(() => el.classList.add('is-on'));
-					}
-				} catch { /* the page is complete without them */ }
-			};
-			document.head.append(s);
-		};
-		if (document.readyState === 'complete') idle(start);
-		else addEventListener('load', () => idle(start), { once: true });
+		let alive = true;
+		const made = [];
+		const start = () => loadParticles().then(async (tsp) => {
+			for (const [i, el] of hosts.entries()) {
+				if (!alive || !el.isConnected) return;
+				el.id ||= `particles-${Date.now().toString(36)}-${i}`;
+				const c = await tsp.load({ id: el.id, element: el, options: options(el.dataset.particles) });
+				if (!alive) { c?.destroy(); return; }
+				made.push(c);
+				requestAnimationFrame(() => el.classList.add('is-on'));
+			}
+		}).catch(() => { /* the page is complete without them */ });
+		if (firstLoad && document.readyState !== 'complete') addEventListener('load', () => idle(start), { once: true });
+		else idle(start);
+		firstLoad = false;
+		return () => { alive = false; made.forEach((c) => c?.destroy()); };
 	}
-	particles();
 
-	/* ---------- publications: filter the list as you type ---------- */
-	const filter = $('[data-filter]');
-	if (filter) {
-		const rows = $$('[data-filter-list] .pub').map((el) => ({ el, text: el.textContent.toLowerCase(), group: el.closest('[data-group]') }));
-		rows.forEach((r) => { r.text += ` ${r.group.querySelector('h2').textContent.toLowerCase()}`; });
-		const groups = $$('[data-group]');
-		const count = $('[data-filter-count]'), empty = $('[data-filter-empty]');
-		let timer = 0;
-		const run = () => {
-			const words = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
+	/* research areas on the homepage: the layout preview switch, the pointer preview (B) and the showcase (C) */
+	function areas() {
+		const sec = $('[data-areas]');
+		if (!sec) return null;
+		const picks = $$('[data-areas-pick]', sec);
+		const set = (k, remember) => {
+			if (!/^[abc]$/.test(k)) return;
+			sec.dataset.areas = k;
+			picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.areasPick === k)));
+			if (remember) {
+				try { localStorage.setItem('iisl-areas', k); } catch { /* private mode */ }
+				const u = new URL(location.href);
+				u.searchParams.set('areas', k);
+				setAddress(u);
+			}
+		};
+		if (picks.length) {
+			let saved = null;
+			try { saved = localStorage.getItem('iisl-areas'); } catch { /* private mode */ }
+			set(new URL(location.href).searchParams.get('areas') || saved || sec.dataset.areas, false);
+			on(sec, 'click', (e) => { const b = e.target.closest('[data-areas-pick]'); if (b) set(b.dataset.areasPick, true); });
+		}
+		const items = $$('.area-item', sec), panels = $$('.area-panel', sec);
+		const activate = (i) => {
+			items.forEach((it, k) => it.toggleAttribute('data-active', k === i));
+			panels.forEach((p, k) => p.classList.toggle('is-active', k === i));
+			showPanel(i);
+		};
+		panels.forEach((p, k) => { p.inert = k !== 0; });
+		const showPanel = (i) => panels.forEach((p, k) => { p.inert = k !== i; });
+		on(sec, 'keydown', (e) => {
+			if (e.key !== 'Tab' || sec.dataset.areas !== 'c' || !finePointer) return;
+			const area = e.target.closest('.area'), panel = e.target.closest('.area-panel');
+			if (area && !e.shiftKey) {
+				const i = items.indexOf(area.closest('.area-item'));
+				const first = panels[i]?.querySelector('ul a');
+				if (first && first.offsetParent) { e.preventDefault(); first.focus(); }
+			} else if (area && e.shiftKey) {
+				const i = items.indexOf(area.closest('.area-item'));
+				if (i > 0 && panels[i - 1]?.offsetParent) { e.preventDefault(); activate(i - 1); panels[i - 1].querySelector('.area-panel__go')?.focus(); }
+			} else if (panel) {
+				const links = [...panel.querySelectorAll('ul a, .area-panel__go')];
+				const i = panels.indexOf(panel);
+				if (e.shiftKey && e.target === links[0]) { e.preventDefault(); $('.area', items[i])?.focus(); }
+				else if (!e.shiftKey && e.target === links.at(-1) && items[i + 1]) { e.preventDefault(); $('.area', items[i + 1]).focus(); }
+			}
+		});
+		items.forEach((it, i) => {
+			on(it, 'pointerenter', () => { if (!panels.some((p) => p.contains(document.activeElement))) activate(i); it.classList.add('is-hover'); });
+			on(it, 'pointerleave', () => it.classList.remove('is-hover'));
+			on(it, 'focusin', () => activate(i));
+		});
+		return null;
+	}
+
+	/* publications: kind, topics (several at once) and search, all in place */
+	function pubs() {
+		const box = $('[data-pubs]');
+		if (!box) return null;
+		const input = $('[data-filter]', box), count = $('[data-filter-count]', box), empty = $('[data-filter-empty]', box), clear = $('[data-clear]', box);
+		const list = $('[data-filter-list]', box);
+		const groups = $$('[data-group]', box);
+		const rows = $$('.pub', box).map((el) => ({
+			el, type: el.dataset.type, topics: el.dataset.topics.split(' ').filter(Boolean),
+			text: `${el.textContent} ${el.closest('[data-group]')?.querySelector('h2')?.textContent ?? ''}`.toLowerCase(),
+		}));
+		const typeBtns = $$('[data-type-filter]', box), tagBtns = $$('.ptag[data-topic]', box);
+		const allPage = new URL($('[data-type-filter="all"]', box)?.href ?? location.href).pathname;
+		const firstPath = location.pathname;
+		const firstTitle = document.title, suffix = document.title.replace(/^[^|]*\|\s*/, '');
+		const initialTopics = (box.dataset.initialTopics || '').split(',').filter(Boolean).sort().join(',');
+		const params = new URL(location.href).searchParams;
+		let type = params.get('type') || box.dataset.initialType || 'all';
+		const topicsBox = $('[data-topics-box]', box);
+		if (topicsBox && matchMedia('(max-width: 640px)').matches && !(params.get('topics') ?? box.dataset.initialTopics)) topicsBox.open = false;
+		const topics = new Set((params.get('topics') ?? box.dataset.initialTopics ?? '').split(',').filter(Boolean));
+		let q = params.get('q') || '';
+		input.value = q;
+		let typing = 0;
+		const apply = (moved) => {
+			const words = q.toLowerCase().split(/\s+/).filter(Boolean);
 			let shown = 0;
 			for (const r of rows) {
-				const ok = words.every((w) => r.text.includes(w));
+				const ok = (type === 'all' || r.type === type) && (!topics.size || r.topics.some((t) => topics.has(t))) && words.every((w) => r.text.includes(w));
 				r.el.hidden = !ok;
 				if (ok) shown++;
 			}
 			for (const g of groups) { g.hidden = !g.querySelector('.pub:not([hidden])'); g.classList.remove('pending'); }
-			const pubs = $('.pubs');
-			if (pubs && pubs.getBoundingClientRect().top < 0) pubs.scrollIntoView({ block: 'start' });
-			count.textContent = words.length ? `${shown} of ${rows.length}` : '';
-			$('.pubs')?.classList.toggle('is-filtering', words.length > 0);
+			typeBtns.forEach((b) => { if (b.dataset.typeFilter === type) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+			tagBtns.forEach((b) => b.setAttribute('aria-pressed', String(topics.has(b.dataset.topic))));
+			count.textContent = `${shown} ${shown === 1 ? 'publication' : 'publications'}`;
 			empty.hidden = shown > 0;
+			const chosen = [...topics].sort().join(',');
+			const asOpened = type === box.dataset.initialType && chosen === initialTopics && !words.length;
+			clear.classList.toggle('is-off', asOpened);
+			clear.tabIndex = asOpened ? -1 : 0;
+			clear.setAttribute('aria-hidden', String(asOpened));
+			box.dataset.type = type;
+			// the address and the title say what is shown
+			const u = new URL(location.href);
+			if (asOpened) { u.pathname = firstPath; u.search = ''; document.title = firstTitle; }
+			else {
+				u.pathname = allPage; u.search = '';
+				if (type !== 'all') u.searchParams.set('type', type);
+				if (chosen) u.searchParams.set('topics', chosen);
+				if (q) u.searchParams.set('q', q);
+				const label = type === 'all' ? 'Publications' : $(`[data-type-filter="${type}"] .seg__label`, box)?.textContent.trim() ?? 'Publications';
+				document.title = `${label} | ${suffix}`;
+			}
+			setAddress(u);
+			if (moved) {
+				if (!reduced) list.animate([{ opacity: 0.35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
+				const top = box.getBoundingClientRect().top + scrollY - 8;
+				if (scrollY > top) scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+			}
 		};
-		filter.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 90); });
+		on(box, 'click', (e) => {
+			const t = e.target.closest('[data-type-filter]');
+			if (t) { e.preventDefault(); type = t.dataset.typeFilter; apply(true); return; }
+			const g = e.target.closest('[data-topic]');
+			if (g) {
+				const id = g.dataset.topic;
+				if (g.classList.contains('pub__topic')) { topics.clear(); topics.add(id); if (topicsBox) topicsBox.open = true; }   // a label on a row: show that topic
+				else if (topics.has(id)) topics.delete(id); else topics.add(id);
+				apply(true); return;
+			}
+			if (e.target.closest('[data-reset]')) { type = 'all'; topics.clear(); q = ''; input.value = ''; apply(true); return; }
+			if (e.target.closest('[data-clear]')) { type = box.dataset.initialType; topics.clear(); initialTopics.split(',').filter(Boolean).forEach((t) => topics.add(t)); q = ''; input.value = ''; apply(true); }
+		});
+		on(input, 'input', () => { clearTimeout(typing); typing = setTimeout(() => { q = input.value.trim(); apply(false); }, 90); });
+		apply(false);
+		return () => clearTimeout(typing);
 	}
 
-	/* ---------- news photos open large; arrows move between the photos of one item ---------- */
+	/* people: a card with the details opens when someone is chosen */
+	let pcard = null;
+	function people() {
+		const page = $('.people-page');
+		if (!page) return null;
+		on(page, 'click', (e) => {
+			const b = e.target.closest('[data-person]');
+			if (!b || !window.HTMLDialogElement) return;
+			if (!pcard) {
+				pcard = document.createElement('dialog');
+				pcard.className = 'pcard';
+				pcard.innerHTML = '<div class="pcard__in"><div class="pcard__photo"></div><div class="pcard__body"><h2></h2><div class="pcard__details"></div></div></div><button type="button" class="pcard__close" aria-label="Close" data-close><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
+				pcard.addEventListener('click', (ev) => { if (ev.target === pcard || ev.target.closest('[data-close]')) pcard.close(); });
+				pcard.addEventListener('close', () => pcard._from?.focus({ preventScroll: true }));
+				document.body.append(pcard);
+			}
+			const name = $('.person__name', b).textContent;
+			const photo = $('.person__photo', b).cloneNode(true);
+			$('img', photo)?.setAttribute('sizes', '(min-width: 900px) 240px, 220px');
+			$('.pcard__photo', pcard).replaceChildren(...photo.childNodes);
+			$('h2', pcard).textContent = name;
+			$('.pcard__details', pcard).replaceChildren(b.nextElementSibling.content.cloneNode(true));
+			pcard.setAttribute('aria-label', name);
+			pcard._from = b;
+			pcard.tabIndex = -1;
+			pcard.showModal();
+			if (e.detail === 0) $('[data-close]', pcard).focus(); else pcard.focus();
+		});
+		const find = $('[data-people-search]');
+		if (find) {
+			const cards = $$('.person', page).map((li) => ({ li, name: li.textContent.toLowerCase() }));
+			const run = () => {
+				const w = find.value.trim().toLowerCase();
+				for (const c of cards) c.li.hidden = Boolean(w) && !c.name.includes(w);
+				for (const g of $$('.people-group', page)) { g.hidden = !g.querySelector('.person:not([hidden])'); g.querySelectorAll('[data-reveal].pending').forEach((el) => el.classList.add('is-in')); }
+				const shown = cards.filter((c) => !c.li.hidden).length, none = $('[data-people-empty]', page);
+				if (none) { none.hidden = !w || shown > 0; none.textContent = `No former member matches "${find.value.trim()}".`; }
+				const jumps = $('.jump');
+				if (jumps) jumps.hidden = Boolean(w);
+				const u = new URL(location.href);
+				if (w) u.searchParams.set('q', find.value.trim()); else u.searchParams.delete('q');
+				setAddress(u);
+			};
+			on(find, 'input', run);
+			const q0 = new URL(location.href).searchParams.get('q');
+			if (q0) { find.value = q0; run(); }
+		}
+		return () => { if (pcard?.open) pcard.close(); };
+	}
+
+	/* news: categories filter the feed in place */
+	function news() {
+		const box = $('[data-news]');
+		if (!box) return null;
+		const btns = $$('[data-cat-filter]', box), posts = $$('.post', box), years = $$('.feed__year', box), empty = $('[data-feed-empty]', box), emptyBox = $('[data-feed-empty-box]', box);
+		const find = $('[data-news-search]', box);
+		const text = new Map(posts.map((p) => [p, p.textContent.toLowerCase()]));
+		let cat = new URL(location.href).searchParams.get('cat') || 'all';
+		if (find) find.value = new URL(location.href).searchParams.get('q') ?? '';
+		const apply = (moved, typed = false) => {
+			const words = (find?.value ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+			for (const p of posts) p.hidden = (cat !== 'all' && p.dataset.cat !== cat) || !words.every((w) => text.get(p).includes(w));
+			for (const y of years) y.hidden = !posts.some((p) => !p.hidden && p.dataset.year === y.dataset.year);
+			btns.forEach((b) => {
+				b.setAttribute('aria-pressed', String(b.dataset.catFilter === cat));
+				const n = $('.cat__n', b);
+				if (n) n.textContent = posts.filter((p) => (b.dataset.catFilter === 'all' || p.dataset.cat === b.dataset.catFilter) && words.every((w) => text.get(p).includes(w))).length;
+			});
+			emptyBox.hidden = posts.some((p) => !p.hidden);
+			const label = btns.find((b) => b.dataset.catFilter === cat)?.querySelector('span')?.textContent ?? '';
+			empty.textContent = words.length ? `No news matches "${find.value.trim()}"${cat !== 'all' ? ` in ${label}` : ''}.` : 'No news in this category yet.';
+			const u = new URL(location.href);
+			if (cat === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', cat);
+			if (words.length) u.searchParams.set('q', find.value.trim()); else u.searchParams.delete('q');
+			if (moved) u.hash = '';
+			setAddress(u);
+			if (moved) {
+				const top = box.getBoundingClientRect().top + scrollY - 8;
+				if (scrollY > top) scrollTo({ top, behavior: 'auto' });
+				// the first posts of the new list come in one after another
+				if (!reduced && !typed) posts.filter((p) => !p.hidden).slice(0, 4).forEach((p, k) => p.classList.add('is-in') || p.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: k * 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+			}
+		};
+		const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+		if (target?.classList.contains('post') && cat !== 'all' && target.dataset.cat !== cat) cat = 'all';
+		on(box, 'click', (e) => {
+			const b = e.target.closest('[data-cat-filter]');
+			if (b) { cat = b.dataset.catFilter; apply(true); }
+			if (e.target.closest('[data-feed-reset]')) { cat = 'all'; if (find) find.value = ''; apply(true); }
+		});
+		let typing = 0;
+		on(find, 'input', () => { clearTimeout(typing); typing = setTimeout(() => { apply(true, true); posts.forEach((p) => { if (!p.hidden) p.classList.add('is-in'); }); }, 120); });
+		apply(false);
+		if (target && !target.hidden) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+		return () => clearTimeout(typing);
+	}
+
+	/* the chosen tab stays in view in a scrolling row of tabs (phones) */
+	function tabsInView() {
+		for (const ul of $$('.tabs ul, .jump ul')) {
+			const cur = $('[aria-current]', ul)?.closest('li');
+			if (cur && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = cur.offsetLeft - (ul.clientWidth - cur.offsetWidth) / 2;
+		}
+		return null;
+	}
+
+	/* after jumping to a place on the page: what is on screen or above it is shown at once */
+	function settle() {
+		for (const el of $$('[data-reveal].pending')) if (el.getBoundingClientRect().top < innerHeight) el.classList.remove('pending');
+	}
+
+	const features = [tabsInView, reveal, slideshow, statement, particles, areas, pubs, people, news];
+	let cleanups = [];
+	function mount() {
+		life = new AbortController();
+		cleanups = features.map((f) => { try { return f(); } catch (err) { console.error(err); return null; } }).filter(Boolean);
+	}
+	function unmount() {
+		life.abort();
+		cleanups.forEach((c) => { try { c(); } catch { /* already gone */ } });
+		cleanups = [];
+	}
+
+	let closeLightbox = () => {};
+	/* ================================================================ photos open large; arrows move within one set */
 	if (window.HTMLDialogElement) {
-		let box = null, set = [], at = 0;
+		let box = null, set = [], at = 0, from = null;
+		closeLightbox = () => { if (box?.open) box.close(); };
 		const show = () => {
 			const a = set[at], img = $('img', box);
 			img.src = a.href;
@@ -291,13 +555,13 @@
 		const build = () => {
 			box = document.createElement('dialog');
 			box.className = 'lightbox';
-			box.setAttribute('aria-label', 'Photo');
 			box.innerHTML = '<img alt="" /><p class="lightbox__caption"></p><div class="lightbox__bar"><button type="button" data-step="-1" aria-label="Previous photo">&larr;</button><span class="lightbox__count"></span><button type="button" data-step="1" aria-label="Next photo">&rarr;</button><a class="lightbox__full" target="_blank" rel="noopener">Full size</a><button type="button" data-close>Close</button></div>';
 			box.addEventListener('click', (ev) => {
 				if (ev.target === box || ev.target.closest('[data-close]')) box.close();
 				const step = ev.target.closest('[data-step]');
 				if (step) { at = (at + Number(step.dataset.step) + set.length) % set.length; show(); }
 			});
+			box.addEventListener('close', () => { if (from?.isConnected) from.focus({ preventScroll: true }); });
 			box.addEventListener('keydown', (ev) => {
 				if (set.length < 2) return;
 				if (ev.key === 'ArrowRight') { at = (at + 1) % set.length; show(); }
@@ -310,12 +574,128 @@
 			if (!a) return;
 			e.preventDefault();
 			if (!box) build();
-			const group = a.closest('.news-item__photos') ?? a.parentElement;
+			const group = a.closest('.post__photos, .post__side, .facility__body') ?? a.parentElement;
 			set = $$('a[data-lightbox]', group);
 			at = Math.max(0, set.indexOf(a));
 			show();
+			from = a;
+			box.tabIndex = -1;
 			box.showModal();
-			$('[data-close]', box)?.focus();
+			if (e.detail === 0) $('[data-close]', box)?.focus(); else box.focus();
 		});
 	}
+
+	/* ================================================================ page changes without reloading */
+	const isPage = (u) => {
+		if (u.origin !== location.origin || !u.pathname.startsWith(SITE.pathname)) return false;
+		const rel = u.pathname.slice(SITE.pathname.length);
+		return rel === '' || rel === 'index.html' || /^pages\/[^/]+\.html$/.test(rel);
+	};
+	const keyOf = (u) => u.origin + u.pathname;
+	const pages = new Map();
+	const get = (u) => {
+		const k = keyOf(u);
+		if (!pages.has(k)) {
+			pages.set(k, fetch(k, { credentials: 'same-origin' })
+				.then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
+				.catch((err) => { pages.delete(k); throw err; }));
+		}
+		return pages.get(k);
+	};
+	let navigating = 0;
+	let shown = keyOf(new URL(location.href));   // the page now on screen
+	async function go(u, { push, scroll = 0 }) {
+		const ticket = ++navigating;
+		setMenu(false, false);
+		closeLightbox();
+		if (pcard?.open) pcard.close();
+		let html;
+		try { html = await get(u); } catch { location.href = u.href; return; }
+		if (ticket !== navigating) return;
+		const doc = new DOMParser().parseFromString(html, 'text/html');
+		const next = { header: doc.querySelector('header.site-header'), main: doc.querySelector('main'), footer: doc.querySelector('footer.site-footer') };
+		if (!next.main || !next.header) { location.href = u.href; return; }
+		if (push) {
+			history.replaceState({ ...(history.state ?? {}), scroll: scrollY }, '');
+			history.pushState({ scroll: 0 }, '', u.href);
+		}
+		const swap = () => {
+			unmount();
+			document.title = doc.title;
+			root.dataset.page = doc.documentElement.dataset.page ?? '';
+			const d = doc.querySelector('meta[name="description"]'), m = $('meta[name="description"]');
+			if (d && m) m.setAttribute('content', d.getAttribute('content'));
+			const icon = doc.querySelector('link[rel="icon"]'), here = $('link[rel="icon"]');
+			if (icon && here) here.href = new URL(icon.getAttribute('href'), u).href;
+			$('header.site-header')?.replaceWith(document.adoptNode(next.header));
+			$('main')?.replaceWith(document.adoptNode(next.main));
+			if (next.footer) $('footer.site-footer')?.replaceWith(document.adoptNode(next.footer));
+			shown = keyOf(u);
+			shownSearch = u.search;
+			mount();   // filters restore themselves first, so the page has its real length
+			const target = u.hash.length > 1 ? document.getElementById(decodeURIComponent(u.hash.slice(1))) : null;
+			if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+			else scrollTo({ top: scroll, behavior: 'instant' });
+			settle();
+			lastY = scrollY;
+			onScrollFrame();
+		};
+		if (document.startViewTransition && !reduced) {
+			await document.startViewTransition(swap).updateCallbackDone.catch(() => {});
+		} else {
+			if (!reduced) { root.classList.add('is-leaving'); await wait(150); }
+			swap();
+			root.classList.remove('is-leaving');
+			if (!reduced) { root.classList.add('is-arriving'); setTimeout(() => root.classList.remove('is-arriving'), 450); }
+		}
+		if (!u.hash) ($('main h1') ?? $('main'))?.focus({ preventScroll: true });
+	}
+	if (window.fetch && window.DOMParser && history.pushState) {
+		history.scrollRestoration = 'manual';
+		document.addEventListener('click', (e) => {
+			if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+			const a = e.target.closest('a[href]');
+			if (!a || a.target || a.hasAttribute('download') || a.hasAttribute('data-lightbox') || a.hasAttribute('data-local')) return;
+			const u = new URL(a.href, location.href);
+			if (!isPage(u)) return;
+			if (keyOf(u) === keyOf(new URL(location.href)) && u.hash) return;   // a jump within this page
+			e.preventDefault();
+			go(u, { push: true });
+		});
+		addEventListener('popstate', (e) => {
+			const u = new URL(location.href);
+			if (keyOf(u) === shown) {   // the same page: filters (in ?...) may differ, the #part may differ
+				if (u.search !== shownSearch) { shownSearch = u.search; unmount(); mount(); }
+				const t = u.hash.length > 1 ? document.getElementById(decodeURIComponent(u.hash.slice(1))) : null;
+				const y = e.state?.scroll ?? (t ? t.getBoundingClientRect().top + scrollY - 80 : 0);
+				scrollTo({ top: y, behavior: 'instant' });
+				return;
+			}
+			go(u, { push: false, scroll: e.state?.scroll ?? 0 });
+		});
+		// fetch a page as soon as the pointer or the keyboard rests on its link
+		let hoverTimer = 0;
+		const warm = (e) => {
+			const a = e.target.closest?.('a[href]');
+			if (!a || a.hasAttribute('data-lightbox')) return;
+			const u = new URL(a.href, location.href);
+			if (!isPage(u) || keyOf(u) === keyOf(new URL(location.href))) return;
+			clearTimeout(hoverTimer);
+			hoverTimer = setTimeout(() => get(u).catch(() => {}), e.type === 'focusin' ? 0 : 60);
+		};
+		document.addEventListener('pointerover', warm, { passive: true });
+		document.addEventListener('focusin', warm);
+		document.addEventListener('touchstart', warm, { passive: true });
+	}
+
+	const icon = $('link[rel="icon"]');
+	if (icon) icon.href = icon.href;   // make it absolute before any page change
+	mount();
+	// a reload or a return to this page goes back to where the reader was
+	const nav = performance.getEntriesByType?.('navigation')[0]?.type;
+	if ((nav === 'reload' || nav === 'back_forward') && history.state?.scroll && !location.hash) {
+		scrollTo({ top: history.state.scroll, behavior: 'instant' });
+		settle();
+	}
+	onScrollFrame();
 })();

@@ -87,9 +87,8 @@ ${GENERATED_NOTE}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
 ${header(p)}
-<main id="main">
+<main id="main" tabindex="-1">
 ${p.main.trim()}
 </main>
 ${footer(p)}

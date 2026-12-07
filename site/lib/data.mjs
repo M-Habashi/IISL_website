@@ -2,7 +2,7 @@
 // instead of showing up as a broken page.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { PUBLICATION_TYPES, OTHER_PUBLICATIONS_FILE, PUBLICATION_STATUSES } from '../config.mjs';
+import { PUBLICATION_TYPES, OTHER_PUBLICATIONS_FILE, PUBLICATION_STATUSES, NEWS_CATEGORIES } from '../config.mjs';
 
 function readJson(path) {
   try {
@@ -83,6 +83,8 @@ export function loadData(root) {
     const at = `data/news.json [item ${i + 1}]`;
     if (!ISO_DATE.test(n.date ?? '')) problems.add(at, '"date" must look like 2026-12-06');
     if (!Array.isArray(n.text) || !n.text.length) problems.add(at, 'needs "text": a list of paragraphs');
+    if (!n.title) problems.add(at, 'needs a "title"');
+    if (!NEWS_CATEGORIES.includes(n.category)) problems.add(at, `needs a "category": one of ${NEWS_CATEGORIES.join(', ')}`);
     for (const im of n.images ?? []) if (!im.src) problems.add(at, 'each image needs a "src"');
   });
 

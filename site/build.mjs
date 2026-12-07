@@ -36,7 +36,6 @@ function build() {
   const page = (out, opts) => pages.set(out, layout({ ver, images, home: data.home, root: out.startsWith('pages/') ? '../' : '', ...opts }));
   const inner = { root: '../', images };
 
-  const counts = Object.fromEntries(PUBLICATION_TYPES.map((t) => [t.id, data.publications[t.id].length]));
   page('index.html', {
     title: `${SITE_NAME} (IISL) | Purdue University`,
     fullTitle: true,
@@ -54,23 +53,19 @@ function build() {
     });
   }
 
+  // Every publications page holds every publication; each one only opens with a different filter.
+  page('pages/publications.html', { title: 'Publications', section: 'publications', pageType: 'list', main: publicationsPage({ data, initialType: 'all' }) });
   for (const type of PUBLICATION_TYPES) {
     page(`pages/${type.page}`, {
       title: type.heading, section: 'publications', pageType: 'list',
-      main: publicationsPage({
-        heading: type.heading, current: type.page, counts, topics: data.topics,
-        items: data.publications[type.id].map((entry) => ({ entry, type })),
-      }),
+      main: publicationsPage({ data, initialType: type.id }),
     });
   }
 
   for (const topic of data.topics) {
     page(`pages/${topic.page}`, {
       title: topic.title, section: 'publications', pageType: 'list',
-      main: publicationsPage({
-        heading: topic.title, current: topic.page, counts, topics: data.topics, showType: true,
-        items: topic.entries.map((id) => data.byId.get(id)),
-      }),
+      main: publicationsPage({ data, initialTopic: topic.id }),
     });
   }
 

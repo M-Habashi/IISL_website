@@ -3,6 +3,7 @@
     "id": "rths",
     "page": "RTHT.html",
     "title": "Real-Time Hybrid Simulation",
+    "image": "assets/images/research/rths-control-room.jpg",
     "sections": [
       {
         "heading": "Cyber-Physical Instrument for Real-time Hybrid Structural Testing (MRI)",
@@ -34,6 +35,7 @@
     "id": "control",
     "page": "control.html",
     "title": "Vibration Control",
+    "image": "assets/videos/CIRST_Video-poster.jpg",
     "sections": [
       {
         "heading": "Structural Vibration Control and Magnetorheological Dampers in Civil Structures",
@@ -64,6 +66,7 @@
     "id": "monitoring",
     "page": "smonitoring.html",
     "title": "Structural Monitoring",
+    "image": "assets/images/facility/HWY-Truss.jpg",
     "sections": [
       {
         "heading": "Automating Image Analysis to Learn from Hazard Events",
@@ -85,6 +88,7 @@
     "id": "benchmarks",
     "page": "benchmark.html",
     "title": "Benchmark Problems",
+    "image": "assets/images/facility/bridge.jpg",
     "sections": [
       {
         "heading": "Benchmark Problems on NEESHUB",
@@ -99,6 +103,7 @@
     "id": "impacts",
     "page": "broader.html",
     "title": "Broader Impacts",
+    "image": "assets/images/facility/ShakeTable-Wincon.jpg",
     "sections": [
       {
         "heading": "University Consortium for Instructional Shake Tables (UCIST)",
