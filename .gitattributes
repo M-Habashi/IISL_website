@@ -12,3 +12,7 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.pptx filter=lfs diff=lfs merge=lfs -text
 *.docx filter=lfs diff=lfs merge=lfs -text
+
+# Files in unused/ were committed as regular Git objects, not Git LFS.
+# Keep LFS off there so they do not show up as permanently modified.
+unused/** -filter -diff -merge
