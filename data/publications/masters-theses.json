@@ -1,5 +1,13 @@
 [
   {
+    "id": "2025-mohammed-shear-strength-of-corrosion-damaged-reinforced-concrete",
+    "author": "Mohammed, T. F.",
+    "year": 2025,
+    "title": "Shear Strength of Corrosion-Damaged Reinforced Concrete Beams: Mechanism, Structural Behavior, and Assessment",
+    "url": "https://doi.org/10.25394/PGS.29376665.v1",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
     "id": "2023-nayak-surrogate-models-for-seismic-response-of-structures",
     "author": "Nayak, S.",
     "year": 2023,
@@ -48,6 +56,14 @@
     "institution": "Purdue University, West Lafayette, IN"
   },
   {
+    "id": "2022-lial-interior-environment-modeling-for-resilient-extra-terrestrial",
+    "author": "Lial, A.",
+    "year": 2022,
+    "title": "Interior Environment Modeling for Resilient Extra-Terrestrial Habitats",
+    "url": "https://doi.org/10.25394/PGS.21671756.v1",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
     "id": "2021-sharma-stochastic-model-generation-and-selection-for-device",
     "author": "Sharma, S.",
     "year": 2021,
@@ -80,11 +96,27 @@
     "institution": "Purdue University, West Lafayette, IN"
   },
   {
+    "id": "2017-liu-sensitivity-analysis-and-frequency-prediction-of-a",
+    "author": "Liu, X.",
+    "year": 2017,
+    "title": "Sensitivity Analysis and Frequency Prediction of a Multi-Story Structure",
+    "url": "https://docs.lib.purdue.edu/dissertations/AAI10607177",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
     "id": "2016-binarandi-artificial-neural-networks-for-wireless-structural-control",
     "author": "Binarandi, G.",
     "year": 2016,
     "title": "Artificial neural networks for wireless structural control",
     "url": "../Publications/MS theses/Ghazi Binarandi.pdf",
+    "institution": "Purdue University, West Lafayette, IN"
+  },
+  {
+    "id": "2015-basora-rovira-vehicle-classification-method-for-use-with",
+    "author": "Basora Rovira, R. E.",
+    "year": 2015,
+    "title": "Vehicle Classification Method for Use with Rapidly Emplaced Mobile Bridges: A Sensitivity Study",
+    "url": "https://docs.lib.purdue.edu/dissertations/AAI10044106",
     "institution": "Purdue University, West Lafayette, IN"
   },
   {

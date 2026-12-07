@@ -1,5 +1,32 @@
 [
   {
+    "id": "jtrp-2026-14-physics-based-modelling-of-concrete-degradation",
+    "number": "FHWA/IN/JTRP-2026/14",
+    "authors": "Salmeron, M., Forero, O., Faiz, T., Shrivastava, K., Dyke, S. J., & Ramirez, J. A.",
+    "year": 2026,
+    "title": "Physics-Based Modelling of Concrete Degradation Phenomena: Impact of Construction Defects on Long Term Cost and Material Properties",
+    "url": "https://doi.org/10.5703/1288284318622",
+    "details": "Joint Transportation Research Program, Purdue University."
+  },
+  {
+    "id": "jtrp-2023-25-investigating-consistency-among-bridge-inspectors",
+    "number": "FHWA/IN/JTRP-2023/25",
+    "authors": "Jahanshahi, M., Dyke, S. J., Fernandez Vasquez, L. D., Sankar, N. V., & Huang, Y.-T.",
+    "year": 2023,
+    "title": "Investigating Consistency Among Bridge Inspectors Using Simulated Virtual Reality Testbed",
+    "url": "https://doi.org/10.5703/1288284317660",
+    "details": "Joint Transportation Research Program, Purdue University."
+  },
+  {
+    "id": "jtrp-2023-08-predictive-analytics-for-quantifying-long-term-costs",
+    "number": "FHWA/IN/JTRP-2023/08",
+    "authors": "Criner, N. M., Salmeron, M., Zhang, X., Dyke, S. J., Ramirez, J. A., & Wogen, B. E.",
+    "year": 2023,
+    "title": "Predictive Analytics for Quantifying the Long-Term Costs of Defects During Bridge Construction",
+    "url": "https://doi.org/10.5703/1288284317615",
+    "details": "Joint Transportation Research Program, Purdue University."
+  },
+  {
     "id": "iisl-report-011-empowering-the-indiana-bridge-inventory-database",
     "number": "IISL_Report_011",
     "authors": "Leslie Bonthron; Corey Beck; Alana Lund; Farida Mahmud; Xin Zhang; Rebeca Orellana Montano; Shirley Dyke; Julio Ramirez; Yenan Cao; George P. Mavroeidis",

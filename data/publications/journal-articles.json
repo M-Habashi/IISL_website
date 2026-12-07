@@ -1,5 +1,68 @@
 [
   {
+    "id": "2025-huang-pavement-rehabilitation-training-for-frontline-employees",
+    "status": "in review",
+    "authors": "Huang, Y.-T., Mondal, T. G., Jahanshahi, M. R., & Dyke, S. J.",
+    "title": "Pavement Rehabilitation Training for Frontline Employees through Virtual Reality Simulation of Field Conditions",
+    "url": "",
+    "venue": "Journal of Construction Engineering and Management",
+    "details": ""
+  },
+  {
+    "id": "2025-calonge-numerical-assessment-of-meteoroid-impact-damage",
+    "status": "in review",
+    "authors": "Calonge, J. D., Gomez, D., Garcia, J. J., Valdes, J. A., & Dyke, S. J.",
+    "title": "Numerical Assessment of Meteoroid Impact Damage on a Regolith-Shielded Lunar Concrete Habitat",
+    "url": "",
+    "venue": "Acta Astronautica",
+    "details": ""
+  },
+  {
+    "id": "2026-genc-community-centered-risk-mitigation-a-case",
+    "status": "in review",
+    "authors": "Genc, U., Patino, E. D., Ma, Y., Wang, H., Ramirez, J. A., Dyke, S. J., & Johnson, D. R.",
+    "title": "Community Centered Risk Mitigation: A Case Study of Seismic Retrofit Decisions",
+    "url": "https://doi.org/10.2139/ssrn.7629364",
+    "venue": "International Journal of Disaster Risk Reduction",
+    "details": "Preprint: SSRN."
+  },
+  {
+    "id": "2026-patino-hybrid-simulation-and-bond-performance-evaluation",
+    "status": "in review",
+    "authors": "Patino, E. D., Gomaa, M., Villamizar, J. N., Dyke, S. J., Ramirez, J. A., Johnson, D. R., Genc, U., Ma, Y., & Wang, H.",
+    "title": "Hybrid Simulation and Bond Performance Evaluation of Shear-Critical CFRP-Retrofitted RC Columns with Lap-Splice Deficiencies",
+    "url": "",
+    "venue": "Fibers",
+    "details": ""
+  },
+  {
+    "id": "2026-patino-hybrid-simulation-of-a-non-ductile-reinforced",
+    "status": "in preparation",
+    "authors": "Patino, E. D., Gomaa, M., Villamizar, J. N., Dyke, S. J., Ramirez, J. A., Johnson, D. R., Genc, U., Ma, Y., & Wang, H.",
+    "title": "Hybrid Simulation of a Non-Ductile Reinforced Concrete Frame Implementing a Mixed-Mode 3DOF Control",
+    "url": "",
+    "venue": "Journal of Engineering Mechanics",
+    "details": ""
+  },
+  {
+    "id": "2026-gomaa-an-online-stability-indicator-for-real-time",
+    "status": "in press",
+    "authors": "Gomaa, M., Patino, E. D., Villamizar, J. N., Condori Uribe, J. W., & Dyke, S. J.",
+    "title": "An Online Stability Indicator for Real-Time Hybrid Simulation Emphasizing Physical Substructure Degradation",
+    "url": "",
+    "venue": "Structural Control and Health Monitoring",
+    "details": ""
+  },
+  {
+    "id": "2027-patino-performance-and-stability-of-cascade-controllers",
+    "authors": "Patino, E. D., Gomaa, M., Villamizar, J. N., You, S., Dyke, S. J., & Ramirez, J. A.",
+    "year": 2027,
+    "title": "Performance and stability of cascade controllers for mixed-mode hydraulic structural testing",
+    "url": "https://doi.org/10.1016/j.ymssp.2026.115177",
+    "venue": "Mechanical Systems and Signal Processing",
+    "details": "263, 115177. DOI: 10.1016/j.ymssp.2026.115177."
+  },
+  {
     "id": "2026-zhang-managing-delay-induced-challenges-in-remote-monitoring",
     "authors": "Zhang, Z., Manikkan, S., Krishnan, M., Azimi, M., Vaccino, L., Wang, J., Xue, C., Dyke, S. J., Bilionis, I., Han, S., & Parsons, P.",
     "year": 2026,
@@ -34,6 +97,51 @@
     "url": "https://doi.org/10.1177/14759217251410304",
     "venue": "Structural Health Monitoring",
     "details": "14759217251410304."
+  },
+  {
+    "id": "2026-chu-harsh-hms-automated-health-management-for",
+    "authors": "Chu, Z., Hacker, T. J., Mirfarah, M., Manikkan, S., Bilionis, I., Dyke, S. J., Silva, C. E., Rajasekharan Pillai, M. K., Zhang, Z., & Chi, M.",
+    "year": 2026,
+    "title": "HARSH-HMS: Automated Health Management for an Autonomous Resilient Space Habitat Testbed",
+    "url": "https://doi.org/10.2514/1.I011871",
+    "venue": "Journal of Aerospace Information Systems",
+    "details": "Advance online publication, 1-14. DOI: 10.2514/1.I011871."
+  },
+  {
+    "id": "2026-mirfarah-experimental-study-on-the-impact-of",
+    "authors": "Mirfarah, M., Park, H., Chu, Z., Manikkan, S., Salmeron, M., Montoya, H., Rhee, S., Silva, C. E., Bilionis, I., & Dyke, S. J.",
+    "year": 2026,
+    "title": "Experimental study on the impact of long communication delays on autonomous decision-making in deep space habitats",
+    "url": "https://doi.org/10.1016/j.eswa.2026.133138",
+    "venue": "Expert Systems with Applications",
+    "details": "331, 133138. DOI: 10.1016/j.eswa.2026.133138."
+  },
+  {
+    "id": "2026-vaccino-habsim-modeling-disruptions-propagation-detection-and",
+    "authors": "Vaccino, L., Lund, A. K., Dyke, S. J., Azimi, M., & Vallerga, E.",
+    "year": 2026,
+    "title": "HabSim: Modeling Disruptions, Propagation, Detection and Repair in Deep Space Habitats",
+    "url": "https://doi.org/10.3390/modelling7030109",
+    "venue": "Modelling",
+    "details": "7(3), 109. DOI: 10.3390/modelling7030109."
+  },
+  {
+    "id": "2026-mohammed-shear-strength-of-non-prestressed-slender-beams",
+    "authors": "Mohammed, T. F., Salmerón, M., Dyke, S. J., & Ramirez, J. A.",
+    "year": 2026,
+    "title": "Shear Strength of Non-Prestressed Slender Beams with Reinforcement Corrosion Damage",
+    "url": "https://doi.org/10.14359/51751982",
+    "venue": "ACI Structural Journal",
+    "details": "123(6), 23-36. DOI: 10.14359/51751982."
+  },
+  {
+    "id": "2026-dyke-lunar-surface-exploration-and-development-ports",
+    "authors": "Dyke, S. J., Moses, R. W., Bienhoff, D., Iacomini, C. S., Neal, C. R., Lordos, G., O'Hara, W., & Kobrick, R. L.",
+    "year": 2026,
+    "title": "Lunar surface exploration and development: ports and meeting the challenge of reusable surface access",
+    "url": "https://doi.org/10.1007/s44461-026-00023-w",
+    "venue": "Space and Planetary Resources",
+    "details": "2(1), 15. DOI: 10.1007/s44461-026-00023-w."
   },
   {
     "id": "2025-silva-development-of-a-cyber-physical-testbed-for",
@@ -739,6 +847,24 @@
     "details": "33(1), 04018103. DOI: 10.1061/(ASCE)CF.1943-5509.0001253."
   },
   {
+    "id": "2019-pena-model-selection-and-uncertainty-quantification-of",
+    "authors": "Peña, F., Bilionis, I., & Dyke, S. J.",
+    "year": 2019,
+    "title": "Model Selection and Uncertainty Quantification of Seismic Fragility Functions",
+    "url": "https://doi.org/10.1061/AJRUA6.0001014",
+    "venue": "ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part A: Civil Engineering",
+    "details": "5(3), 04019009. DOI: 10.1061/AJRUA6.0001014."
+  },
+  {
+    "id": "2019-riascos-gonzalez-performance-evaluation-of-a-non-linear",
+    "authors": "Riascos-González, C. A., Thomson, P., & Dyke, S. J.",
+    "year": 2019,
+    "title": "Evaluación del desempeño de un amortiguador de masa sintonizado no lineal mediante simulaciones híbridas en tiempo real [Performance evaluation of a non-linear tuned mass damper through real-time hybrid simulation]",
+    "url": "https://doi.org/10.17981/ingecuc.15.2.2019.02",
+    "venue": "INGE CUC",
+    "details": "15(2), 11-22. DOI: 10.17981/ingecuc.15.2.2019.02."
+  },
+  {
     "id": "2018-yeum-automated-recovery-of-structural-drawing-images-collected",
     "authors": "Yeum, C. M., Lund, A., Dyke, S.J., & Ramirez, J.",
     "year": 2018,
@@ -1115,6 +1241,15 @@
     "url": "https://doi.org/10.1002/eqe.2448",
     "venue": "Journal of Earthquake Engineering & Structural Dynamics",
     "details": "DOI: 10.1002/eqe.2448."
+  },
+  {
+    "id": "2013-wang-modal-based-lqg-for-smart-base-isolation",
+    "authors": "Wang, Y., & Dyke, S. J.",
+    "year": 2013,
+    "title": "Modal-based LQG for smart base isolation system design in seismic response control",
+    "url": "https://doi.org/10.1002/stc.1490",
+    "venue": "Structural Control and Health Monitoring",
+    "details": "20(5), 753-768. DOI: 10.1002/stc.1490."
   },
   {
     "id": "2014-so-fea-implementation-of-smeared-cyclic-bond-slip",
