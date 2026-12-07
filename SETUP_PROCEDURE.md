@@ -46,30 +46,40 @@ The live site lives on an ECN Windows file share, `\\tools.ecn.purdue.edu\web\en
 |---|---|---|
 | Windows 11 **24H2 or later** (build 26100+) | `net use ... /TCPPORT:4450` maps the share through vpn-box (added in 24H2). Tested on build 26300. | Windows Update. Check with `winver`. |
 | WSL 2 | Runs vpn-box. Tested with WSL 2.6.1. | In an **administrator** terminal: `wsl --install --no-distribution`, then reboot. Check with `wsl --version`. |
-| Git for Windows | Gets the repository. Includes Git LFS and the credential manager. | https://git-scm.com/download/win, then run `git lfs install` once. |
-| Node.js LTS (npm) | `clone_to_server.bat` builds `publications_modern` before copying. | https://nodejs.org (LTS) |
+| Git for Windows | Works with the local repository (history, commits). Includes Git LFS. | https://git-scm.com/download/win, then run `git lfs install` once. |
+| Node.js LTS (npm) | Builds the pages (`site/build.mjs`), runs the local preview (`site/serve.mjs`) and builds `publications_modern`. | https://nodejs.org (LTS) |
 | A web browser | For the Purdue sign-in page. Any browser works. | |
 | Purdue Career Account with Microsoft Authenticator, allowed to use the VPN | VPN sign-in. | Purdue IT |
 | ECN web share login (username and password for `\\tools.ecn.purdue.edu\web`) | Publishing. **Never commit it.** | Ask the lab's website maintainer. |
 | About 300 MB free disk, plus about 1 GB for the repository | | |
-| Internet access to `dl-cdn.alpinelinux.org` and `github.com` | Downloads during setup. | |
+| Internet access to `dl-cdn.alpinelinux.org` and `github.com` | The vpn-box installer downloads Alpine Linux and the ocproxy source code. | |
 
-**Not required:** Cisco Secure Client, Docker, Python, the GitHub CLI, administrator rights after WSL is installed, any AI tool.
+**Not required:** Cisco Secure Client, Docker, Python, administrator rights after WSL is installed, any AI tool.
+
+**Optional:** `cloudflared` (Cloudflare's tunnel tool), to share a temporary public test link before publishing (Part E, step 4).
 
 ---
 
-## 3. Part A: Get the repository
+## 3. Part A: Get a local copy of the repository
 
-```powershell
-git lfs install
-git clone https://github.com/M-Habashi/IISL_website.git
-cd IISL_website
-```
+The website is a Git repository: a folder whose hidden `.git` subfolder holds the full history. You always work in a local copy of it.
+
+1. Copy the **whole repository folder, including the hidden `.git` folder**, from the lab's existing copy (the maintainer's PC, a lab drive or a USB drive) to the new machine, for example `C:\IISL_website`. Copying the folder also brings the images and PDFs that Git LFS manages.
+
+   Alternatively, clone from an existing local copy and bring its LFS files across:
+   ```powershell
+   git clone "E:\IISL_website" C:\IISL_website
+   robocopy "E:\IISL_website\.git\lfs\objects" "C:\IISL_website\.git\lfs\objects" /E
+   cd C:\IISL_website
+   git lfs checkout
+   ```
+2. Once per machine: `git lfs install`.
+3. In the folder, `git status` should report "nothing to commit, working tree clean".
 
 Notes:
-- Pushing needs write access to the GitHub repository. Git for Windows' credential manager asks you to sign in to GitHub the first time.
-- About **248 image and PDF files show as "modified"** right after cloning. They match Git LFS patterns in `.gitattributes` but were committed as normal files. This is a known quirk of the repository, not real changes. **Never commit them by accident:** stage only the files you changed (`git add path\to\file`), never `git add -A` or `git add .`.
-- Local preview: `python -m http.server 8000` (if Python is installed), or any static file server, then open `http://localhost:8000/index.html`.
+- Stage only the files you changed (`git add path\to\file`), never `git add -A` or `git add .`.
+- If your copy has a remote configured (`git remote -v`), `git push` after committing keeps it in sync. Keep the lab's main copy as the reference: copy your commits back to it (or push) after publishing.
+- Local preview: `node site/serve.mjs`, then open `http://localhost:8000/index.html` (see README "Local Preview").
 
 ---
 
@@ -188,18 +198,63 @@ Seeing `assets`, `pages`, `index.html` and so on means publishing will work.
 
 ## 7. Part E: Publish to the live site
 
-Publishing changes the public website. Do it only after checking your changes locally.
+Publishing changes the public website. Work through these steps in order. Steps 1 to 5 happen locally and need no VPN.
 
-1. Make content changes in `data/` (see README "Updating content"), run `node site/build.mjs`, check the pages locally, then commit and push to GitHub, so the server matches the repository.
-2. With vpn-box connected, run `bat\map_server_drive_via_vpn.bat`. It checks that vpn-box is up, asks for the ECN share username and password (the password is not shown or saved), and maps `Z:` to `\\127.0.0.1\web` on port 4450. You can preset the username with `set IISL_SERVER_USER=<username>`.
-3. **Dry run** (lists changes, copies and deletes nothing):
-   ```powershell
-   robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern "$PWD\data" "$PWD\site" "$PWD\tools" "$PWD\bat" /XF "$PWD\README.md" "$PWD\AGENTS.md" "$PWD\SETUP_PROCEDURE.md" "$PWD\.gitattributes" "$PWD\.gitignore"
-   ```
-   Check the `*EXTRA` lines: those are server files that the real run would **delete** (`/PURGE`). On 2026-12-06 there were none. A fresh clone lists every file as "Newer" because cloning sets today's dates, so the first publish from a new machine re-uploads everything (about 1 GB).
-4. Run `bat\clone_to_server.bat`. It rebuilds the pages from `data/` (stopping if the data has errors), builds `publications_modern`, mirrors the site and prints a summary. Repository-only files (`data/`, `site/`, `tools/`, `bat/`, the root `.md` files) are not copied.
-5. Check https://engineering.purdue.edu/IISL/ in a browser (a hard refresh may be needed).
-6. Unmap: `bat\map_server_drive_via_vpn.bat off`.
+**1. Update the content.** Edit `data/` (publications, people, news, homepage) or `site/` (menus, page bodies). README "Updating content" has the record formats. Never edit `index.html` or `pages/*.html` by hand: they are generated.
+
+**2. Build and check:**
+```powershell
+node site/build.mjs           # regenerate the pages; stops with a clear message if the data has errors
+node site/build.mjs --check   # must print "All 22 generated pages are up to date."
+```
+
+**3. Build the modern publications view** (needed when publications changed):
+```powershell
+cd publications_modern
+npm ci          # first time on this machine only
+npm run build   # writes publications_modern\dist
+cd ..
+```
+
+**4. Preview.** Run `node site/serve.mjs`, then open `http://localhost:8000/`. It serves exactly what would be published, including the modern view at `/publications_modern/`. To share a temporary public test link (for example with Prof. Dyke), run this in a second terminal:
+```powershell
+cloudflared tunnel --url http://127.0.0.1:8000
+```
+It prints an `https://....trycloudflare.com` address. The link works until you stop it with Ctrl+C or close the terminal.
+
+**5. Commit** the source change together with the regenerated pages (`git add data pages index.html ...`, then `git commit`), and push if your copy has a remote.
+
+**6. Connect and map the share.** Start vpn-box (Part C), then run `bat\map_server_drive_via_vpn.bat`. It checks that vpn-box is up, asks for the ECN share username and password (the password is not shown or saved), and maps `Z:` to `\\127.0.0.1\web` on port 4450. You can preset the username with `set IISL_SERVER_USER=<username>`.
+
+**7. Back up what you are about to replace** (recommended, takes seconds):
+```powershell
+$bk = "D:\IISL_live_backups\$(Get-Date -Format yyyy-MM-dd)"
+robocopy Z:\entities\IISL $bk index.html
+robocopy Z:\entities\IISL\pages "$bk\pages" /E
+robocopy Z:\entities\IISL\publications_modern "$bk\publications_modern" /E
+```
+
+**8. Dry run** (lists changes, copies and deletes nothing):
+```powershell
+robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern "$PWD\data" "$PWD\site" "$PWD\tools" "$PWD\bat" /XF "$PWD\README.md" "$PWD\AGENTS.md" "$PWD\SETUP_PROCEDURE.md" "$PWD\.gitattributes" "$PWD\.gitignore"
+```
+Check the `*EXTRA` lines: those are server files that a full publish would **delete** (`/PURGE`). On 2026-12-06 there were none. A fresh copy of the repository lists every file as "Newer" because copying sets new dates, so a full publish from a new machine re-uploads everything (about 1 GB).
+
+**9. Publish.** Choose one:
+- **Changed files only** (fast; recommended for content updates). For data changes, only the generated pages and the modern view change:
+  ```powershell
+  robocopy . Z:\entities\IISL index.html favicon.png /COPY:DT
+  robocopy pages Z:\entities\IISL\pages *.html /COPY:DT
+  robocopy publications_modern\dist Z:\entities\IISL\publications_modern /E /PURGE /COPY:DT
+  ```
+  Also copy any new photo or PDF to the same path under `Z:\entities\IISL` (for example `assets\images\people_current\...` or `Publications\...`). To list every file changed since the last publish, run `git diff --name-only live-2026-12-06 HEAD` (use the latest `live-...` tag).
+- **Full mirror:** `bat\clone_to_server.bat`. It rebuilds the pages from `data/` (stopping if the data has errors), builds `publications_modern`, mirrors the whole site and prints a summary. Repository-only files (`data/`, `site/`, `tools/`, `bat/`, the root `.md` files) are not copied.
+
+**10. Verify** https://engineering.purdue.edu/IISL/ in a browser. Do a hard refresh (Ctrl+F5) so the browser doesn't show cached pages, and check that your change appears.
+
+**11. Record the publish and clean up.** Tag the published commit so the next publish knows what changed: `git tag live-YYYY-MM-DD` (and `git push --tags` if you push). Unmap with `bat\map_server_drive_via_vpn.bat off`, then disconnect (Part F).
+
+**Rollback:** copy the files backed up in step 7 back to `Z:\entities\IISL` with `robocopy`.
 
 ---
 
@@ -241,7 +296,7 @@ Each of these happened while the setup was first built.
 | ocproxy build: `exit 127` from `autogen.sh` | The script asks for `/bin/bash`, which Alpine does not include. | Run it as `sh ./autogen.sh` (the installer does). |
 | ocproxy build: `configure: error: Missing headers for vpnns` | Kernel headers missing. | `apk add linux-headers` (the installer does). |
 | `wsl -d vpn-box -- sh -c "..."` behaves strangely with `$variables` or quotes | `wsl ... --` passes the command through the default shell again. | Use `wsl ... --exec <program> <args>`, or pipe a script into `--exec sh -s`. |
-| Cloning the repository is very slow | About 775 MB of history plus about 265 MB of LFS files. | Be patient, or clone from an existing local copy and then `git remote set-url origin https://github.com/M-Habashi/IISL_website.git`. Copy `.git\lfs\objects` across too. |
+| Copying or cloning the repository is very slow | About 775 MB of history plus about 265 MB of LFS files. | Copy the folder from a local drive rather than over the network. When cloning from a local copy, also copy `.git\lfs\objects` across (Part A). |
 | `git` refuses a repository on another drive or user folder ("dubious ownership") | Git's safe-directory check. | `git config --global --add safe.directory "<path>"` |
 | `wsl --manage ... --set-sparse` says the vhdx is in use | Another WSL distro is running. | Optional step. Retry when nothing else is running (`wsl -l --running`). Never run `wsl --shutdown` without checking, because it stops all distros. |
 
@@ -250,7 +305,7 @@ Each of these happened while the setup was first built.
 ## 11. Security notes
 
 - **Never commit credentials.** The ECN share login is typed at run time. `.gitignore` blocks `credential*`, `*.env`, `*.pem` and `*.key`. `AGENTS.md` repeats this rule for AI agents.
-- On 2026-12-06 a file `unused/root_misc/credential.txt` containing the share login was found in this **public** repository. It was removed from the entire history with `git filter-repo --invert-paths` (plus a text replacement as a safety net) and force-pushed. GitHub may still serve the old commit `8aaf0e2` to someone who knows its exact ID. Older local clones still contain the file in their history, so do not push from them.
+- On 2026-12-06 a file `unused/root_misc/credential.txt` containing the share login was found in this **public** repository. It was removed from the entire history with `git filter-repo --invert-paths` (plus a text replacement as a safety net) and force-pushed. The public remote may still serve the old commit `8aaf0e2` to someone who knows its exact ID. Older local clones still contain the file in their history, so do not push from them.
 - The VPN sign-in token stays in memory inside vpn-box only. Nothing about your Purdue account is written to disk except logs (no passwords).
 - Follow Purdue's Acceptable Use Policy. OpenConnect is a third-party client. If Purdue IT asks you to use only the Cisco client, use the Cisco route described in Part E.
 

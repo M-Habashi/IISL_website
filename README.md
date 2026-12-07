@@ -87,15 +87,18 @@ Optional `"linkNote": "full text available from May 2027"` prints a short note a
 
 ## Local Preview
 
-From the repository root, run `node site/build.mjs`, then serve the folder with any static file server, for example:
+From the repository root:
 
 ```powershell
-python -m http.server 8000
+node site/build.mjs     # make sure the pages match data/
+node site/serve.mjs     # preview server (Node only), http://localhost:8000/
 ```
 
-Then open `http://localhost:8000/index.html`.
+Then open `http://localhost:8000/index.html`. The preview server serves exactly what `clone_to_server.bat` publishes: repo-only folders such as `data/` and `site/` are hidden, and `/publications_modern/` serves the built modern view (build it with `npm ci && npm run build` in `publications_modern/`).
 
 For the CPS site, use `http://localhost:8000/CPS_website/index.html`.
+
+To share a temporary public test link (for example with Prof. Dyke), run `cloudflared tunnel --url http://127.0.0.1:8000` in a second terminal. It prints an `https://....trycloudflare.com` address that works until you stop it.
 
 ## Publishing to the Live Site
 
