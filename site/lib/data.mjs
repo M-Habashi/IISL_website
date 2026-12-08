@@ -106,6 +106,19 @@ export function loadData(root) {
     if (!g.title || !Array.isArray(g.items)) problems.add('data/facilities.json', 'each group needs a "title" and "items"');
   });
 
+  // line drawings of the research areas (homepage): up to three options per area, one picked
+  const researchArt = readJson(join(dataDir, 'research-art.json'));
+  for (const [id, a] of Object.entries(researchArt)) {
+    const at = `data/research-art.json [${id}]`;
+    if (!projects.some((p) => p.id === id)) problems.add(at, 'is not the "id" of an area in data/projects.json');
+    if (!Array.isArray(a.options) || !a.options.some((o) => o.id === a.pick)) problems.add(at, '"pick" must be the "id" of one of its "options"');
+    for (const o of a.options ?? []) {
+      const n = o.nodes?.length ?? 0;
+      if (!n || !(o.nodes ?? []).every((p) => p.length === 3 && p[0] >= 0 && p[0] <= 16 && p[1] >= 0 && p[1] <= 10 && (p[2] === 'w' || p[2] === 'g'))) problems.add(`${at} option ${o.id}`, 'each node is [x 0..16, y 0..10, "w" or "g"]');
+      if (!(o.members ?? []).every((m) => m[0] < n && m[1] < n && (m[2] === 'w' || m[2] === 'g'))) problems.add(`${at} option ${o.id}`, 'each member is [node, node, "w" or "g", 0 solid or 1 dashed]');
+    }
+  }
+
   problems.throwIfAny();
-  return { publications, other, byId, topics, people, news, home, projects, facilities };
+  return { publications, other, byId, topics, people, news, home, projects, facilities, researchArt };
 }

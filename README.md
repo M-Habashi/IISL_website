@@ -14,7 +14,7 @@ The IISL pages are **generated**. All content lives in `data/` (structured recor
   - `data/publications/topics.json`: the topic pages (Structural Health Monitoring, MR Dampers, ...), as lists of publication ids.
   - `data/people.json`: current and former members. `data/news.json`: news items.
   - `data/home.json`: homepage text, hero photos, "Join the lab" text and the lab address.
-  - `data/projects.json`: the five research pages. `data/facilities.json`: the facilities page.
+  - `data/projects.json`: the five research pages. `data/research-art.json`: the line drawings of the research areas on the homepage. `data/facilities.json`: the facilities page.
   - `data/image-manifest.json`: **generated** list of the resized photos (see "Photos" below). Do not edit it by hand.
 - `site/`: the generator (plain Node.js, no npm packages):
   - `site/build.mjs`: builds the pages. `node site/build.mjs --check` fails if a generated page is out of date.
@@ -24,7 +24,7 @@ The IISL pages are **generated**. All content lives in `data/` (structured recor
 - `publications_modern/`: the "modern view" of the publications (React/Vite). It reads the same `data/publications/*.json` files.
 - `assets/`: files used by the IISL pages:
   - `assets/site/`: `site.css` (the look of every page) and `site.js` (menu, slideshow, fade-ins, publication filter, photo viewer).
-  - `assets/vendor/tsparticles-3.9.1/`: the particle library (tsParticles, MIT licence) behind the page titles. `site.js` loads it after the page has loaded.
+  - `assets/vendor/tsparticles-3.9.1/`: the particle library (tsParticles, MIT licence) behind the page titles and the whole page. `site.js` loads it after the page has loaded.
   - `assets/fonts/`: the font (Reddit Sans), hosted here so that pages do not call other servers.
   - `assets/images/`: the original photos. `assets/opt/`: **generated** resized WebP copies that the pages actually load.
   - `assets/videos/`
@@ -35,6 +35,7 @@ The IISL pages are **generated**. All content lives in `data/` (structured recor
 - `Publications/`: publication PDFs and related documents.
 - `bat/`: Windows helper scripts for server sync and GitHub pull/push workflows.
 - `tools/optimize-images/`: makes the resized photo copies in `assets/opt/` (see "Photos" below).
+- `tools/redesign-preview/`: makes the copy of the new design served at `/IISL/redesign/` (see "Redesign preview" below).
 - `tools/vpn-box/`: installer and scripts for vpn-box, the isolated Purdue VPN used to publish from off campus (see `SETUP_PROCEDURE.md`).
 - `unused/`: quarantined files that are not part of the live website.
 
@@ -93,11 +94,13 @@ Optional `"linkNote": "full text available from May 2027"` prints a short note a
   "images": [{ "src": "assets/images/News/2026/photo.jpg", "caption": "Optional caption", "alt": "Optional description for screen readers" }] }
 ```
 
-`title` is the headline: say what happened and who it was about, in sentence case, at most about 70 characters. `category` is one of `Awards`, `Conferences`, `Milestones`, `Lab life`, `Other` (the list is `NEWS_CATEGORIES` in `site/config.mjs`; the news page filters by it). `images` is optional; an item without a photo gets a placeholder on the homepage. The homepage shows the latest `latestNewsCount` items (`data/home.json`), one per date, so that several items about the same event do not fill it. They sit in one row that drifts slowly to the left and stops under the pointer or the keyboard; it has a pause button, and on touch screens or with reduced motion it stays still as a row to swipe.
+`title` is the headline: say what happened and who it was about, in sentence case, at most about 70 characters. `category` is one of `Awards`, `Conferences`, `Milestones`, `Lab life`, `Other` (the list is `NEWS_CATEGORIES` in `site/config.mjs`; the news page filters by it). `images` is optional; an item without a photo gets a placeholder on the homepage. The homepage shows the latest `latestNewsCount` items (`data/home.json`), one per date, so that several items about the same event do not fill it. They sit in one row that drifts slowly to the left; it stops under the pointer or the keyboard and while touched or swiped, then carries on. With reduced motion it stays still as a row to swipe.
 
 **Homepage:** `data/home.json`. `lead` is the line under the lab name, `about` the text below it (a list of paragraphs), `photos` the hero photos (`src`, `alt`, a short `caption` shown under the photo, and an optional `trimBottom`, the fraction of the height to cut off the bottom, for photos that have a caption printed on them; run the photo tool after changing it), `involved` the "Join the lab" blocks and `visit` the address lines.
 
-**Research pages:** `data/projects.json`. Each page has `title` and `sections`; a section is `{"heading", "text": [paragraphs], "video"?, "poster"?}` (`poster`: the still image shown before the video plays). Each research area also has an `image` (shown in the homepage research section, cropped to 16:10, Broader Impacts to 4:3; pick one that shows the work, such as a labelled test setup; run the photo tool after changing it) and `imageSource`, a note on where the image came from (not shown on the site).
+**Research pages:** `data/projects.json`. Each page has `title` and `sections`; a section is `{"heading", "text": [paragraphs], "video"?, "poster"?}` (`poster`: the still image shown before the video plays).
+
+**Research area drawings (homepage):** `data/research-art.json`, one entry per area `id` of `data/projects.json`. Each area has up to three drawing `options` (`A`, `B`, `C`) and the one shown is `pick`. A drawing is a set of `nodes` `[x, y, colour]` on a grid 16 wide and 10 high (y runs down) and `members` `[node, node, colour, dashed]` joining them (node numbers count from 0; `dashed` is 1 or 0). Colour `"w"` (white) is the structure or the numerical part, `"g"` (gold) the physical or active part. `name` and `source` say what the drawing shows and which paper it follows (not shown on the site). On the page the background particles gather into these drawings as each row of cards scrolls into view; without the script or with reduced motion the same drawing shows as a still image. To compare options in the browser, add `?art=` with one letter per area in page order, for example `index.html?art=ABBAC`. Keep drawings to about 40 nodes.
 
 **Facilities page:** `data/facilities.json`: groups (`title`) of items `{"name", "image", "text": [paragraphs]}`. Optional: `"poster"` (an image opened from a "Facility overview poster" link) `"ignoreOrientation": true` for a photo that the camera's orientation tag turns sideways, and `"trimSides"` (a fraction of the width) to cut lines off a photo's left and right edges (run the photo tool after changing either). The homepage shows the first photo of each group.
 
@@ -111,13 +114,13 @@ cd ../..
 node site/build.mjs
 ```
 
-Commit the new files in `assets/opt/` and `data/image-manifest.json` together with the photo. A photo that has no copies yet still works: the page then loads the original file.
+Commit the new files in `assets/opt/` and `data/image-manifest.json` together with the photo. A photo that has no copies yet still works: the page then loads the original file. The tool also keeps, in the manifest, a 20-pixel preview and the average colour of each photo: the page shows them in the photo's place until the photo has loaded, then fades the photo in.
 
 **Menus:** `site/config.mjs`.
 
 **How pages behave:** `assets/site/site.js` moves between the site's own pages without reloading them (it fetches the next page, often already while the pointer rests on its link, and swaps the header, main part and footer in place; Back and Forward keep the reader's place). Filters keep their state in the address (`publications.html?type=dissertations&topics=shm`, `news.html?cat=awards&q=housner`), so a filtered view can be shared or bookmarked. `pages/publications.html` lists everything; the older publication addresses still work and open with their own filter. Without JavaScript every page still works as a plain page.
 
-**Look:** colours, type sizes and corner radii are the variables at the top of `assets/site/site.css` (`:root`). The site uses flat colours only (no gradients). The particle network is drawn where the markup has a `data-particles` element (homepage hero and the top of inner pages); visitors who ask their system for reduced motion or to save data get no particles and no animation.
+**Look:** colours, type sizes and corner radii are the variables at the top of `assets/site/site.css` (`:root`). The site uses flat colours only (no gradients). Cards and buttons are "gold glass": see-through, with the particles behind them blurred (the `--glass` variables and the list under "gold glass" in `site.css`); where the browser cannot blur, or the reader asks their system for less transparency, they are solid. The particle network is drawn where the markup has a `data-particles` element: the homepage hero and the top of inner pages, plus a lighter field behind every page that stays with the screen; visitors who ask their system for reduced motion or to save data get no particles and no animation.
 
 ## Local Preview
 
@@ -164,7 +167,18 @@ With the Cisco Secure Client connected (full tunnel), you can instead map `Z:` s
 
 Setup details and troubleshooting are in [`SETUP_PROCEDURE.md`](SETUP_PROCEDURE.md).
 
-The share also holds `redesign/`, the proposed new design (https://engineering.purdue.edu/IISL/redesign/), made from the `redesign` branch. It is not in this repository, so `clone_to_server.bat` and the dry run above exclude it; keep that exclusion while the preview is in use.
+### Redesign preview (https://engineering.purdue.edu/IISL/redesign/)
+
+The proposed new design is served from the `redesign` folder of the share, next to the current site, so the two can be compared. It is not linked from the live site, and its pages carry `noindex` so search engines do not list it. `clone_to_server.bat` excludes that folder, so its purge keeps it. To update it from the `redesign` branch, with `Z:` mapped as above:
+
+```powershell
+node site/build.mjs
+node tools/redesign-preview/make.mjs "$env:TEMP\iisl-redesign-preview"
+robocopy "$env:TEMP\iisl-redesign-preview" Z:\entities\IISL\redesign /E /PURGE /COPY:DT /DCOPY:T /L /NJH   # dry run: check the list
+robocopy "$env:TEMP\iisl-redesign-preview" Z:\entities\IISL\redesign /E /PURGE /COPY:DT /DCOPY:T /NJH
+```
+
+`make.mjs` copies the pages and the files they load, and points the publication PDF links at the live site's `Publications/` folder. When the redesign goes live, delete `Z:\entities\IISL\redesign` (with `cmd /c rmdir /s /q`, since PowerShell cannot delete over the vpn-box mapping).
 
 ## Prof Dyke Manuscript Link Request Instructions
 

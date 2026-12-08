@@ -52,21 +52,40 @@
 	matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
 	/* ================================================================ header: solid once scrolled; steps aside while reading down */
-	let lastY = scrollY, queued = false, lightUp = () => {};
+	let lastY = scrollY, travel = 0, queued = false, swapping = false, lightUp = () => {};
+	// it steps aside after a real scroll down (80 px in one go) and comes back after a real scroll up
+	// (40 px), so the small back-and-forth of a finger or a trackpad does not toggle it
 	function onScrollFrame() {
 		queued = false;
-		const y = scrollY, header = $('[data-header]');
-		if (header) {
-			header.classList.toggle('is-scrolled', y > 8);
-			if (Math.abs(y - lastY) > 6) {
-				const away = y > 320 && y > lastY && !root.classList.contains('nav-open') && !header.contains(document.activeElement);
-				header.classList.toggle('is-away', away);
-				root.classList.toggle('header-away', away);
-				lastY = y;
-			}
-		}
+		if (swapping) return;
+		// the bounce past either end of the page on phones does not count as scrolling
+		const y = clamp(scrollY, 0, Math.max(0, root.scrollHeight - innerHeight)), header = $('[data-header]'), dy = y - lastY;
+		lastY = y;
+		if (!header) return lightUp();
+		header.classList.toggle('is-scrolled', y > 8);
+		travel = dy * travel > 0 ? travel + dy : dy;
+		let away = header.classList.contains('is-away');
+		if (y <= 160 || travel <= -40) { away = false; if (travel <= -40) travel = 0; }
+		else if (y > 320 && travel >= 80) { away = true; travel = 0; }
+		if (root.classList.contains('nav-open') || header.contains(document.activeElement)) away = false;
+		header.classList.toggle('is-away', away);
+		root.classList.toggle('header-away', away);
 		lightUp();
 	}
+	// the header stays the same element across page changes: only its links (current page, paths) change
+	const syncHeader = (next) => {
+		const cur = $('header.site-header');
+		if (!cur) return;
+		const a = [cur, ...cur.querySelectorAll('*')], b = [next, ...next.querySelectorAll('*')];
+		if (a.length !== b.length || a.some((el, i) => el.tagName !== b[i].tagName)) { cur.replaceWith(document.adoptNode(next)); return; }
+		a.forEach((el, i) => {
+			for (const at of [...el.attributes]) if (at.name !== 'class' && !b[i].hasAttribute(at.name)) el.removeAttribute(at.name);
+			for (const at of b[i].attributes) if (at.name !== 'class' && el.getAttribute(at.name) !== at.value) el.setAttribute(at.name, at.value);
+		});
+		cur.classList.remove('is-away');
+		root.classList.remove('header-away');
+		travel = 0;
+	};
 	let saving = 0;
 	addEventListener('scroll', () => {
 		if (!queued) { queued = true; requestAnimationFrame(onScrollFrame); }
@@ -85,28 +104,44 @@
 	// filters write the address through this, so Back/Forward can tell when it changed
 	const setAddress = (u) => { history.replaceState(history.state, '', u); shownSearch = new URL(u, location.href).search; };
 
-	/* things come into view gently as the page scrolls. What is on screen at load is shown at once. */
+	/* things come into view gently as the page scrolls down, each on its own as its edge comes on screen.
+	   Scrolling back up, a thing that leaves at the bottom fades out, so it comes in again next time.
+	   What is on screen when the page opens is shown at once. Each page sets this up for its own parts
+	   when it opens and drops it when it is left. */
+	const showNow = (el) => {   // in place at once, without the fade
+		el.style.transition = 'none';
+		el.classList.add('is-in');
+		void el.offsetWidth;
+		el.style.transition = '';
+	};
 	function reveal() {
 		const els = $$('[data-reveal]');
 		if (!els.length || reduced || !('IntersectionObserver' in window)) return null;
 		const io = new IntersectionObserver((entries) => {
-			for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-		}, { rootMargin: '0px 0px -16% 0px', threshold: 0 });
-		const fold = innerHeight * 0.9;
-		for (const el of els) if (el.getBoundingClientRect().top > fold) { el.classList.add('pending'); io.observe(el); }
+			for (const en of entries) {
+				if (en.isIntersecting) en.target.classList.add('is-in');
+				else if (en.boundingClientRect.top > 0) en.target.classList.remove('is-in');   // below the screen again
+			}
+		}, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
+		for (const el of els) {
+			el.classList.add('pending');
+			const r = el.getBoundingClientRect();
+			if (r.top < innerHeight * 0.96) el.classList.add('is-in');
+			io.observe(el);
+		}
 		// jumping to a part of the page shows what lands on screen at once
 		const showAt = (target) => {
 			if (!target) return;
 			const top = target.getBoundingClientRect().top + scrollY;
 			for (const el of $$('[data-reveal].pending:not(.is-in)')) {
 				const y = el.getBoundingClientRect().top + scrollY;
-				if (y > top - innerHeight * 0.5 && y < top + innerHeight * 1.3) { el.classList.remove('pending'); io.unobserve(el); }
+				if (y > top - innerHeight * 0.5 && y < top + innerHeight * 1.3) showNow(el);
 			}
 		};
 		const byHash = (hash) => { try { return hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch { return null; } };
 		const onClick = (e) => { const a = e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname) showAt(byHash(a.hash)); };
 		const onHash = () => showAt(byHash(location.hash));
-		const onFocus = (e) => { const el = e.target.closest?.('[data-reveal].pending'); if (el) { el.classList.add('is-in'); io.unobserve(el); } };
+		const onFocus = (e) => { const el = e.target.closest?.('[data-reveal].pending'); if (el) showNow(el); };
 		on(document, 'click', onClick);
 		on(document, 'focusin', onFocus);
 		addEventListener('hashchange', onHash);
@@ -114,15 +149,34 @@
 		return () => { io.disconnect(); document.removeEventListener('click', onClick); document.removeEventListener('focusin', onFocus); removeEventListener('hashchange', onHash); };
 	}
 
-	/* the hero's photographs: a new one every 10 seconds; the circles jump to one. It waits while the
-	   pointer or the keyboard is on the photos and while the tab is hidden. */
+	/* photos: until a photo has loaded, its frame shows the tiny preview of it (data-ph, made by the photo
+	   tool); the photo then fades in over it. Photos already loaded are left alone. */
+	function photos() {
+		for (const im of $$('main img[data-ph]')) {
+			if (im.complete && im.naturalWidth) continue;
+			const box = im.parentElement;
+			// the preview moves to the frame around the photo, so the photo itself can fade in
+			if (!box || Math.abs(box.clientWidth - im.clientWidth) > 2 || Math.abs(box.clientHeight - im.clientHeight) > 2) continue;
+			const cs = getComputedStyle(im);
+			Object.assign(box.style, { backgroundColor: cs.backgroundColor, backgroundImage: cs.backgroundImage, backgroundSize: 'cover', backgroundPosition: cs.backgroundPosition, backgroundRepeat: 'no-repeat' });
+			im.classList.add('ph-wait');
+			const shown = () => { im.classList.remove('ph-wait'); if (!reduced) im.classList.add('ph-in'); };
+			im.addEventListener('load', shown, { once: true });
+			im.addEventListener('error', () => im.classList.remove('ph-wait'), { once: true });
+		}
+		return null;
+	}
+
+	/* the hero's photographs: a new one every 5 seconds, the ring round the current circle counting
+	   down. The circles jump to a photo and a swipe moves one either way; the timer then starts again.
+	   It waits while the keyboard is on the circles and while the tab is hidden. */
 	function slideshow() {
 		const media = $('[data-slides]');
 		if (!media) return null;
 		const stage = $('.hero__media', media), cap = $('[data-caption]', media), dots = $$('.dot', media);
-		const SIZES = '(min-width: 1000px) 720px, 92vw', EVERY = 10000, FADE = 800;
-		let index = 0, busy = false, wanted = null, hover = false, focus = false, timer = 0, chosen = false;
-		const held = () => hover || focus || document.hidden;
+		const SIZES = '(min-width: 1000px) 720px, 92vw', EVERY = 5000, FADE = 800;
+		let index = 0, busy = false, wanted = null, focus = false, timer = 0, ring = null;
+		const held = () => focus || document.hidden;
 		let alive = true;
 		const abs = (u) => new URL(u, document.baseURI).href;
 		for (const d of dots) {
@@ -137,13 +191,20 @@
 			if (d.dataset.focus) im.style.objectPosition = d.dataset.focus;
 			return im;
 		};
-		const schedule = () => { clearTimeout(timer); if (!reduced && !chosen) timer = setTimeout(tick, EVERY); };
-		let resume = 0;
-		const choose = (i) => {
-			chosen = true; clearTimeout(timer); clearTimeout(resume); go(i);
-			resume = setTimeout(() => { chosen = false; schedule(); }, 30000);   // carries on after 30 s
+		// the ring round the current circle fills up until the next photo; it is the timer itself, so it
+		// waits with it (keyboard on the circles, tab hidden). A photo chosen by hand starts it again.
+		const schedule = () => {
+			clearTimeout(timer); ring?.cancel(); ring = null;
+			if (reduced) return;
+			const c = $('.dot__ring circle', dots[index]);
+			if (!c?.animate) { timer = setTimeout(tick, EVERY); return; }
+			ring = c.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: EVERY, easing: 'linear', fill: 'forwards' });
+			ring.onfinish = () => { if (held()) timer = setTimeout(tick, 400); else go(index + 1); };
+			if (held()) ring.pause();
 		};
-		const tick = () => { if (held()) timer = setTimeout(tick, 800); else go(index + 1); };
+		const wait = () => { if (!ring) return; if (held()) ring.pause(); else if (ring.playState === 'paused') ring.play(); };
+		const choose = (i) => { clearTimeout(timer); ring?.cancel(); ring = null; go(i); };
+		const tick = () => { if (held()) timer = setTimeout(tick, 400); else go(index + 1); };
 		const go = (i) => {
 			i = (i + dots.length) % dots.length;
 			if (busy) { wanted = i; return; }
@@ -182,21 +243,23 @@
 			choose((wanted ?? index) + (e.key === 'ArrowRight' ? 1 : -1));
 			dots[wanted ?? index]?.focus();
 		});
-		let sx = null, sy = 0;   // swipe on touch screens
+		let sx = null, sy = 0;   // swipe on touch screens (the photo lets the page scroll up and down only)
 		on(stage, 'pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
 		on(stage, 'pointerup', (e) => {
 			if (sx === null) return;
 			const dx = e.clientX - sx, dy = e.clientY - sy;
 			sx = null;
-			if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(index + (dx < 0 ? 1 : -1));
+			if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) choose((wanted ?? index) + (dx < 0 ? 1 : -1));
 		});
-		on(media, 'pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
-		on(media, 'pointerleave', () => { hover = false; });
-		on(media, 'focusin', () => { focus = true; });
-		on(media, 'focusout', (e) => { if (!media.contains(e.relatedTarget)) focus = false; });
+		on(stage, 'pointercancel', () => { sx = null; });
+		// the keyboard on the circles holds the photo (a tap or a click does not)
+		on(media, 'focusin', (e) => { focus = Boolean(e.target.matches?.(':focus-visible')); wait(); });
+		on(media, 'focusout', (e) => { if (!media.contains(e.relatedTarget)) { focus = false; wait(); } });
+		on(document, 'visibilitychange', wait);
+		if (!reduced) media.classList.add('is-timed');
 		schedule();
 		idle(() => { if (alive) image(dots[1] ?? dots[0]); });
-		return () => { alive = false; clearTimeout(timer); clearTimeout(resume); };
+		return () => { alive = false; clearTimeout(timer); ring?.cancel(); };
 	}
 
 	/* the statement lights up as it is read (follows the scroll, both ways) */
@@ -207,7 +270,8 @@
 		lightUp = () => {
 			if (!el.isConnected) return;
 			const r = el.getBoundingClientRect();
-			el.style.setProperty('--p', clamp((innerHeight * 0.88 - r.top) / (r.height * 0.6), 0, 1).toFixed(3));
+			const p = clamp((innerHeight * 0.88 - r.top) / (r.height * 0.6), 0, 1).toFixed(3);
+			if (p !== el.dataset.p) { el.dataset.p = p; el.style.setProperty('--p', p); }
 		};
 		addEventListener('resize', lightUp);
 		lightUp();
@@ -222,7 +286,7 @@
 		const clip = $('clipPath rect', box), pen = $('.seis__pen', box), trace = $('.seis__trace', box);
 		const pts = trace.getAttribute('d').slice(1).split('L').map((p) => p.split(' ').map(Number));
 		const W = pts[pts.length - 1][0], H = box.querySelector('svg').viewBox.baseVal.height;
-		let shown = 0, raf = 0, last = 0;
+		let shown = 0, drawn = -1, raf = 0, last = 0;
 		const frame = (now) => {
 			raf = 0;
 			const dt = last ? Math.min(64, now - last) / 1000 : 1 / 60;
@@ -231,6 +295,8 @@
 			const want = clamp((innerHeight * 0.92 - r.top) / (innerHeight * 0.55), 0, 1);
 			shown += (want - shown) * (1 - Math.exp(-dt * 4.8));
 			if (Math.abs(want - shown) < 0.0005) shown = want;
+			if (shown === drawn) { last = 0; return; }   // settled: nothing to change
+			drawn = shown;
 			clip.setAttribute('width', 2 + shown * W);
 			const at = shown * (pts.length - 1), i = Math.floor(at), a = pts[i], b = pts[Math.min(pts.length - 1, i + 1)];
 			pen.style.transform = `translate(${shown * r.width}px, ${(a[1] + (b[1] - a[1]) * (at - i)) / H * r.height}px)`;
@@ -247,11 +313,11 @@
 	}
 
 	/* news on the homepage: a row of cards that drifts slowly to the left and comes round again.
-	   It eases to a stop under the pointer or the keyboard, while paused with its button, and off
-	   screen. The mouse can drag it. On touch screens, and for visitors who ask for less motion, it
-	   stays still: a row to swipe or scroll. */
+	   It eases to a stop under the pointer or the keyboard and off
+	   screen. The mouse can drag it; on touch screens it stops while touched or swiped and carries on
+	   a moment later. For visitors who ask for less motion it stays still: a row to swipe or scroll. */
 	function newsRow() {
-		const row = $('[data-drift]'), list = $('.ncards', row ?? document), toggle = $('[data-drift-toggle]');
+		const row = $('[data-drift]'), list = $('.ncards', row ?? document);
 		if (!row || !list) return null;
 		const SPEED = 32;   // pixels a second
 		let pos = row.scrollLeft, period = 0, raf = 0;
@@ -280,7 +346,7 @@
 			on(row, 'dragstart', (e) => e.preventDefault());
 		}
 		const kick = () => { if (!raf && period) { last = 0; raf = requestAnimationFrame(frame); } };
-		if (reduced || !finePointer || !toggle) return null;
+		if (reduced) return null;
 
 		// a copy of the cards follows the originals, so the row comes round without a seam. The copy
 		// can be clicked, but the keyboard and screen readers meet each card once.
@@ -295,14 +361,26 @@
 		const measure = () => { period = list.children[originals.length].offsetLeft - originals[0].offsetLeft; };
 		measure();
 		row.classList.add('is-drifting');
-		toggle.hidden = false;
 
-		let speed = 0, last = 0, set = row.scrollLeft, over = false, focused = false, paused = false, seen = true;
+		let speed = 0, last = 0, set = row.scrollLeft, over = false, focused = false, seen = true;
+		// touch: the row stops while a finger is on it or it is swiped, and carries on a moment later
+		let touching = false, holdUntil = 0, resume = 0;
+		const hold = (ms) => {
+			holdUntil = performance.now() + ms;
+			speed = 0;
+			clearTimeout(resume);
+			resume = setTimeout(kick, ms + 50);
+		};
+		on(row, 'touchstart', () => { touching = true; speed = 0; }, { passive: true });
+		on(row, 'touchend', () => { touching = false; hold(2500); }, { passive: true });
+		on(row, 'touchcancel', () => { touching = false; hold(2500); }, { passive: true });
+		on(row, 'scroll', () => { if (Math.abs(row.scrollLeft - set) > 1 && !drag) hold(touching ? 2500 : 1500); }, { passive: true });
 		const frame = (now) => {
 			raf = 0;
 			const dt = last ? Math.min(64, now - last) / 1000 : 0;
 			last = now;
-			const target = over || focused || paused || drag || !seen ? 0 : SPEED;
+			if (touching || now < holdUntil) { pos = row.scrollLeft; set = pos; last = 0; return; }   // the reader moves it
+			const target = over || focused || drag || !seen ? 0 : SPEED;
 			speed += (target - speed) * Math.min(1, dt * 3.2);   // eases to a stop and back
 			if (Math.abs(row.scrollLeft - set) > 1) pos = row.scrollLeft;   // scrolled by hand
 			if (!drag) setLeft(pos + speed * dt);
@@ -311,19 +389,191 @@
 		};
 		on(row, 'pointerenter', (e) => { if (e.pointerType === 'mouse') over = true; });
 		on(row, 'pointerleave', () => { over = false; kick(); });
-		on(row, 'focusin', () => { focused = true; });
+		on(row, 'focusin', (e) => { focused = Boolean(e.target.matches?.(':focus-visible')); });
 		on(row, 'focusout', (e) => { if (!row.contains(e.relatedTarget)) { focused = false; kick(); } });
-		on(toggle, 'click', () => {
-			paused = !paused;
-			toggle.classList.toggle('is-paused', paused);
-			$('.sr-only', toggle).textContent = paused ? 'Play the moving news' : 'Pause the moving news';
-			kick();
-		});
 		on(window, 'resize', measure);
 		const io = new IntersectionObserver(([en]) => { seen = en.isIntersecting; kick(); });
 		io.observe(row);
 		kick();
-		return () => { cancelAnimationFrame(raf); io.disconnect(); };
+		return () => { cancelAnimationFrame(raf); clearTimeout(resume); io.disconnect(); };
+	}
+
+	/* research areas: the page's particle field runs behind the cards. Each card holds the points that
+	   make its line drawing (nodes and members from
+	   data-art, on a 16 x 10 grid): as a row of cards reaches the middle of the screen they gather into
+	   the drawing; as the row leaves at the top they burst and drift loose again. It follows the scroll
+	   both ways, and a finished drawing keeps moving a little. Each card draws on its own canvas, so
+	   the drawing moves exactly with the card while the page scrolls. Without the script, or with
+	   reduced motion, the cards show the drawing as a still SVG. Trying other drawings:
+	   index.html?art=ABBAC (one letter per area; the options are in data/research-art.json and, for
+	   this, in the page). */
+	function researchArt() {
+		const sec = $('.research'), stages = $$('.area__art[data-art]', sec ?? document);
+		if (!sec || !stages.length || reduced) return null;
+		const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+		const PALETTE = ['#ebd99f', '#ddb945', '#cfb991', '#ffffff', '#f7f4ee'].map(hex);   // as behind the hero
+		const INK = hex('#f3efe6'), GOLD = hex('#ddb945'), LINK = hex('#d9c58f');
+		const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+		const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a.toFixed(3)})`;
+		const TAU = Math.PI * 2;
+		// where an element sits on the page (ignores transforms)
+		const place = (el) => { let x = 0, y = 0; for (let e = el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+
+		// the drawings; ?art=ABBAC shows other options (they are in the page for this)
+		const arts = stages.map((s) => JSON.parse(s.dataset.art));
+		const pick = new URL(location.href).searchParams.get('art');
+		if (pick && /^[a-c]{1,5}$/i.test(pick)) {
+			try {
+				const all = JSON.parse($('#research-art')?.textContent ?? '{}');
+				stages.forEach((st, i) => {
+					const o = all[st.closest('[data-area]')?.dataset.area]?.find((x) => x.id === pick[i]?.toUpperCase());
+					if (o) arts[i] = { n: o.n, m: o.m };
+				});
+			} catch { /* keep the picked drawings */ }
+		}
+
+		const dpr = Math.min(2, devicePixelRatio || 1);
+		const layer = (cls, parent) => { const c = document.createElement('canvas'); c.className = cls; c.setAttribute('aria-hidden', 'true'); parent.prepend(c); return c; };
+		const cards = stages.map((st, i) => {
+			const area = st.closest('.area'), cv = layer('area__fx', area);
+			return { st, area, cv, ctx: cv.getContext('2d'), art: arts[i], pts: [], members: [], X: null, Y: null, w: 0, h: 0, row: 0, drawn: false };
+		});
+
+		const point = (rnd, x0, y0, w, h, reach) => ({
+			hx: x0 + rnd() * w, hy: y0 + rnd() * h,   // home, and a slow wander around it
+			ax: reach * (0.4 + rnd() * 0.6), ay: reach * (0.3 + rnd() * 0.5), wx: 0.05 + rnd() * 0.08, wy: 0.04 + rnd() * 0.08, ph: rnd() * 7, pv: rnd() * 7,
+			qx: 0.1 + rnd() * 0.1, qy: 0.09 + rnd() * 0.1, qp: rnd() * 7,   // the slight motion once in a drawing (a few seconds a sway)
+			r: 1 + rnd() * 1.8, c: PALETTE[Math.floor(rnd() * PALETTE.length)], a: 0.3 + rnd() * 0.65, tw: rnd() * 7,
+		});
+		// how far a row should be drawn, from where its centre is on the screen
+		const formed = (centre) => { const c = (centre - scrollY) / innerHeight; return sstep(0.97, 0.66, c) * sstep(-0.04, 0.26, c); };
+		const sizeKey = () => `${sec.offsetWidth}|${cards.map((cd) => `${cd.area.offsetWidth}x${cd.area.offsetHeight}@${Math.round(place(cd.st).y)}`).join(',')}`;
+
+		let rows = [], small = false, key = '';
+		function layout() {
+			let seed = 5;
+			const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+			small = innerWidth < 700;
+			key = sizeKey();
+			const groups = [];
+			for (const cd of cards) {
+				const b = place(cd.st), g = groups[groups.length - 1];
+				if (g && Math.abs(g.y - b.y) < 4) g.cards.push(cd); else groups.push({ y: b.y, centre: b.y + b.h / 2, cards: [cd] });
+				// the card's canvas, in the card's own coordinates
+				cd.w = cd.area.offsetWidth; cd.h = cd.area.offsetHeight;
+				cd.cv.width = Math.round(cd.w * dpr); cd.cv.height = Math.round(cd.h * dpr);
+				const sx = cd.st.offsetLeft, sy = cd.st.offsetTop, sw = cd.st.offsetWidth, sh = cd.st.offsetHeight;
+				const k = Math.min(sw / 16, sh / 10), ox = sx + (sw - 16 * k) / 2, oy = sy + (sh - 10 * k) / 2;
+				const cx = sx + sw / 2, cy = sy + sh / 2, amp = clamp(sw * 0.0024, 0.5, 1.3);
+				// one point per node, spread through the card; each node takes one of the three nearest
+				cd.pts = cd.art.n.map(() => point(rnd, 8, 8, cd.w - 16, cd.h - 16, 26));
+				const free = new Set(cd.pts.keys()), of = [];
+				const nodes = cd.art.n.map(([x, y, c]) => ({ x: ox + x * k, y: oy + y * k, c: c === 'g' ? GOLD : INK }));
+				for (const n of nodes.map((_, j) => j).sort(() => rnd() - 0.5)) {
+					const nd = nodes[n], near = [];
+					for (const j of free) {
+						const d = (cd.pts[j].hx - nd.x) ** 2 + (cd.pts[j].hy - nd.y) ** 2;
+						if (near.length < 3 || d < near[near.length - 1][0]) { near.push([d, j]); near.sort((a, z) => a[0] - z[0]); if (near.length > 3) near.pop(); }
+					}
+					const best = near[Math.floor(rnd() * near.length)][1];
+					free.delete(best);
+					of[n] = best;
+					const p = cd.pts[best], ang = Math.atan2(nd.y - cy, nd.x - cx) + (rnd() - 0.5) * 1.2, burst = sw * (0.12 + rnd() * 0.2);
+					Object.assign(p, { node: nd, amp, bx: Math.cos(ang) * burst, by: Math.sin(ang) * burst });
+				}
+				cd.members = cd.art.m.map(([a, z, c, dash]) => ({ a: of[a], b: of[z], c: c === 'g' ? GOLD : INK, dash: Boolean(dash) }));
+				cd.X = new Float32Array(cd.pts.length); cd.Y = new Float32Array(cd.pts.length);
+				cd.drawn = false;
+			}
+			const old = rows;
+			rows = groups.map((g, ri) => {
+				for (const cd of g.cards) cd.row = ri;
+				return { centre: g.centre, k: old[ri]?.k ?? formed(g.centre), burst: 0.3 };
+			});
+		}
+
+		// near points link up like the network behind the page titles
+		function links(ctx, idx, X, Y, weight) {
+			const LD = small ? 110 : 150, LD2 = LD * LD;
+			ctx.lineWidth = 1.1;
+			for (let a = 0; a < idx.length; a++) {
+				const i = idx[a];
+				for (let b = a + 1; b < idx.length; b++) {
+					const j = idx[b], dx = X[j] - X[i], dy = Y[j] - Y[i], d2 = dx * dx + dy * dy;
+					if (d2 >= LD2) continue;
+					const al = 0.3 * (1 - Math.sqrt(d2) / LD) * weight(i, j);
+					if (al < 0.01) continue;
+					ctx.strokeStyle = rgba(LINK, al);
+					ctx.beginPath(); ctx.moveTo(X[i], Y[i]); ctx.lineTo(X[j], Y[j]); ctx.stroke();
+				}
+			}
+		}
+		// a card: its points, loose or gathered into the drawing
+		function card(cd, t) {
+			const box = cd.area.getBoundingClientRect();
+			if (box.bottom < -80 || box.top > innerHeight + 80) {
+				if (cd.drawn) { cd.ctx.clearRect(0, 0, cd.cv.width, cd.cv.height); cd.drawn = false; }
+				return;
+			}
+			cd.drawn = true;
+			const ctx = cd.ctx, row = rows[cd.row], k = row.k, e = k * k * (3 - 2 * k), bump = 4 * k * (1 - k) * row.burst;
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			ctx.clearRect(0, 0, cd.w, cd.h);
+			const { pts, X, Y } = cd;
+			for (let i = 0; i < pts.length; i++) {
+				const p = pts[i];
+				let x = p.hx + p.ax * Math.sin(t * p.wx * TAU + p.ph), y = p.hy + p.ay * Math.sin(t * p.wy * TAU + p.pv);
+				if (e > 0.0005) {
+					const nx = p.node.x + p.amp * Math.sin(t * p.qx * TAU + p.qp), ny = p.node.y + p.amp * Math.cos(t * p.qy * TAU + p.qp * 1.3);
+					x += (nx - x) * e + p.bx * bump;
+					y += (ny - y) * e + p.by * bump;
+				}
+				X[i] = x; Y[i] = y;
+			}
+			if (e < 0.98) links(ctx, pts.map((_, i) => i), X, Y, () => (1 - e) * (1 - e));
+			const ka = sstep(0.55, 1, k);
+			if (ka > 0.01) {
+				for (const m of cd.members) {
+					ctx.strokeStyle = rgba(m.c, ka * (m.c === GOLD ? 0.92 : 0.78));
+					ctx.lineWidth = m.c === GOLD ? 1.7 : 1.35;
+					ctx.setLineDash(m.dash ? [4, 5] : []);
+					ctx.beginPath(); ctx.moveTo(X[m.a], Y[m.a]); ctx.lineTo(X[m.b], Y[m.b]); ctx.stroke();
+				}
+				ctx.setLineDash([]);
+			}
+			for (let i = 0; i < pts.length; i++) {
+				const p = pts[i], nc = p.node.c;
+				const c = e > 0 ? p.c.map((v, q) => v + (nc[q] - v) * e) : p.c;
+				ctx.fillStyle = rgba(c, p.a * (0.75 + 0.25 * Math.sin(t * 0.7 + p.tw)) * (1 - e) * 0.85 + e);
+				ctx.beginPath(); ctx.arc(X[i], Y[i], p.r + ((nc === GOLD ? 2.6 : 2.1) - p.r) * e, 0, TAU); ctx.fill();
+			}
+		}
+
+		let raf = 0, last = 0, seen = false, fresh = true;
+		function frame(now) {
+			raf = 0;
+			const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+			last = now;
+			const t = now / 1000;
+			for (const r of rows) {   // gathers as the row rises into the middle of the screen, bursts as it leaves at the top
+				const c = (r.centre - scrollY) / innerHeight;
+				r.k = fresh ? formed(r.centre) : r.k + (formed(r.centre) - r.k) * (1 - Math.exp(-dt * 4.5));
+				r.burst = 0.3 + 0.7 * sstep(0.55, 0.28, c);   // a wider burst on the way out; it changes smoothly
+			}
+			fresh = false;
+			for (const cd of cards) card(cd, t);
+			if (seen) raf = requestAnimationFrame(frame);
+			else last = 0;
+		}
+		const kick = () => { if (!raf && seen) raf = requestAnimationFrame(frame); };
+		layout();
+		// lay out again only when the cards really moved or changed size (not for every small resize)
+		let pending = 0;
+		const ro = new ResizeObserver(() => { cancelAnimationFrame(pending); pending = requestAnimationFrame(() => { if (sizeKey() !== key) layout(); }); });
+		ro.observe(sec);
+		const io = new IntersectionObserver(([en]) => { seen = en.isIntersecting; kick(); }, { rootMargin: '200px 0px' });
+		io.observe(sec);
+		return () => { cancelAnimationFrame(raf); cancelAnimationFrame(pending); ro.disconnect(); io.disconnect(); bg.remove(); for (const cd of cards) cd.cv.remove(); };
 	}
 
 	/* particles: a slow network of gold and white points behind page titles (tsParticles, MIT licence).
@@ -349,11 +599,12 @@
 		return particlesLib;
 	};
 	let firstLoad = true;
-	function particles() {
-		const hosts = $$('[data-particles]');
-		if (!hosts.length || reduced || slow) return null;
-		const small = innerWidth < 700;
-		const options = (kind) => ({
+	// the particles: behind the hero, behind each page title, and a lighter field behind the whole page
+	// (the counts are per 1440 x 900 of area)
+	const particleOptions = (kind) => {
+		const small = innerWidth < 700, page = kind === 'page';
+		const count = { hero: small ? 55 : 125, head: small ? 36 : 83, page: small ? 150 : 70 }[kind];
+		return {
 			fullScreen: { enable: false },
 			fpsLimit: small ? 30 : 60,
 			detectRetina: true,
@@ -361,19 +612,36 @@
 			pauseOnOutsideViewport: true,
 			background: { color: { value: 'transparent' } },
 			particles: {
-				number: { value: kind === 'hero' ? (small ? 42 : 96) : (small ? 28 : 64), density: { enable: true, width: 1440, height: 900 } },
+				number: { value: count, density: { enable: true, width: 1440, height: 900 } },
 				color: { value: ['#ebd99f', '#ddb945', '#cfb991', '#ffffff', '#f7f4ee'] },
 				opacity: { value: { min: 0.3, max: 0.95 }, animation: { enable: true, speed: 0.35, sync: false } },
 				size: { value: { min: 1, max: 2.8 } },
-				links: { enable: true, distance: small ? 120 : 160, color: { value: '#d9c58f' }, opacity: 0.3, width: 1.1 },
+				links: { enable: true, distance: page ? (small ? 115 : 150) : (small ? 120 : 160), color: { value: '#d9c58f' }, opacity: page ? 0.24 : 0.3, width: 1.1 },
 				move: { enable: true, speed: 0.45, direction: 'none', random: false, straight: false, outModes: { default: 'out' } },
 			},
 			interactivity: {
 				detectsOn: 'window',
-				events: { onHover: { enable: finePointer, mode: 'grab' }, resize: { enable: true } },
+				events: { onHover: { enable: finePointer && !small, mode: 'grab' }, resize: { enable: true } },
 				modes: { grab: { distance: 220, links: { opacity: 0.7, color: '#ebd99f' } } },
 			},
-		});
+		};
+	};
+	/* the field behind every page: it stays with the screen, shows softly through the glass cards, and
+	   keeps going through page changes (it is started once, outside the page's own features) */
+	function pageField() {
+		const host = $('[data-particles="page"]');
+		if (!host || reduced || slow) return;
+		const start = () => loadParticles()
+			.then((tsp) => tsp.load({ id: (host.id ||= 'page-particles'), element: host, options: particleOptions('page') }))
+			.then(() => requestAnimationFrame(() => host.classList.add('is-on')))
+			.catch(() => { /* the page is complete without it */ });
+		if (document.readyState !== 'complete') addEventListener('load', () => idle(start), { once: true });
+		else idle(start);
+	}
+	function particles() {
+		const hosts = $$('main [data-particles]');
+		if (!hosts.length || reduced || slow) return null;
+		const options = particleOptions;
 		let alive = true;
 		const made = [];
 		const start = () => loadParticles().then(async (tsp) => {
@@ -387,6 +655,7 @@
 			}
 		}).catch(() => { /* the page is complete without them */ });
 		if (firstLoad && document.readyState !== 'complete') addEventListener('load', () => idle(start), { once: true });
+		else if (particlesLib) setTimeout(start, 300);
 		else idle(start);
 		firstLoad = false;
 		return () => { alive = false; made.forEach((c) => c?.destroy()); };
@@ -483,8 +752,13 @@
 				pcard = document.createElement('dialog');
 				pcard.className = 'pcard';
 				pcard.innerHTML = '<div class="pcard__in"><div class="pcard__photo"></div><div class="pcard__body"><h2></h2><div class="pcard__details"></div></div></div><button type="button" class="pcard__close" aria-label="Close" data-close><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
-				pcard.addEventListener('click', (ev) => { if (ev.target === pcard || ev.target.closest('[data-close]')) pcard.close(); });
-				pcard.addEventListener('close', () => pcard._from?.focus({ preventScroll: true }));
+				pcard.addEventListener('click', (ev) => { if (ev.target === pcard || ev.target.closest('[data-close]')) shut(); });
+				pcard.addEventListener('cancel', (ev) => { ev.preventDefault(); shut(); });   // Escape
+				pcard.addEventListener('close', () => {
+					pcard.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+					pcard.classList.remove('is-closing');
+					if (pcard._from) { pcard._from.style.visibility = ''; pcard._from.focus({ preventScroll: true }); }
+				});
 				document.body.append(pcard);
 			}
 			const name = $('.person__name', b).textContent;
@@ -498,7 +772,36 @@
 			pcard.tabIndex = -1;
 			pcard.showModal();
 			if (e.detail === 0) $('[data-close]', pcard).focus(); else pcard.focus();
+			if (!reduced) grow(b, false);
 		});
+		// the card grows out of the person's tile: it starts on the tile and opens up to its place while the
+		// photo moves from the tile's photo to its own; the words come in once it has room
+		const EASE = 'cubic-bezier(.2, .8, .2, 1)';
+		function grow(b, back) {
+			const from = b.getBoundingClientRect(), to = pcard.getBoundingClientRect();
+			const pic = $('.pcard__photo', pcard), p0 = $('.person__photo', b)?.getBoundingClientRect(), p1 = pic.getBoundingClientRect();
+			if (!p0 || from.bottom < 0 || from.top > innerHeight || !p1.width) return null;   // the tile is not on screen
+			const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
+			const ix = Math.max(0, (to.width - from.width) / 2), iy = Math.max(0, (to.height - from.height) / 2);
+			const way = (k) => (back ? [...k].reverse() : k);
+			const time = back ? 380 : 560;
+			b.style.visibility = 'hidden';
+			const runs = [
+				pcard.animate(way([{ transform: `translate(${dx}px, ${dy}px)`, clipPath: `inset(${iy}px ${ix}px round 20px)` }, { transform: 'none', clipPath: 'inset(0px 0px round 30px)' }]), { duration: time, easing: EASE, fill: 'both' }),
+				pic.animate(way([{ transform: `translate(${p0.left - p1.left - dx}px, ${p0.top - p1.top - dy}px) scale(${p0.width / p1.width}, ${p0.height / p1.height})` }, { transform: 'none' }]), { duration: time, easing: EASE, fill: 'both' }),
+				...$$('.pcard__body, .pcard__close', pcard).map((el) => el.animate(way([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }]), back ? { duration: 160, easing: 'ease-in', fill: 'both' } : { duration: 380, delay: 170, easing: EASE, fill: 'both' })),
+			];
+			if (!back) Promise.all(runs.map((a) => a.finished)).then(() => runs.forEach((a) => a.cancel())).catch(() => {});
+			return runs;
+		}
+		function shut() {
+			if (!pcard?.open || pcard.classList.contains('is-closing')) return;
+			pcard.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+			const runs = reduced ? null : pcard._from && grow(pcard._from, true);
+			if (!runs) { pcard.close(); return; }
+			pcard.classList.add('is-closing');
+			Promise.all(runs.map((a) => a.finished)).then(() => pcard.close()).catch(() => {});
+		}
 		const find = $('[data-people-search]');
 		if (find) {
 			const cards = $$('.person', page).map((li) => ({ li, name: li.textContent.toLowerCase() }));
@@ -579,14 +882,17 @@
 
 	/* after jumping to a place on the page: what is on screen or above it is shown at once */
 	function settle() {
-		for (const el of $$('[data-reveal].pending')) if (el.getBoundingClientRect().top < innerHeight) el.classList.remove('pending');
+		for (const el of $$('[data-reveal].pending:not(.is-in)')) { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.96 && r.bottom > 0) showNow(el); }
 	}
 
-	const features = [tabsInView, reveal, slideshow, statement, seismo, newsRow, particles, pubs, people, news];
+	// two groups: the filters first (they set the page's length), then what depends on the scroll position
+	const layoutFeatures = [tabsInView, pubs, people, news, photos];
+	const scrollFeatures = [reveal, slideshow, statement, seismo, researchArt, newsRow, particles];
 	let cleanups = [];
-	function mount() {
-		life = new AbortController();
-		cleanups = features.map((f) => { try { return f(); } catch (err) { console.error(err); return null; } }).filter(Boolean);
+	const run = (list) => list.map((f) => { try { return f(); } catch (err) { console.error(err); return null; } }).filter(Boolean);
+	function mount(part = 'all') {
+		if (part !== 'scroll') { life = new AbortController(); cleanups = run(layoutFeatures); }
+		if (part !== 'layout') cleanups.push(...run(scrollFeatures));
 	}
 	function unmount() {
 		life.abort();
@@ -600,7 +906,13 @@
 		let box = null, set = [], at = 0, from = null;
 		closeLightbox = () => { if (box?.open) box.close(); };
 		const show = () => {
-			const a = set[at], img = $('img', box);
+			const a = set[at], img = $('img', box), thumb = $('img', a);
+			// the large photo opens from its thumbnail, already loaded, and sharpens when it arrives
+			img.removeAttribute('src');
+			img.removeAttribute('srcset');
+			const w = thumb?.getAttribute('width'), h = thumb?.getAttribute('height');
+			if (w && h) { img.width = +w; img.height = +h; } else { img.removeAttribute('width'); img.removeAttribute('height'); }
+			img.style.backgroundImage = thumb?.currentSrc ? `url("${thumb.currentSrc}")` : '';
 			img.src = a.href;
 			img.alt = $('img', a)?.alt || a.dataset.label || '';
 			box.setAttribute('aria-label', img.alt || 'Photo');
@@ -661,8 +973,19 @@
 	};
 	let navigating = 0;
 	let shown = keyOf(new URL(location.href));   // the page now on screen
-	async function go(u, { push, scroll = 0 }) {
+	let depth = history.state?.at ?? 0;   // how far into this tab's history we are, to tell back from forward
+	const arrive = (main, cls) => {
+		main.classList.add(cls);
+		const end = () => main.classList.remove(cls);
+		main.addEventListener('animationend', end, { once: true });
+		setTimeout(end, 400);
+	};
+	// A page change: the header stays and only the page below it moves (see "page changes" in site.css).
+	// The page is fetched first, so a slow network never leaves an empty screen. Back and Forward put the
+	// new page in at once (on a phone a swipe back has already moved the page) and let it settle.
+	async function go(u, { push, scroll = 0, back = false, pop = false }) {
 		const ticket = ++navigating;
+		clearTimeout(saving);
 		setMenu(false, false);
 		closeLightbox();
 		if (pcard?.open) pcard.close();
@@ -672,40 +995,47 @@
 		const doc = new DOMParser().parseFromString(html, 'text/html');
 		const next = { header: doc.querySelector('header.site-header'), main: doc.querySelector('main'), footer: doc.querySelector('footer.site-footer') };
 		if (!next.main || !next.header) { location.href = u.href; return; }
+		const old = $('main');
+		if (!pop && !reduced && old) {
+			old.classList.add('is-leaving');
+			await wait(110);
+			if (ticket !== navigating) { old.classList.remove('is-leaving'); return; }
+		}
 		if (push) {
-			history.replaceState({ ...(history.state ?? {}), scroll: scrollY }, '');
-			history.pushState({ scroll: 0 }, '', u.href);
+			history.replaceState({ ...(history.state ?? {}), scroll: scrollY, at: depth }, '');
+			history.pushState({ scroll: 0, at: ++depth }, '', u.href);
 		}
-		const swap = () => {
-			unmount();
-			document.title = doc.title;
-			root.dataset.page = doc.documentElement.dataset.page ?? '';
-			const d = doc.querySelector('meta[name="description"]'), m = $('meta[name="description"]');
-			if (d && m) m.setAttribute('content', d.getAttribute('content'));
-			const icon = doc.querySelector('link[rel="icon"]'), here = $('link[rel="icon"]');
-			if (icon && here) here.href = new URL(icon.getAttribute('href'), u).href;
-			$('header.site-header')?.replaceWith(document.adoptNode(next.header));
-			$('main')?.replaceWith(document.adoptNode(next.main));
-			for (const v of $$('video, audio', next.main)) v.load();   // media parsed off-screen failed to load; try again here
-			if (next.footer) $('footer.site-footer')?.replaceWith(document.adoptNode(next.footer));
-			shown = keyOf(u);
-			shownSearch = u.search;
-			mount();   // filters restore themselves first, so the page has its real length
-			const target = u.hash.length > 1 ? document.getElementById(decodeURIComponent(u.hash.slice(1))) : null;
-			if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
-			else scrollTo({ top: scroll, behavior: 'instant' });
-			settle();
-			lastY = scrollY;
-			onScrollFrame();
-		};
-		if (document.startViewTransition && !reduced) {
-			await document.startViewTransition(swap).updateCallbackDone.catch(() => {});
-		} else {
-			if (!reduced) { root.classList.add('is-leaving'); await wait(150); }
-			swap();
-			root.classList.remove('is-leaving');
-			if (!reduced) { root.classList.add('is-arriving'); setTimeout(() => root.classList.remove('is-arriving'), 450); }
-		}
+		swapping = true;
+		unmount();
+		document.title = doc.title;
+		root.dataset.page = doc.documentElement.dataset.page ?? '';
+		const d = doc.querySelector('meta[name="description"]'), m = $('meta[name="description"]');
+		if (d && m) m.setAttribute('content', d.getAttribute('content'));
+		const icon = doc.querySelector('link[rel="icon"]'), here = $('link[rel="icon"]');
+		if (icon && here) here.href = new URL(icon.getAttribute('href'), u).href;
+		syncHeader(next.header);
+		next.main.classList.add('is-swapped');   // its own entrance animations are for a first visit only
+		old?.replaceWith(document.adoptNode(next.main));
+		for (const v of $$('video, audio', next.main)) v.load();   // media parsed off-screen failed to load; try again here
+		if (next.footer) $('footer.site-footer')?.replaceWith(document.adoptNode(next.footer));
+		shown = keyOf(u);
+		shownSearch = u.search;
+		mount('layout');   // the filters restore themselves first, so the page has its real length
+		const target = u.hash.length > 1 ? document.getElementById(decodeURIComponent(u.hash.slice(1))) : null;
+		root.style.scrollBehavior = 'auto';   // no smooth scrolling here, also where 'instant' is not known
+		void getComputedStyle(root).scrollBehavior;
+		if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+		else scrollTo({ top: scroll, behavior: 'instant' });
+		root.style.scrollBehavior = '';
+		$('[data-header]')?.classList.toggle('is-scrolled', scrollY > 8);
+		lastY = scrollY;
+		travel = 0;
+		// photos on the first screen load at once rather than when the browser gets round to them
+		for (const im of $$('img[loading="lazy"]', next.main)) { const r = im.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) im.loading = 'eager'; }
+		mount('scroll');   // what depends on the scroll position starts from the right place
+		settle();
+		swapping = false;
+		if (!reduced) arrive(next.main, !pop ? 'is-arriving' : back ? 'is-back' : 'is-forward');
 		if (!u.hash) ($('main h1') ?? $('main'))?.focus({ preventScroll: true });
 	}
 	if (window.fetch && window.DOMParser && history.pushState) {
@@ -718,6 +1048,8 @@
 			if (!isPage(u)) return;
 			if (keyOf(u) === keyOf(new URL(location.href)) && u.hash) return;   // a jump within this page
 			e.preventDefault();
+			// a link to the page already shown just goes back to its top
+			if (keyOf(u) === shown && u.search === shownSearch) { scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); return; }
 			go(u, { push: true });
 		});
 		addEventListener('popstate', (e) => {
@@ -729,7 +1061,9 @@
 				scrollTo({ top: y, behavior: 'instant' });
 				return;
 			}
-			go(u, { push: false, scroll: e.state?.scroll ?? 0 });
+			const at = e.state?.at ?? 0, back = at < depth;
+			depth = at;
+			go(u, { push: false, scroll: e.state?.scroll ?? 0, back, pop: true });
 		});
 		// fetch a page as soon as the pointer or the keyboard rests on its link
 		let hoverTimer = 0;
@@ -739,16 +1073,18 @@
 			const u = new URL(a.href, location.href);
 			if (!isPage(u) || keyOf(u) === keyOf(new URL(location.href))) return;
 			clearTimeout(hoverTimer);
-			hoverTimer = setTimeout(() => get(u).catch(() => {}), e.type === 'focusin' ? 0 : 60);
+			// a finger that starts scrolling over a link does not fetch its page
+			hoverTimer = setTimeout(() => get(u).catch(() => {}), e.type === 'focusin' ? 0 : e.pointerType === 'mouse' ? 60 : 140);
 		};
 		document.addEventListener('pointerover', warm, { passive: true });
 		document.addEventListener('focusin', warm);
-		document.addEventListener('touchstart', warm, { passive: true });
+		document.addEventListener('touchmove', () => clearTimeout(hoverTimer), { passive: true });
 	}
 
 	const icon = $('link[rel="icon"]');
 	if (icon) icon.href = icon.href;   // make it absolute before any page change
 	mount();
+	pageField();
 	// a reload or a return to this page goes back to where the reader was
 	const nav = performance.getEntriesByType?.('navigation')[0]?.type;
 	if ((nav === 'reload' || nav === 'back_forward') && history.state?.scroll && !location.hash) {

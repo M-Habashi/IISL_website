@@ -21,9 +21,8 @@ const MANIFEST = join(ROOT, 'data', 'image-manifest.json');
 
 // Widths (CSS pixels x2 for sharp screens) each kind of photo is shown at.
 const ROLES = {
-  hero: { widths: [640, 1280, 1920], quality: 68 },
+  hero: { widths: [640, 960, 1440], quality: 68 },   // the hero frame is at most 720 px wide
   poster: { widths: [640, 1100], quality: 80 },
-  area: { widths: [480, 960, 1440], quality: 72 },
   news: { widths: [480, 960, 1600], quality: 70 },
   facility: { widths: [480, 960], quality: 72 },
   person: { widths: [240, 480], quality: 74 },
@@ -47,7 +46,6 @@ function collect() {
   for (const n of json('news.json')) for (const i of n.images ?? []) add(i.src, 'news');
   // photos whose camera orientation tag is wrong (facilities.json ignoreOrientation), wherever they are used
   const rawOnes = new Set(json('facilities.json').flatMap((g) => g.items.filter((i) => i.ignoreOrientation).map((i) => i.image)));
-  for (const p of json('projects.json')) add(p.image, 'area', 0, rawOnes.has(p.image));
   for (const g of json('facilities.json')) {
     if (g.tile) add(g.tile, 'facility', 0, rawOnes.has(g.tile));
     for (const i of g.items) { add(i.image, 'facility', 0, Boolean(i.ignoreOrientation), i.trimSides ?? 0); add(i.poster, 'poster'); }
@@ -69,6 +67,14 @@ async function blackToTransparent(image) {
   return sharp(px, { raw: { width: info.width, height: info.height, channels: 4 } });
 }
 
+// A preview for while the photo loads: the photo at 20 px wide (about half a kilobyte, kept in the
+// manifest as a data URL) and its average colour. The site draws it large, which softens it.
+async function preview(file) {
+  const small = await sharp(file).resize({ width: 20 }).webp({ quality: 45 }).toBuffer();
+  const { data } = await sharp(file).resize(1, 1, { fit: 'fill' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  return { ph: `data:image/webp;base64,${small.toString('base64')}`, color: '#' + [...data.subarray(0, 3)].map((v) => v.toString(16).padStart(2, '0')).join('') };
+}
+
 async function run() {
   const wanted = collect();
   const old = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
@@ -83,7 +89,9 @@ async function run() {
     bytesIn += data.length;
     const hash = createHash('sha1').update(data).update(role + (ROLES[role].cutBlack ? ':cut' : '') + (trim ? `:trim${trim}` : '') + (raw ? ':raw' : '') + (sides ? `:sides${sides}` : '')).digest('hex').slice(0, 8);
     const prev = old[src];
-    if (prev && prev.hash === hash && prev.variants.every(([, f]) => existsSync(join(ROOT, f)))) {
+    const sizesNow = (w) => [...new Set(ROLES[role].widths.map((x) => Math.min(x, w)))].join(',');
+    if (prev && prev.hash === hash && prev.variants.every(([, f]) => existsSync(join(ROOT, f))) && prev.variants.map(([v]) => v).join(',') === sizesNow(prev.w)) {
+      if (!prev.ph && !ROLES[role].cutBlack) Object.assign(prev, await preview(join(ROOT, prev.variants[0][1])));
       manifest[src] = prev; prev.variants.forEach(([, f]) => keep.add(f)); skipped++;
       bytesOut += statSync(join(ROOT, prev.variants.at(-1)[1])).size;
       continue;
@@ -113,7 +121,7 @@ async function run() {
       variants.push([tw, rel]); keep.add(rel);
     }
     bytesOut += statSync(join(ROOT, variants.at(-1)[1])).size;
-    manifest[src] = { hash, role, w, h, variants };
+    manifest[src] = { hash, role, w, h, variants, ...(cutBlack ? {} : await preview(join(ROOT, variants[0][1]))) };
     made++;
   }
 

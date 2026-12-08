@@ -9,7 +9,9 @@
     429,
     "assets/opt/facility/2storyexp-0a0955b2-429.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAADQBQCdASoUACAAPt1gqU4opaOiMBgIARAbiWMACBAuf8qE6oVaHrscVgCKgJu+NOs2b3Sd+OAAAPkTKw7IthJNryG1vsglwYXyPIgYUHtVm7u57M0+iFe9XGjXr/7tj9+iSOQACtIraNImpUD/jo66glhd7yQcwNqvBJi6M0+96wFjDGZ8UlnFnqzb0oN6Lqv8FGc/GVQafPRO0Zwu1eyttGlVGK2CXbpFhyB4Hoh0HoWnqTx6WBcgiw+iSFXXeM3GEMbfQII6EvI1kY9hB2wos59VCndOc5n4zmB6LDCdKvzHCM2hiF3B6kgjfaVcG1ZODEQ1AAA=",
+  "color": "#5d4f3e"
  },
  "assets/images/facility/Bridge-BC.jpg": {
   "hash": "3ceaeaeb",
@@ -25,7 +27,9 @@
     960,
     "assets/opt/facility/bridge-bc-3ceaeaeb-960.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoUAAsAPt1cpkyopSOiMAgBEBuJZwAu/8BPvhyFfzhWOk+GAsAA/rqEsXH4rb6pyxcRUxRlZELw+4FBEfb3deQGpxMKSomjunYBogNIA0rdwvznHFhc5T2KGZb5Sp1cCoRFhxAIwVmnj6TaAbVwjeAqBOPE+/wkAAA=",
+  "color": "#6d6666"
  },
  "assets/images/facility/bridge.jpg": {
   "hash": "a96b7e39",
@@ -37,7 +41,9 @@
     386,
     "assets/opt/facility/bridge-a96b7e39-386.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBACdASoUABkAPt1kqU+opaOiKAqpEBuJZQCnFAyDw1GUw3Ly4kJjSMulKTWcuQAA/ujwCCtcXOQWnsAezSD0COgS3x502Lq5wjG/hw+StmXihuZZLI2jrK7GTVV+pXNV4qrbjVyduULmwZ2E7EEiPCVbpzoq3ShTqR+cx5f/kFkzrHzihkv/uitNePbgULY97bZvM8oN/d9c2TMAGoeXbuC92UEMh925Aid6OnZuYEHE1BkvdAAA",
+  "color": "#686962"
  },
  "assets/images/facility/HWY-Truss.jpg": {
   "hash": "95e0b707",
@@ -53,7 +59,9 @@
     960,
     "assets/opt/facility/hwy-truss-95e0b707-960.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJZwAAW6/Nl00Pz2AA/phfXQ6PtJwNGjZwz1ei3AsXG9/OP09sZskE39L2GS7+A3dCc04iLsV3T9SuApbmV8IxXOweRS8OAAA=",
+  "color": "#878781"
  },
  "assets/images/facility/Krypton.jpg": {
   "hash": "14afe49d",
@@ -69,7 +77,9 @@
     960,
     "assets/opt/facility/krypton-14afe49d-960.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBACdASoUAA8APt1apkyopSOiMAgBEBuJQBWGUAS4QwCr6U3H8aSobusH8AD91dzUY7IhjlXrcWiYK242eLfIiSc0cuTLlHkPjLcBGGGq2MsgPpMlPcc5sbvN+Xg8gpHku3HKC7annJbrptNmLy9u8icRbApdfGvMj2vWu0m9SdpwfKXh5OKIXlzpRrnHuhjjKiGjB4YIkM1K5sSwAA==",
+  "color": "#83756a"
  },
  "assets/images/facility/ShakeTable-Tele.jpg": {
   "hash": "a5624a21",
@@ -85,7 +95,9 @@
     960,
     "assets/opt/facility/shaketable-tele-a5624a21-960.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASoUAAsAPt1apkyopSOiMAgBEBuJYwCdMoADVGxRL/P71JzZtAQAAP7d9RCEkWbW7EA63KjxOdQ0U1bUfxhhblKdL845JGIAWKTM/xt8bCb+5K+mzbBbS798Wp67w8p2iB+0AAAA",
+  "color": "#625548"
  },
  "assets/images/facility/ShakeTable-Wincon.jpg": {
   "hash": "9ebe9c66",
@@ -101,7 +113,9 @@
     960,
     "assets/opt/facility/shaketable-wincon-9ebe9c66-960.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABQBgCdASoUACMAPt1aqE+opKOiKrgMARAbiUAXZmvuZyIVUKtMAVVg4zpwHqYCw8mG63Pte/h5vTzEAAD+7Q8y17YVssKR53WFYCns8orUyru2n7Y8HssVHcfsRSLmyJy4MnVbsdqjjEnv/tT9+19XblW5SbqGxZaRJJniz0dkdCLxeJklYw1UdPimdeP22u9ONx0KspTv1Cg8DwpxrfEKOniwZu4K/vI+vb1we4nRtOHsETuoNHk7Evx0x/B+22TBU3A4iSjAZoYAAAA=",
+  "color": "#8f6942"
  },
  "assets/images/facility/ShakeTable-XPc.jpg": {
   "hash": "2018198d",
@@ -117,7 +131,9 @@
     960,
     "assets/opt/facility/shaketable-xpc-2018198d-960.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJYwCdABM/SjDwJCMvcV/AAP7xGTtuYLEsAw3ofx/dbhcsLhRV5upTuJbanUoOfxfB9U8WCoZDyQzx20EuWFafqonROlrTeR9Sq9oT7nbB/hTdRBuSBjPmxAfXrY+6f5d/5LGuf6Mg3DVAAAA=",
+  "color": "#62584a"
  },
  "assets/images/facility/shaketable.jpg": {
   "hash": "558df5af",
@@ -129,7 +145,9 @@
     403,
     "assets/opt/facility/shaketable-558df5af-403.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAADQBQCdASoUAB4APt1eqU6opKOiMBgIARAbiWMAuzOPRgHu+Yn5FliAGwqvZ7OOBjEpyB+5VjwAAP4d7ijnN9ouACeBK0rY7cLFMqLYAhM2BVa8kobpuarJ2pjplz8xjW01llwscVvqisU+Fw0dayIwdIiMQWiQdBCufq1wgUxWOXpNp2ThM8uVwD6+A9Zv/td+Jx7WZQ+VVT9K3dKdOqgC8GPi78K8CsAsiTM9ek81f8k8/Lz1BocBbQ+7ZnVNw+mh9R9y8JTB9k3zkm1btqqvK9VDjERwv7ORAselE0Am2jHBo5B5vIGa0ImbCtQAAAA=",
+  "color": "#625540"
  },
  "assets/images/homepage/CIRST.png": {
   "hash": "0c9884c9",
@@ -145,7 +163,9 @@
     1023,
     "assets/opt/homepage/cirst-0c9884c9-1023.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoUAA8APt1apkyopSOiMAgBEBuJYwCo9Yww36qQc6NpawGZgKpAAP6RnURbosfQZ5uH1tqrCyOTc7bYSzlKx5TjFkNPxD5+LPbm0rohzithcm6MEzecmlOnbST1ds6JHnQvFbjUR6g/YpotqbfZlaBiQgviUfob3B9ae9vIc3hyIVREYISm2JMpkDQTwoOAAAA=",
+  "color": "#a8a38c"
  },
  "assets/images/homepage/Colloquim.jpg": {
   "hash": "ff74d956",
@@ -158,10 +178,16 @@
     "assets/opt/homepage/colloquim-ff74d956-640.webp"
    ],
    [
+    960,
+    "assets/opt/homepage/colloquim-ff74d956-960.webp"
+   ],
+   [
     1280,
     "assets/opt/homepage/colloquim-ff74d956-1280.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoUAAsAPt1cpkyopSOiMAgBEBuJZQAAXGTvt+3s0caW4pjzAAD+5GCq7mdjGuaK059rlwAsKI8i2xSGhliKGEUeKBBsm0Ya50SplNQYYpIuYDzYPUJg+Ba71/8POsrt/iPVZaXtPhjFwEm8AAA=",
+  "color": "#7a726f"
  },
  "assets/images/homepage/EMI 2022_resize.jpg": {
   "hash": "7c759fda",
@@ -177,7 +203,9 @@
     940,
     "assets/opt/homepage/emi-2022-resize-7c759fda-940.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoUAA4APt1apkyopSOiMAgBEBuJQBWABFFRkUZdEtpYYUMUAP64EokwB4pg0/E1gT8DBeGHH+VLhpVsrbqe4dBdkSsP4JVN39UDtfsoHUrlksd2Nd6AtEQw7AWhV2LvmaKewNQ1TkNCr1g/doAAAA==",
+  "color": "#887a6c"
  },
  "assets/images/homepage/Farewell Party for Alana and Ingrid.jpg": {
   "hash": "6ecf2ad7",
@@ -190,10 +218,16 @@
     "assets/opt/homepage/farewell-party-for-alana-and-ingrid-6ecf2ad7-640.webp"
    ],
    [
+    960,
+    "assets/opt/homepage/farewell-party-for-alana-and-ingrid-6ecf2ad7-960.webp"
+   ],
+   [
     980,
     "assets/opt/homepage/farewell-party-for-alana-and-ingrid-6ecf2ad7-980.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoUAA4APt1apkyopSOiMAgBEBuJYgC1CMgDHLIAro7Y1u2fAAD+5oeQjR/0wHUoEEBuCmdHwV8VexkGJZbhVHkL05JS3t/Vws8y0pRjfP/XT3OyAssYM0ztvnL/f7hfoH6QfgPu8t7syEHrLsYI/XfdwNc0GCFVAAA=",
+  "color": "#68775e"
  },
  "assets/images/homepage/GabyGrad1.png": {
   "hash": "62acc0c7",
@@ -206,14 +240,16 @@
     "assets/opt/homepage/gabygrad1-62acc0c7-640.webp"
    ],
    [
-    1280,
-    "assets/opt/homepage/gabygrad1-62acc0c7-1280.webp"
+    960,
+    "assets/opt/homepage/gabygrad1-62acc0c7-960.webp"
    ],
    [
-    1497,
-    "assets/opt/homepage/gabygrad1-62acc0c7-1497.webp"
+    1440,
+    "assets/opt/homepage/gabygrad1-62acc0c7-1440.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoUAA4APt1apkyopSOiMAgBEBuJbACsAYvM5AKztJpKGTSn192pgAD+tnmtava+IJX2qac4/2mI65fMvQdmBOR92GFeAVAyxq88YS9a7Dn5a7Res4hYglerM8+BgYTFyUc6/3SxadJM7ZpYYoHuxX1W/4iT0FLZbhSsw8INO5OJXZFANJfD2s7fwIdPkKsLHmZWqRGa5ZiK/yShPKRecI5CXJsRFaS3wAA=",
+  "color": "#877265"
  },
  "assets/images/homepage/Happy_Hollow_2021_Summer.jpg": {
   "hash": "2422d765",
@@ -226,10 +262,16 @@
     "assets/opt/homepage/happy-hollow-2021-summer-2422d765-640.webp"
    ],
    [
+    960,
+    "assets/opt/homepage/happy-hollow-2021-summer-2422d765-960.webp"
+   ],
+   [
     1190,
     "assets/opt/homepage/happy-hollow-2021-summer-2422d765-1190.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwAwCdASoUAAwAPt1apkyopSOiMAgBEBuJaAAAYcn7dkDHj0rPAADeHr+WwIfXNRRjjihL/Wz5PUUay+EVvJ9rtQpBd/kMfJ/Woa8C4+unbol7ACbLilf++nmSv9FrKLrijwOk4QwPr1hVsumoOfpHlgEDa5j8BB02d7uFlAA=",
+  "color": "#6d7a47"
  },
  "assets/images/homepage/ID_Truss.jpg": {
   "hash": "3802e112",
@@ -242,14 +284,16 @@
     "assets/opt/homepage/id-truss-3802e112-640.webp"
    ],
    [
-    1280,
-    "assets/opt/homepage/id-truss-3802e112-1280.webp"
+    960,
+    "assets/opt/homepage/id-truss-3802e112-960.webp"
    ],
    [
-    1605,
-    "assets/opt/homepage/id-truss-3802e112-1605.webp"
+    1440,
+    "assets/opt/homepage/id-truss-3802e112-1440.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBACdASoUAA0APt1cpkyopSOiMAgBEBuJZwDCgBnlWyzhn0ONie3NJEAA/bZToT+VJdQX/f+09sBMmdHygUmMOnoN48kxbJkNL7e0LPF1hYq1P26j52heuPBRXo4VIfrnFOnNAAA=",
+  "color": "#7e7572"
  },
  "assets/images/homepage/IISL_Team_in_2023.jpg": {
   "hash": "31cd63d3",
@@ -262,14 +306,16 @@
     "assets/opt/homepage/iisl-team-in-2023-31cd63d3-640.webp"
    ],
    [
-    1280,
-    "assets/opt/homepage/iisl-team-in-2023-31cd63d3-1280.webp"
+    960,
+    "assets/opt/homepage/iisl-team-in-2023-31cd63d3-960.webp"
    ],
    [
-    1920,
-    "assets/opt/homepage/iisl-team-in-2023-31cd63d3-1920.webp"
+    1440,
+    "assets/opt/homepage/iisl-team-in-2023-31cd63d3-1440.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoUAA4APt1apkyopSOiMAgBEBuJZgC/OCHiFToJrmBeQkqAAP6Rdru8WwdUoksfIn0zNjt7end5W7WftX5OUuEy4LiSVzaR+glTqyaexqc0EJ3YbmJgi1Hzkc3yPrmtC8xYMDL4x7gFm7mdBLdFy2JBs2FQAA==",
+  "color": "#838e78"
  },
  "assets/images/homepage/IISL_Team.jpg": {
   "hash": "a256b6f3",
@@ -282,14 +328,16 @@
     "assets/opt/homepage/iisl-team-a256b6f3-640.webp"
    ],
    [
-    1280,
-    "assets/opt/homepage/iisl-team-a256b6f3-1280.webp"
+    960,
+    "assets/opt/homepage/iisl-team-a256b6f3-960.webp"
    ],
    [
-    1650,
-    "assets/opt/homepage/iisl-team-a256b6f3-1650.webp"
+    1440,
+    "assets/opt/homepage/iisl-team-a256b6f3-1440.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBACdASoUAAwAPt1apkyopSOiMAgBEBuJagCxG1Fx/AUD0YqOhuzHVldOIAD40peu8oqA8Udu8C62ZdN2icAbLIrS1EEz1OC0GQGBeJ5HnSwnhVUgF9YRLviuJeV4RMtOBLfiwV0/Gd0Clzx1QKt2CRvNgJIsMdiYHNFddBAszgNwXCAAAA==",
+  "color": "#9e8662"
  },
  "assets/images/homepage/MSSC_2025_Purdue.jpg": {
   "hash": "ad5e41c4",
@@ -302,14 +350,16 @@
     "assets/opt/homepage/mssc-2025-purdue-ad5e41c4-640.webp"
    ],
    [
-    1280,
-    "assets/opt/homepage/mssc-2025-purdue-ad5e41c4-1280.webp"
+    960,
+    "assets/opt/homepage/mssc-2025-purdue-ad5e41c4-960.webp"
    ],
    [
-    1623,
-    "assets/opt/homepage/mssc-2025-purdue-ad5e41c4-1623.webp"
+    1440,
+    "assets/opt/homepage/mssc-2025-purdue-ad5e41c4-1440.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoUAAsAPt1apkyopSOiMAgBEBuJYwCdAYvM5FHBqrF3C8pFEAAAAPyyop1boP15+1zyrf5zCLr07m7q5pz8Z/gtgxuqu6yy0d6MG5B5zHeFJpIfNvtDPodVWuvxg4sn1AfkhpOJGk65AAAA",
+  "color": "#9d948c"
  },
  "assets/images/News/12032024.jpg": {
   "hash": "4f2b9070",
@@ -329,7 +379,9 @@
     1600,
     "assets/opt/News/12032024-4f2b9070-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwAwCdASoUAA8APt1apkyopSOiMAgBEBuJQBOgArf1KLDSmplwEAD9dQz5G2tVjEackFYQ0gg19bgF3b7yzKIVqZ3kVxr9UD/q80A/8JfyfnBSHu3yPWxc6pY4h34v6pfIMJhiipvaMWdBbXaD/t1CB8h4cxWDpNtHt9esP+kB+Se+n+XYJHu0XRxFeAAA",
+  "color": "#69635c"
  },
  "assets/images/News/2023_CEGSAC_Research_Symposium/Herta_CEGSAC_2023.jpg": {
   "hash": "17ae2ee3",
@@ -349,7 +401,9 @@
     1600,
     "assets/opt/News/2023_CEGSAC_Research_Symposium/herta-cegsac-2023-17ae2ee3-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoUAA8APt1cpkyopSOiMAgBEBuJQBWAO4FwWMbaZlMfg3bKcMaAAP4mR6t+enDHiY8K3qd9rRkNFQppJ5BSi4A0qNaPOoiG/7QpE+I6sv37tdwGDR5bn/tEEv9pgsDmJYCvU0ZYGow3QqzeWRoQWioV+H9YLuoUhUVMaD5f+ECl8ILRxjG0rHvAn3vN33yMza0AAA==",
+  "color": "#847c78"
  },
  "assets/images/News/2MSSC/Bowling.jpg": {
   "hash": "20b26fed",
@@ -369,7 +423,9 @@
     1600,
     "assets/opt/News/2MSSC/bowling-20b26fed-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoUAA8APt1apkyopSOiMAgBEBuJYwC+SCKNbaORAkxu9hK4GAAA/tzyKn71NaYz8BZ3qfHQ+xyH7zfBSAjvEjRCcsFAEnAVcbqyiL/ff+ytiHQ+EG5nUuwusJJJrqWW6wKgDl0zr9TlOWwnM98cZRdwGZzarAlDBEC8pqOwAAA=",
+  "color": "#625a54"
  },
  "assets/images/News/2MSSC/Dinner.jpg": {
   "hash": "c92e4870",
@@ -389,7 +445,9 @@
     1600,
     "assets/opt/News/2MSSC/dinner-c92e4870-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoUAA8APt1apkyopSOiMAgBEBuJYwC7BagR+oxe89EaK+46xLPdgAD+5EHVojsNif4HhPOERuC8y1y5A0uH8of8RI3QwACSbj4r+K0zlhXhfn0bgeITuf5QgdHD5+3uLtIUvsNrPm8mw7EuvjV+ooVszSy9MTc7fWWQGI8wX+r9mo3VmACuid06UAA=",
+  "color": "#433839"
  },
  "assets/images/News/2MSSC/First Place.jpg": {
   "hash": "004a617a",
@@ -409,7 +467,9 @@
     1600,
     "assets/opt/News/2MSSC/first-place-004a617a-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoUAA8APt1apkyopSOiMAgBEBuJYwAAPp1BxEssEkVQJIIAAP7SXpKZEWQJs+XyGqPuUQqfdkFC4gn/KgbQbcAYYwjhtKALBDkXFLNuHv/4faNw8FPk4EsKccTCVlJCCKauo1zP92+KMoXdNoqcuhMpmbvYvQQEAAA=",
+  "color": "#433e40"
  },
  "assets/images/News/2MSSC/Honorable Mentions.jpg": {
   "hash": "8c4942b6",
@@ -429,7 +489,9 @@
     1600,
     "assets/opt/News/2MSSC/honorable-mentions-8c4942b6-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoUAA8APt1cpkyopSOiMAgBEBuJaAC/V8ADM/B+n2OVxZfpSqAA/u+KY50ButQTC0Ptk7TY2GgtSJt9etdkOePY7VyWlZiCBtiPiMEK2H3/TdRNWG/a4pMPD5ufccHmIzEMcFPvpwgkdw6ZMuKmC/hwGlzUDZtbzSaIlO0AAAA=",
+  "color": "#27263d"
  },
  "assets/images/News/2MSSC/Third Place.jpg": {
   "hash": "ad301bd4",
@@ -449,7 +511,9 @@
     1600,
     "assets/opt/News/2MSSC/third-place-ad301bd4-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoUAA8APt1cpkyopSOiMAgBEBuJQBifDjE/wD0Q0n+VW4npAAD+0fNSBoHASPfPWx1EOwPJxVYc24ywLzheNSHuEOfnzbAVxC0CoLI1ZP9PvmJF+pCO6kPFQcnSOWslW+av69g2yxnFmezgsc99MuyM1F5BZQ2iTNfKe1zGlOG5pSdElQAAAA==",
+  "color": "#4d4945"
  },
  "assets/images/News/2MSSC/Whole Group.jpg": {
   "hash": "2c4c40be",
@@ -469,7 +533,9 @@
     1600,
     "assets/opt/News/2MSSC/whole-group-2c4c40be-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQAwCdASoUAA8APt1apkyopSOiMAgBEBuJZQAAJvmyTKHf2ATAAP7ygzF8Lu96X3Smksag/DxWSRjAg/WWOUu/UYA5TTC+/ZFr8zqzYtQeofBxmc2RzW9tIvwONP3YP1e+jttH/aXAaJ+Hv92Ic9ypcwQKvIpr4CfQPkNi8mdJMayXUAA=",
+  "color": "#807c77"
  },
  "assets/images/News/3MSSTC/2nd place.jpg": {
   "hash": "483e349c",
@@ -489,7 +555,9 @@
     1600,
     "assets/opt/News/3MSSTC/2nd-place-483e349c-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoUAA8APt1apkyopSOiMAgBEBuJQBOmUBbADZaGotNXbpZ3RrWL3qzgAP7V5Ymsrksj8oeNGx/2eFYw9S1Ny7SOQUC8VPXgUSVSBgUlzwX7Me1KoOdjEBCgq3t/VK/ludidUsQdQjy/jTbqRmZPlmmGROyS1VmHpJHiwsKPtAzbtXCKvqPrmKK5gjm/tmmRlIXnfgN2UPYAAA==",
+  "color": "#9b8c78"
  },
  "assets/images/News/3MSSTC/IISL and SSTL members in at UIUC.jpg": {
   "hash": "5414c379",
@@ -509,7 +577,9 @@
     1600,
     "assets/opt/News/3MSSTC/iisl-and-sstl-members-in-at-uiuc-5414c379-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAQBQCdASoUABUAPt1mq1CopSOiqAgBEBuJQBj8u4FwHFEw1wSBUUw1229NChGHOqHAAP6hck4klOaBWBSM8g17LnSYxk8c9fy6TK4+/xMC6g3fZFrOGU9QURgLeUMqCSiZJckLidmLWYjSoWLkKc6Su+gboTvQBSPvV1LI5LOAF0nkkZGfqZTecJq5w5Y0jYoCDsAMzkXL68v6EVOHMJiWqCYLuts4nFcYBtZmC02dFWvP8Ar+DEZfAxeYuYpPcuj+nB+6V4znj46BRkAAAA==",
+  "color": "#665b58"
  },
  "assets/images/News/3MSSTC/Kennekuk County Park Tour.jpeg": {
   "hash": "d2015cf3",
@@ -529,7 +599,9 @@
     1600,
     "assets/opt/News/3MSSTC/kennekuk-county-park-tour-d2015cf3-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoUAA8APt1apkyopSOiMAgBEBuJYgCdMoAlrA/WJTJt46W+gnAA+NJmmYSfdQyrxNyz3+1pcqeE/ZxlIHMhwSHI16Qz2DrD5UiShZyKFwkrtZHRiYckQmUx2J+KDN6Z77OlZ/TenSGNClXmxru4+s7yanHttdFpewaTa2bF0OYkQrs+k0V3bov6fXDsO0AA",
+  "color": "#745f54"
  },
  "assets/images/News/3MSSTC/Oktoberfest.jpeg": {
   "hash": "255c2936",
@@ -549,7 +621,9 @@
     1600,
     "assets/opt/News/3MSSTC/oktoberfest-255c2936-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoUAA8APt1apkyopSOiMAgBEBuJQBdgA9LJm++Z8TccYbIBcAD+va6sWqBlYhw2SzLcSTnYexJM4kQIjuIfIVEhS6HSd6Tynitfy6F1MTeBxPXwzA9EQNKtHuSzFIoWcpaOFAHD61h4Jk6g7j48Vo3P0WnEGX2D0NagAA==",
+  "color": "#4c4342"
  },
  "assets/images/News/3MSSTC/oktoberfest.jpg": {
   "hash": "3eb342ba",
@@ -569,7 +643,9 @@
     1600,
     "assets/opt/News/3MSSTC/oktoberfest-3eb342ba-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoUAA8APt1apkyopSOiMAgBEBuJYwCdAYxE4JEfXoEXF06gANzSmlchKJIdvAsYEp+uKpPueenq/vKKvnABMRXeKdRo31u+ch54QdnJtWojW743XpFMov24UOkCaxamx9oz1i5zbIGIiVqEy3SVvX21OHWudlf3PiLosQSX9pnWG198wkLzA0LNx+rQAA==",
+  "color": "#756d65"
  },
  "assets/images/News/3MSSTC/Presentation pechakucha.jpeg": {
   "hash": "ac07b6e9",
@@ -589,7 +665,9 @@
     1600,
     "assets/opt/News/3MSSTC/presentation-pechakucha-ac07b6e9-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoUAA8APt1apkyopSOiMAgBEBuJYgCdMoGv/gNZvsmn29SeQ5gAAPm8AK/SgvYvAtsackR3BeQlu6u6Cp19EUgLRSvXPoDEKVA73gW88v++plWNuw05Z8ex14qlfQBRao3LpKy+vprPihmWsZ7g36A8vx5gJGwtEHI2mvepMnoC08qNmTEDl4XDKC6Ne0EAAAA=",
+  "color": "#725843"
  },
  "assets/images/News/4MSSC/1stplace.JPG": {
   "hash": "e9b85031",
@@ -609,7 +687,9 @@
     1600,
     "assets/opt/News/4MSSC/1stplace-e9b85031-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBACdASoUAA8APt1apkyopSOiMAgBEBuJZACdMoGv/i19XJZce8lKEglnKjAA/ieI3qBKJ2CdARyueE+9N20932xBblTVe4pJjbRe+aRycz9UUqdeSiRak3iG49MsGvVwp9hjXMTuafwD/bicgkRAOLIcL0P3aVFSQ2UqWPp2CCKvWDmz6exa10scKYQddgynYtdaemT+mdxqmUVa85IAAAA=",
+  "color": "#584b56"
  },
  "assets/images/News/4MSSC/badminton.JPG": {
   "hash": "4b9abbd5",
@@ -629,7 +709,9 @@
     1600,
     "assets/opt/News/4MSSC/badminton-4b9abbd5-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoUAA8APt1apkyopSOiMAgBEBuJbACdLwAVhE5mZ+YLyKYNF3gA/OMIjdmiEKjga2R/hgFpyajFhLXwHtRXpQT+gGwTwMcOksXJvsxC3yVtJrqPkg2bpWmNdvfWQU/PTk8aaDGFctGT64xIFCquOLuZwlrp4MD2PGlz+/PsTIwogh34up/r5imGZYCxYxSJ17bHAOAA",
+  "color": "#92765b"
  },
  "assets/images/News/4MSSC/campustour.JPG": {
   "hash": "5987bf35",
@@ -649,7 +731,9 @@
     1600,
     "assets/opt/News/4MSSC/campustour-5987bf35-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoUAA8APt1apkyopSOiMAgBEBuJYwCdMoM20E46XqOOlWTZ+dQgAP6RfmJXdPhWE34qmlkJD8VZzzpJJdhj1Uz7l1luSZ84sxa4RJqCIsiszxEjGh3OqsSfREiHyBJ+hNX5vt4JIpZuFzA5yymUB7qVoVexDEL5n/mEAA==",
+  "color": "#9899a0"
  },
  "assets/images/News/4MSSC/entire.jpg": {
   "hash": "7fa96978",
@@ -669,7 +753,9 @@
     1600,
     "assets/opt/News/4MSSC/entire-7fa96978-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADQAwCdASoUAA8APt1cpkyopSOiMAgBEBuJZQAAM5JYLlYtX4oJedAA/uBslraLMTuT/ne0CJGyk2D0rsKkYRhRyteTAHPnALVTLHicOXu/DuOCVn8EKIOj2zcIO7ve1GYy4ceAixZVNArJV4EQwr67P8j5wNAKatWbq94VXib/5MymbuNhcFDgiSAAAA==",
+  "color": "#918a88"
  },
  "assets/images/News/4MSSC/exhibition.JPG": {
   "hash": "5d18e2bd",
@@ -685,7 +771,9 @@
     784,
     "assets/opt/News/4MSSC/exhibition-5d18e2bd-784.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBACdASoUABIAPt1mq1EopSOiqAgBEBuJZQC9WAbjRidtjZlFGzgDoDIOE+wAAPqUJ4Ueru/rYoWBtnfCQiVnO7H2HCBZpC7PTiqYkzrw32mWs5wXIpjSIA0XrfXrKIYkFXzsVcsgo0oGB+n099aUSTPkixxSVmTLjoPXBUuEk2I58EtM2qxPHJ9kyCudHhBf4GpZDvcSCvGGWl9VQRg8npQKyAAA",
+  "color": "#8b8882"
  },
  "assets/images/News/4MSSC/presentation.JPG": {
   "hash": "25fada70",
@@ -705,7 +793,9 @@
     1600,
     "assets/opt/News/4MSSC/presentation-25fada70-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoUAA8APt1apkyopSOiMAgBEBuJYwCdMoADaG+czNq4NGjsXpwRAAD9RDJ14Pd4021TKny7YvrwuzXUx8aR31I+zQNvwk2GHT61I7+Aa/JCZV4+q+6snOgRzXUS2/UZGzpYwIMH47CLE85pmhaSbFOjV03m7UXcN00DkrZXl5WFAJQUdDWotXx9QAA=",
+  "color": "#6f6357"
  },
  "assets/images/News/5MSSC/Board_Game.JPG": {
   "hash": "f9e59e8c",
@@ -725,7 +815,9 @@
     1600,
     "assets/opt/News/5MSSC/board-game-f9e59e8c-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoUAA0APt1apkyopSOiMAgBEBuJZACdMoAlsg6EtTHPHTWoa2ZAAP7cjVZG5nE02F6/m8+BGaJr7MyFs9jQ6DzO2z9BxD8DhQ+5ZrWraddCbiYBRJWqD2FaE+xHtoGBCy5xKjUDRMEznEsU5jaPui3XF82WHnWWDJ6Ri8EwAAA=",
+  "color": "#63493e"
  },
  "assets/images/News/5MSSC/First_Place.JPG": {
   "hash": "2ab32839",
@@ -745,7 +837,9 @@
     1600,
     "assets/opt/News/5MSSC/first-place-2ab32839-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoUAA0APt1cpkyopSOiMAgBEBuJQBOg1gFoRMZBoDB7QSDb4JCAAP6pz5c43r17jl8dfnvDWuA5EtlisLXJEr6qMNINmT2OGFxoZdgdrm6ZXIruwlvIzZiXL0tNPfZ9OnlEvBFn1UWEMdOF9RLomNSaze0TvwgrGSdmZ2Q1SMUl7VMeMcAAAA==",
+  "color": "#695e59"
  },
  "assets/images/News/5MSSC/Honorable_Mentioned.JPG": {
   "hash": "def1987e",
@@ -765,7 +859,9 @@
     1600,
     "assets/opt/News/5MSSC/honorable-mentioned-def1987e-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBACdASoUAA0APt1apkyopSOiMAgBEBuJZACdMoADTUku462ny3S1gAD6SzF3F/D496H2lsac6u8Tj1UwBS+tf4hjem/JZZWySdKiwr8+mv/pKMKpeTFJHHd4zdjKnkKa2lYJWGqnEMlCMsXuxNcO0SBuTm6tHZUZ6sso9J0XpbwobzG+leJkLiCKxZfsrRr4wAAA",
+  "color": "#715844"
  },
  "assets/images/News/5MSSC/IISL_and_SSTL.jpg": {
   "hash": "80b3be61",
@@ -785,7 +881,9 @@
     1600,
     "assets/opt/News/5MSSC/iisl-and-sstl-80b3be61-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJZgAAUqJOAaCezIgwAAD+hAIDSvodS0s7V1wfmuTd9SdsPC8Rw97SyjYGaBs6rbIn7SvsSbQkIvg9Af0iXARXU3fAQ5mKYYsRQLUhGsSmtT74l79NqlgkAghHioAA",
+  "color": "#697645"
  },
  "assets/images/News/5MSSC/Second_Place.JPG": {
   "hash": "38e1f171",
@@ -805,7 +903,9 @@
     1600,
     "assets/opt/News/5MSSC/second-place-38e1f171-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADwBACdASoUAA0APt1apkyopSOiMAgBEBuJZgCdMoR3Ff/i2ImcE+ACOgRAN1pKAAAA/ahM4QO1kql8iLkhKT7ML2tiOxCOspLRw0g58RpR/ZvZJJNxwzEiHekYfeQ80aQPXumuF2mGmxjf6vZy9wHKG4ErLBWi7JDYoPjX678Fd4hfX44tUahYIkXghxLL8QVFGN0qOKPk7MP/WgA=",
+  "color": "#755c49"
  },
  "assets/images/News/5MSSC/Singing.JPG": {
   "hash": "ba3f1799",
@@ -825,7 +925,9 @@
     1600,
     "assets/opt/News/5MSSC/singing-ba3f1799-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACQBACdASoUAA0APt1apkyopSOiMAgBEBuJZgCdMoR3EGZgUjKKXIEFbd0XaAAA/vV0JgV7tRaEV1NRRJGuJRi33rW0qWzg4/1IbXzgHMoALiusPIDazPFD6LnXteqwjQaEMfriVWV+hXwE3zy/HLy+9jXK20DeYpbrzNge8FuXcQSE57c2O0DMNh53/z+DjRTWhpcunQAoBYk9YssVQAAA",
+  "color": "#56452f"
  },
  "assets/images/News/5MSSC/Soccer.JPG": {
   "hash": "70eea450",
@@ -845,7 +947,9 @@
     1600,
     "assets/opt/News/5MSSC/soccer-70eea450-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoUAA0APt1cpkyopSOiMAgBEBuJZACdAA43VCjoO0awAP2yPCc8Wdzbq+DwaJK8GoRhVrIcrRV2C1awW0Q5vDhtn+k0O3l/8FWyH7V86vCwJNdPX9OAztbb9+6AAA==",
+  "color": "#898c5b"
  },
  "assets/images/News/5MSSC/Third_Place.JPG": {
   "hash": "e642b776",
@@ -865,7 +969,9 @@
     1600,
     "assets/opt/News/5MSSC/third-place-e642b776-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoUAA0APt1apkyopSOiMAgBEBuJZACdMoCGAB1NHmzw0UYD3J94AM4OTOha7goq+gqPhh8IJC7BwKjA1Ivh8/FOFJ///hs+ogRFVL2iDvlLopDB2M42XJBIWVJygq/pgUWDZmuvKk00G46OPqXQO71n/lhq9aG7XsDWyPPVkbdb/Ksn6gvSYCstApiNMoLJmDtE90AfQ9ENIAAA",
+  "color": "#715b49"
  },
  "assets/images/News/colloquim_2024_keynote.jpg": {
   "hash": "2fa639ba",
@@ -885,7 +991,9 @@
     1280,
     "assets/opt/News/colloquim-2024-keynote-2fa639ba-1280.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoUAA8APt1apkyopSOiMAgBEBuJZgCdIHACmvp/HJzn/o8AAMz1EVHKU0E/U7XqUlqC0oNfuTO02obOemIXxzp1LlJ62yQ1bm9jqNiFpzgl4cU9OVHN8qW5Lr9udKczKCGsVYC4+ljVJC6nLksKkS76EgtADqAA",
+  "color": "#7b7d73"
  },
  "assets/images/News/Daniel_Colombia.jpg": {
   "hash": "fbd6eacc",
@@ -901,7 +1009,9 @@
     768,
     "assets/opt/News/daniel-colombia-fbd6eacc-768.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAADwBQCdASoUABsAPt1kqE+opSOiKAqpEBuJagCdIL/gugv2ik0ve9n/7JJWflnJxk07wRsQ4y5qoAD+ZZDeVpqjGYMtEoEa8dnXLV+Pj3egNq6DMfMvgC0CBb/Cv8pMpJuqlGK29japAG6Ha5IWHjlbpi7GYMScyzHccR5S0F7m6ndcTO9KLCf5RElnLHkynQSR6jYXwgcNp01WEKI9417KziNFyEYWPKqmRK3wLjvJD+M2fcNo9WoDo6d3/3psAju/BmscEW8aJV+j390CzUWo8GgnKZet9YB2bQXr+Gb3YiKPPYAAAA==",
+  "color": "#716657"
  },
  "assets/images/News/EMI%202022/EMI%202022.jpg": {
   "hash": "7169640e",
@@ -921,7 +1031,9 @@
     1600,
     "assets/opt/News/EMI-202022/emi-202022-7169640e-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBACdASoUAA8APt1apkyopSOiMAgBEBuJYgCsLwABye/nmDHy0rDL6UWygAD+uBKFIM0ImJSpXRqVikFPpA6nEZm2UYzb0EDvhEkLwrzK1OtHVymee4R0d0SpVUYQ6D6AtESjGrMmIljORHul5Nb/F6E32Y1NA5FJtYAA",
+  "color": "#8b7b6a"
  },
  "assets/images/News/EMI%202022/Prof.%20Dyke%20EMI%20Award.jpg": {
   "hash": "951c3b84",
@@ -941,7 +1053,9 @@
     1600,
     "assets/opt/News/EMI-202022/prof-20dyke-20emi-20award-951c3b84-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAAAQBgCdASoUABsAPt1aqU8opKOiMBgIARAbiWwArDLVREfahTJ+7NVeZ6ZpeNogV+5LHE3WhlQPSIAA/u/XlFqe3LGejfx3GAcZVCiot4iPDIwjUGnv00sPD/3hqFSgaC6pY752+Hn3EgCmwEBO4/8Aun9Zr3Ffyi2vhKw9vDrJxpm/Bz01iR12bFFvdYTFPSXMb5M6GdJ1pqGFudB6SKLDnCIThkKy/Fv1MkfjJAToEPxaaGDChBIF0lR2Vg1Uq8Ud8KXdXvuYj9MvIYUYNDDOaAAbgjn3GgAAAA==",
+  "color": "#6f6669"
  },
  "assets/images/News/EMI2023/EMI2023.jpg": {
   "hash": "9c20928b",
@@ -957,7 +1071,9 @@
     768,
     "assets/opt/News/EMI2023/emi2023-9c20928b-768.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBQCdASoUABsAPt1ip04opaOiMBgIARAbiUAVhlxHQASaPhclq+DSgJXGWOLJn/NMQEInE8GAAP5rzpSsuIR5/YfRSws6EP127uWhOijj3u6zkFcbRrA2eZi30BqdZ/jij51PtmDrhc+1ap+4ddegR3+d6Mz2N+b3Ias3QXUzVG5wCG8i8vzWQZJfB4KIzimd4/3FLYPug66fNSX14PhxV4eYQiLxdfpT2DVcS2tys/uQwl6GPzGM+3Hwcf+dKpsgAAAA",
+  "color": "#8c8b85"
  },
  "assets/images/News/EMI2025/Edwin2025.jpeg": {
   "hash": "edcd3993",
@@ -977,7 +1093,9 @@
     1600,
     "assets/opt/News/EMI2025/edwin2025-edcd3993-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACQBACdASoUAA8APt1cpkyopSOiMAgBEBuJbACdMoMYHYAAPCSd1cvQJoHh2YAA9b6EEL+1RMDi1jH7YK9cyVm+P1sYWT7cWE2oPiNecoy1qCPrQkx/kKQq5yP6JJIIxyF5DfuRXfMRh2MFmyMtkY+/6O+Zf5sINzRTcD2TnHAYJiEuvVt0QAAA",
+  "color": "#767b77"
  },
  "assets/images/News/EMI2025/Lalit2025.jpeg": {
   "hash": "7424a978",
@@ -997,7 +1115,9 @@
     1600,
     "assets/opt/News/EMI2025/lalit2025-7424a978-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBACdASoUAA8APt1cpkyopSOiMAgBEBuJZgCdMoMYJn/AZN3HRn8S58TceAD4shFGFqc61whFYqzvCxZjMnHRSvzZ57I6+iyPBS5v2JGYdSzZnE4Lvc9gx5HLFcvuB82o43BC2009hp2AylQUf5GxoxrjFybJXQ5BjwOkKAA=",
+  "color": "#84887e"
  },
  "assets/images/News/EMI2025/manuel2025.jpeg": {
   "hash": "3989f4a0",
@@ -1017,7 +1137,9 @@
     1600,
     "assets/opt/News/EMI2025/manuel2025-3989f4a0-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQBACdASoUAA8APt1cpkyopSOiMAgBEBuJagCdMoMjpEBFgADwJwKzoW+Y1vlHAAD1tuk3UqsX8FFAMwso6SDx/cs7Dv+EV6/lSSC+51zGLMpe0bAsu0O6D5WaEQPNtgZPnU+NN++hW5R/z7UE5oapyVeapmzWp38vvTWPiu3AAA==",
+  "color": "#758381"
  },
  "assets/images/News/EMI2025/MohamedGomaa2025.jpeg": {
   "hash": "80d2867a",
@@ -1037,7 +1159,9 @@
     1600,
     "assets/opt/News/EMI2025/mohamedgomaa2025-80d2867a-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoUAA8APt1iqUyopiQiMAgBEBuJbACdMoMYAEKJsx9NG5k/AAAA+Juuwa3lrxN/rEAo3DD9+by+EVqw3Du4b2CE+1PUgN01UlTIjRR4i4NKOvaqoIkoWqLD7DDVNK00C6xKSRrsVEKuZyXeJgAAAA==",
+  "color": "#878a84"
  },
  "assets/images/News/Ghazi_Pres.jpeg": {
   "hash": "c1ac018d",
@@ -1057,7 +1181,9 @@
     1280,
     "assets/opt/News/ghazi-pres-c1ac018d-1280.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoUAA0APt1apkyopSOiMAgBEBuJQBTihD01VxyTy1tUpCAA9jnna2O8OSB61YYKD4AbHTMUTDqugZTCPwh439v4s8wfka1cIaauwXydQ6oAYa1cTs06aYfGzdMF8fIbPGPVL1fiiBgAAA==",
+  "color": "#5e4c4a"
  },
  "assets/images/News/Herta_EMI_award.jpeg": {
   "hash": "6b8e9eae",
@@ -1069,7 +1195,9 @@
     480,
     "assets/opt/News/herta-emi-award-6b8e9eae-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADwBACdASoUABsAPt1orFEopaQiqAgBEBuJYgCdMyGBICh5OuR08c7Fzdwtt8ZW6AAAzZOipXTxfLJhwoXtY5ZbGOXAosjGghtwBKafk/4ejVj8fhcn/3WIKSqZoJcSLXKtBgVGBHxVgEVrmHxL9/on4NkA7PyOMU4U3p7Uds9//Z5V0ket+nPuBInY0fBwTaqEgJdzPIaNfFMFntJlPwg2W6Zkm4KTF+t8SW2EjfVL5swg+7KOAvR6MDcQYDSMOtQAAA==",
+  "color": "#635563"
  },
  "assets/images/News/Herta_EMI.jpg": {
   "hash": "bc97f60e",
@@ -1089,7 +1217,9 @@
     1158,
     "assets/opt/News/herta-emi-bc97f60e-1158.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoUAA8APt1cpkyopSOiMAgBEBuJYgCdMoADYAClpuX8SOgCTgD9U8wZyDJpVB19neu2W8ZZPzLnGpDoi3RcfP6ZGWLYw/EmBw9Du2Nyh+XoCD8M1ELUqkbK0qeatjq0m+534Xy3Jg4BcMVxW+P8YlqXg8qOfGpQiy9UL4Gf2AAAAA==",
+  "color": "#6e7577"
  },
  "assets/images/News/Herta_Fellow.jpg": {
   "hash": "10f7821d",
@@ -1105,7 +1235,9 @@
     956,
     "assets/opt/News/herta-fellow-10f7821d-956.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoUAA8APt1apkyopSOiMAgBEBuJYgCdIMmJ/gO78uCXN9SeTaOdFgAAzjk226bI+Yimq+uTxJH+2/Tx8efdxmN7rMe/0xXEK+5CIgGHTJTjcX50Ei8Yl6rAg4YsBmIgpwDq4BY5FAJq7cVNTxu/SbsIP4XAd2zdwfnrsnseiHNoEvV//QZYAAAA",
+  "color": "#5d4e3c"
  },
  "assets/images/News/IWSHM/IWSHM2023_SJD.jpg": {
   "hash": "ac05ade4",
@@ -1125,7 +1257,9 @@
     1600,
     "assets/opt/News/IWSHM/iwshm2023-sjd-ac05ade4-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoUAA8APt1apkyopSOiMAgBEBuJYwCdGuAt/8Bi24Tjn9ucdAA+MOAA/tH8TPSaw8Y8YWbj5rocfpHREwQYsHFQ1XZavjc6eu1axZeLMf4jjqtHsXzh3VCVW7oOmgGZuC+naBluxi0FbTRyZ7dvCp7L3awbD/OsmZeN3uqOwqHMjZCueHJCAlAA",
+  "color": "#685b4d"
  },
  "assets/images/News/JTRP - FHWA Visit/Alana_Tour.jpg": {
   "hash": "23ab2412",
@@ -1141,7 +1275,9 @@
     640,
     "assets/opt/News/JTRP---FHWA-Visit/alana-tour-23ab2412-640.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoUAA0APt1apkyopSOiMAgBEBuJYwCdMoADT3DdA3wcI8I8AMl0F66MFQO2orok5AVNG4UVvf8UOGlGKIhvRYgXSQLpMpIrbgZuVRXLdHMPx8foxLt6qGKtV9SrP8m/7FsR/OUt+j9a5rM9yyA7j0u9oUZNWYwbdj+ZsivXvTvqsMY4AAA=",
+  "color": "#8a8377"
  },
  "assets/images/News/JTRP - FHWA Visit/Dr._Dyke_Tour.jpg": {
   "hash": "1b4fa3b1",
@@ -1157,7 +1293,9 @@
     537,
     "assets/opt/News/JTRP---FHWA-Visit/dr-dyke-tour-1b4fa3b1-537.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBACdASoUAA4APt1apkyopSOiMAgBEBuJYwAD5LHouu8z8UMu4cJj/OgA/tyXxlKdqe0rlrgnrtocGazdIqwVHRv8Bnplk+sRNOVqin8/2FqkZer22eFOo34PdD4eC26/ZVrmWIE1CXdjwqaNDl63Br6LQnHqImNC9QtRL2B5tPeJdAwuEBhpxShnFQe41B3rd4+MCgSRCKbNiDkXAAAA",
+  "color": "#6e685f"
  },
  "assets/images/News/manuel_EMI1.jpg": {
   "hash": "d4fbc3fb",
@@ -1177,7 +1315,9 @@
     1600,
     "assets/opt/News/manuel-emi1-d4fbc3fb-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADQBACdASoUAA8APt1cpkyopSOiMAgBEBuJQBdmUGQQaRO5ixid30OTO7xKOZ3/wAD+Hc7AwK95M0V7fvHEF1Grol4Jz0+vaQI2tWt6C25Pct2HRp3TIQXNKeZNq83ZrfuZXw/9LywKCxpcdYOHESMbMpWyWNUpv8+6bmJT97/svv8H33fKtBAcUejHT9iNKtet3vJK/Z+OXbtwQA8gdwaN5rAAAA==",
+  "color": "#6c6c6c"
  },
  "assets/images/News/manuel_EMI2.jpg": {
   "hash": "7e5e8c97",
@@ -1197,7 +1337,9 @@
     1600,
     "assets/opt/News/manuel-emi2-7e5e8c97-1600.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQBACdASoUAA8APt1apkyopSOiMAgBEBuJZgCdMoR8luzt/8B5P59L7iFL4B8HAAD33fnlfnrbb5L7nh7I+eZxCWg+4NXGsQfB8Jwb25Lfe9LVdJbsR+ACxqfuPXyTTN4sB67ZPBKsJf5VL/q27XV7EiYR5ruxgCTKYBpzy0zkqajLQAW+gx45VTr6Q5T+JUq3/HgA",
+  "color": "#938171"
  },
  "assets/images/News/oscar2024.jpg": {
   "hash": "3daf7fff",
@@ -1217,7 +1359,9 @@
     1280,
     "assets/opt/News/oscar2024-3daf7fff-1280.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoUAA8APt1apkyopSOiMAgBEBuJQBOmUGYwB6YWXw3Xxl/yFRHyEAD+HYmye5zYt8mod4zenLGqNedkeBhgKgNpzTBEKxu3/XqG3Jz/syKJEJ+KgZn17HVlke1OcbcHSFyOj9RY10FbHxYG+LFnDC4pM/t65yvqBP1SEogyCi+I4C/lmjnga8VmNOIqXopYogAAAA==",
+  "color": "#796351"
  },
  "assets/images/News/other/Pena.png": {
   "hash": "390735af",
@@ -1229,7 +1373,9 @@
     418,
     "assets/opt/News/other/pena-390735af-418.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADQBACdASoUABUAPt1iq08opSQiKAqpEBuJQBUege8dO7l+SvUfW2pg1nCmo07/AADIpAoLk2puDiFB1zo7Oj18h1WtFVyMkxV7hcaQ+ZePtrHH7eWUxqCiqCVW6Vw16wSuVUYCN/E//ku45QlXLsU/jiu8R2CUcGe3kNsaC1tf6POBpjuIXCwwhxMZAAAA",
+  "color": "#796967"
  },
  "assets/images/people_current/Bahadir_Gulesmen.png": {
   "hash": "c639ce05",
@@ -1245,7 +1391,9 @@
     480,
     "assets/opt/people_current/bahadir-gulesmen-c639ce05-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwBACdASoUABkAPt1eqU6opKOiMBgIARAbiUAXqwIbycv+JMKzKLdZHi88dtWWmAAA/vTchHYwK/qksFB7dozq+Yzla6o6j9pWEeCC4TYnn2JQKLI9eAJIzDZzI/Pp/FRy8K9fZn8TIh9fiws2itJmbyijytzYLA5ky+sXhkAObGwCNVmF5IOP5KGQtzAHwCqAAA==",
+  "color": "#e0d1cd"
  },
  "assets/images/people_current/Christina.jpg": {
   "hash": "75902c8e",
@@ -1261,7 +1409,9 @@
     320,
     "assets/opt/people_current/christina-75902c8e-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoUABkAPt1mqFAopaOiqAqpEBuJbAC7L6AAwg5ML58kveED2XX+wAD54ysa4YMNFwWiLWZU3/tun2z3RPyrvZhP68tbscARi5PYv5MkR2OQxeu+jSE/ZSZXtHKY2BGfBYblvd81WCs1QYD5ABKiXeWiPHX6nZedbmi3oJd16YPTFBO+Sco93NacQwunAkAA",
+  "color": "#4a5a77"
  },
  "assets/images/people_current/Edwin.jpg": {
   "hash": "dbe6291d",
@@ -1277,7 +1427,9 @@
     480,
     "assets/opt/people_current/edwin-dbe6291d-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABQBQCdASoUABsAPt1gpUyopiOiMBgMARAbiWIAzNA0Xk52UNF1Oa9EYH5bfNC0TO39vnQA/vcIfhXHBfxgzfoPrnW7dqWEgaU8Mgn/KQb6QV5oK/5hhDWeq4Nr2k8coVhCXQyI9rtyiC5rlpjYjWY6AqNal0mPz+8yu0z+MzO+YZwBybZu4pexkqg9vFBc/Y7U2pLY+YxAXBel+Rj10PEt7JIFaxGa76GmluJTR6dhYbQAAAA=",
+  "color": "#c9bebf"
  },
  "assets/images/people_current/Forero Velez.jpg": {
   "hash": "73c3a855",
@@ -1293,7 +1445,9 @@
     480,
     "assets/opt/people_current/forero-velez-73c3a855-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBQCdASoUABgAPt1ap08opKMiMBgIARAbiWMAy6QQ+G3+UWeANSNMWqRpzDumH6o6UAD+8czTpJbc8QHwKaBpsCKm8l6CMB7DN/w1JKuif5dANEdZ4sePMaWcRMvJld5FO/jNDTxUguKrhIEBTBp1vZPCtkl2oeeB2xS5803Frigk6liXiJMyj2AAAA==",
+  "color": "#aca2a3"
  },
  "assets/images/people_current/herta.jpg": {
   "hash": "077e2511",
@@ -1309,7 +1463,9 @@
     320,
     "assets/opt/people_current/herta-077e2511-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACQBQCdASoUABgAPt1eqU6opKOiMBgIARAbiWIArh8uWMlNliV3rsF9l9nkyDrlNtNwcB8SYAD+8d/EcGu9ALXAiCMRE0xatLBah7vgHJk4vyZ1F84NKfMLsCWJ6t4X6c+4khAJgRiUbZ9MU3BdRQfIBmKPjBbxnraKmPUGH8NBxPjcH2AtIdczuT+bOWH1HyQFmwr7PJWsDoqz+06+Ups5gh03UdfQ1FQU6dfrjVOqwhBfUeqHIDj0xaiM0GOZQEIA8AAA",
+  "color": "#948687"
  },
  "assets/images/people_current/Julian_David_Calonge_Florez.jpg": {
   "hash": "38ac990f",
@@ -1325,7 +1481,9 @@
     480,
     "assets/opt/people_current/julian-david-calonge-florez-38ac990f-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoUABsAPtVaokyoJSMiMAwBABqJYgCnFYv+398LkAvi3A/zNVrTv43QAP7es92Xe+XbW0O5L9RNGmiJx3070lJaYOBF8rbvnUFC4LKLNH/EVHl2lYDx2MV59rug04ElNt5tPeURudLxjkYsf6JEop8KdqosHk1hssx1ZWWzV/mp7jygSz0LCznN9zhmLmI22Zhh0XN//QAAAA==",
+  "color": "#958886"
  },
  "assets/images/people_current/Lalit.png": {
   "hash": "920f988a",
@@ -1341,7 +1499,9 @@
     480,
     "assets/opt/people_current/lalit-920f988a-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADwBACdASoUABcAPt1gp0yopaOiMAgBEBuJQBWGXkBgGk9/zZ+Iy2dkCrEDYG2t2IAA/udAdce/nAqq8tzju2NfN4zJdfw/+i10m+GFWR3450QgRT4YH9kzgbuFId4fEjZZvoORYBQb32QLxvI+B3LFJSdn6RzXrbGAGBQnLYKIlufCjVbvhGTxgwl4f58Bwed/CP+45ObiOIxzSS5Y4pArzWMEhAAA",
+  "color": "#95898b"
  },
  "assets/images/people_current/Lissette.jpg": {
   "hash": "a6cb2e3b",
@@ -1357,7 +1517,9 @@
     320,
     "assets/opt/people_current/lissette-a6cb2e3b-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAACwBQCdASoUABsAPtVWoUyoJKMiMAwBABqJbACw7CIEM/gjQXPY91RDm66lCgRCqUWsJQBZ/AAA/s3GA+6Q7jmZ2+4O1pGR6yLZtX0DEH2Z9K3DVOPPWM/wTaFHM8N5TbTRqe/9xgDw3QBaRUOGyeBjJM9gskeK8z4Lx/8zw63dDAEFnldvK91Dz7Hpu5fIVPAVHMVczugFyQiEUPtDnEbtDak3PkCBEtODZbEBph8ZCBAOTUJ9xXGv4wpuyMuxch0PIcvdl/4mWzLU+DwqBrrFioN74BMdqOUCH1Xwctx4EmGN/d98VAAA",
+  "color": "#7a6054"
  },
  "assets/images/people_current/Luca Vaccino.jpg": {
   "hash": "07a9a10c",
@@ -1373,7 +1535,9 @@
     320,
     "assets/opt/people_current/luca-vaccino-07a9a10c-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQBACdASoUABsAPtVYo0yoJSMiN/VYAQAaiUAY05J4w+qwFZlqtMMAwLj6dlsJDAD+9MufIWXyusZkfSPwwltJUu+kV3zaonkP6q9Kbz7Ug5zbG7sIsS/beZsgXQvYsNQUpjgOp0fHbIHu+UHMOf1xjBX6ihv9jwm2+kQ2Cy3aWSmqRaJFbDdYRieXrW86+bJYE1sPGrqToAAA",
+  "color": "#9a9da5"
  },
  "assets/images/people_current/Manuel.jpg": {
   "hash": "f86af1a0",
@@ -1389,7 +1553,9 @@
     480,
     "assets/opt/people_current/manuel-f86af1a0-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRkYBAABXRUJQVlA4IDoBAADwBgCdASoUAB0APt1ep0yopSOiMAgBEBuJbACdMoR+HaAlgDeZkaCER1gKLzQ2wyOeH76IDeVdLXpb0uaAdwl4AMlKW9+D0xaKKBHmO8ub4c7gXHhoaq4geEtfkkKS4fqd/C+8kJjaXEgOy4iM3k6Nr/Dx1bWtVIIP2NefSEMldsXhnC+6hrIX82YUaqlzwDwbL4fnoSbLw5NiEB655QfYGI2knEG6oja/qrNmtEZiU0kuLFrw+5k19O6EOXV3DvkYvzTqmw0yZOBFFuTSRHiGfTf0newgASDFaxeOLAVDn/R4IcV3hJ4T1KygoYGdrz77Fz26NKHO+KWn8PE32tJVPrLTU9KrvpMZOakEkRGeCX7khpwDlV08LCfRpHATKcZurFJgOZtf+vobfuLIWQS9cmTiyLRJ04AAAA==",
+  "color": "#8c7662"
  },
  "assets/images/people_current/Mohamed_Gomaa.png": {
   "hash": "8fb59c10",
@@ -1405,7 +1571,9 @@
     480,
     "assets/opt/people_current/mohamed-gomaa-8fb59c10-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoUABsAPtVYpEyoJSOiMAwBABqJagCuHYwI27Nk62mT5ssp0kILTnMfb61RgAD+9gnUu1i2vpGvT1OROYLfeQSHrlk5ln9TsNaBJrgKng9j540QwkT5/wQ3c/qTo4a+MTwOKurJc+392TQcrZhDUp3Bgok1/0SWcyPtYUG5scaXq9CWAO/oFrdynwK0RvpzgCcUG/dTE1kbGjPbErbDGWJrGofABSHPLkD4bYzugAA=",
+  "color": "#c8c4ca"
  },
  "assets/images/people_current/Motahareh.jpg": {
   "hash": "18d7808f",
@@ -1421,7 +1589,9 @@
     480,
     "assets/opt/people_current/motahareh-18d7808f-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAAAQBgCdASoUABsAPtVYpUyoJSOiMAwBABqJYgCdMoR+AdFVBv77lSAMbP3c7x+VjkPzQgMOQGptqgAA/u+5/aJmtfIDcr0u1+wJi+kJwAvYS0QxLWAf+zesiVgVBKsi+9YTbYZImG5RDRYgiBDRvZDQhQkEauVNLOz3kTjtkkgoVJouZZ2inBhPF0jz/Ek6qID/1btM96d2C+XiTwJyk5lQ98u3FewYxlx24dB+NwzQTWFhGx2gWSICk2SRVdq11wa4BGqjmbVeGS2wjZHp6maOZTPm1ssUEMAAAA==",
+  "color": "#a59b9e"
  },
  "assets/images/people_current/Nicolas.jpg": {
   "hash": "d4b5c346",
@@ -1437,7 +1607,9 @@
     480,
     "assets/opt/people_current/nicolas-d4b5c346-480.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJYwC7ABxGGZNTfAbHAADKLIfQXSUxXvYyjx2HDS/yoUcjnFvMVHVP4n5HKl6wpS2l2I5IItdrJAZEcpA4NMou+C0VFT8lxtrugD96VT8p2F4Dn4hFnAF/yX1aZthAAib1QmAA",
+  "color": "#7e7b6f"
  },
  "assets/images/people_current/SDyke.jpg": {
   "hash": "70cd5744",
@@ -1449,7 +1621,9 @@
     150,
     "assets/opt/people_current/sdyke-70cd5744-150.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBQCdASoUABwAPt1irE8opSQiKAqpEBuJYwDA3Ao5uyXrJD2Zij0DBpaGo7TBSgZnAAD+431CFRmRYkFGlHCXybVQX9MG5UDr6ZkyptpEc+okDJrYzDpnrlYMtMH5aISG86LQDhIL4RFv4lTZLujfbqlgPlHV8l94k0DZRm3sDUocjwLvWu0E4E6o4fVshLWarGxiVFW1jhQc9uLnvE0tSjzP9S/5tQ0qYAAA",
+  "color": "#807b73"
  },
  "assets/images/people_current/Talha_Faiz_Mohammed.jpg": {
   "hash": "cad730b1",
@@ -1465,7 +1639,9 @@
     320,
     "assets/opt/people_current/talha-faiz-mohammed-cad730b1-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAABwBQCdASoUABwAPt1ap06opKMiMBgIARAbiWMAuzMchCbZAEbrtDowXzF81WT0VIZchbEYANmWWJNUrFlFRAUB/u3AHOOMzjPyWRhyQ3ysXtn14VxtCqyxF4HwqEG/vgUUz9+b68Y3J3pKSUwsxjQpPTrZOxnbGfNCUf5zctZ4qlRgoCCm3iz8uAJxSduH9rUdAS4BPMGeYK/TAPXaBe3mttm5CMnJc6/mjnvgN+SWgy1jXQo/qONnYbtksa9guc2RHEQTrXyCAAAA",
+  "color": "#aa988c"
  },
  "assets/images/people_current/Xiaoyu Liu.jpg": {
   "hash": "7c23a2ce",
@@ -1481,7 +1657,9 @@
     320,
     "assets/opt/people_current/xiaoyu-liu-7c23a2ce-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADwBQCdASoUABoAPt1kp1AopSMiqAqpEBuJZACsAywTn4W+Icph1oPlEAIbHIKuOvRKyjykKn2gAAD3eJ1eWP+QyuJbS4XWk0yetYk/nAtVh2mkknBQAZcPl7qaPuNzUDHGLAC8NZFpIEwgqFAlTmk9F0CKkAZ8n6NUkfLHcQsxEMBC6NF5BRwH5HPX00w45xB7k38L+eE+rw+h9qXA+RZI6HwZjctzCgo604Yr9SpuiYftanedK5+R76pQEfyG6PGc5Rri/XHjzRbQocKi9LPAupJoDNAA",
+  "color": "#685144"
  },
  "assets/images/people_current/Xin.JPEG": {
   "hash": "fb632452",
@@ -1497,7 +1675,9 @@
     320,
     "assets/opt/people_current/xin-fb632452-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwBACdASoUABwAPt1kqE2opiOiMBgIARAbiUAZQAHhtNUZ6deVKutg9+g6s+6kIfgA/vTf2fEDyDzOh5vjkRsddnXAzn3DmjNMmSto7cFUGck6ilAknwr5vdCmB6Cb4ZC6pvE/ry1wn8t9xRi1W60jaACHl6yPHOLT6fKMvWnVkoZn34sPu/jOM/dr0SHc0ofLkCAaNr/BzwnJKaFcR2o2R3OucYvMwAA=",
+  "color": "#b3a9a3"
  },
  "assets/images/people_old/docs/Alana.jpg": {
   "hash": "9409e1f4",
@@ -1509,7 +1689,9 @@
     124,
     "assets/opt/people_old/docs/alana-9409e1f4-124.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACwBQCdASoUABcAPtlWoEyoJKMiMAwBABsJagCzoOZgxhf7LwVMzkTngyKyKIi7s2OK1ninTCAA/ta6Iw6dyduhvBt5tC4EsvOwHm2XWEJwlwHDVnH49/rGuvFQBSP0BQwojDUhLPXzgwntg1J9Gz4CXE8/pirK2woxrSioi2pjxP9cbEbjKYn/WtkTnQtAyh9trraEQNMDXNsJcmuAsFCmCaUWe8jRA2W54A0L066ne8hVf/sZG0jq2+WzqY7NihhJTAAA",
+  "color": "#afa8aa"
  },
  "assets/images/people_old/docs/Ali-Lenjani.jpeg": {
   "hash": "3c07bfe3",
@@ -1525,7 +1707,9 @@
     320,
     "assets/opt/people_old/docs/ali-lenjani-3c07bfe3-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoUABgAPt1apE2opKMiMBgMARAbiWoAnQAPp9DkaWsZUQ1Fa23YEAD+w98I+6fK+7kI3UW/+ZH0nrc29HTieu/4CTN6dw4FCrQ9oWOB9AKSFvfbZHLptnhF5stljHsC0mVLIn5b2IdGqJVSB12jk9gXRkFR5QRPLzSu0qK2hTcHYi6d4cXMG+Ec8A0kVgAA",
+  "color": "#938d88"
  },
  "assets/images/people_old/docs/ali1.jpg": {
   "hash": "d90bafec",
@@ -1537,7 +1721,9 @@
     115,
     "assets/opt/people_old/docs/ali1-d90bafec-115.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAACwBQCdASoUAB4APt1gqk+opSOiKAqpEBuJbADDSQd59sWvrWwDz978bAd5Iu3W2FLnqcIRJQAA/vltD7sraf3k9VeUHc31iQ7/wwQYGhczsCuQJ0imeW2NHWoLs28zzWPSUNXFtOciw2gZPTQxXNtsf38Ah6hSjx8S+HdU+sJQFv8cPhngXynQ553k7gq62Wj/awJlWT7f+I/xK9vSBlMWo2YYJ2FNiykDn3ZDLKIYgUV1qUtMP1y2vGdPwSk5/EkBV70sJFZJ3lMPMHdmS+S0psG1v1hqtf+KiMefFFNSXuHnm8ytD/yj9tIDqoP4AAA=",
+  "color": "#a198a3"
  },
  "assets/images/people_old/docs/Amin.png": {
   "hash": "7c35ebb3",
@@ -1549,7 +1735,9 @@
     118,
     "assets/opt/people_old/docs/amin-7c35ebb3-118.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoUABgAPt1epk6opSMiMBgIARAbiWYAtOgQqmiZvpkAK8S6ll+ukAD+jEGv5pBGWhKrZDhl5rmF9QEhcNYGKBOrjFWx4kQreVKVN42WaNvr6wkenEIcYTpfOKBFrCi4041EXgTDvPmnos/lLJ2144IPnB0Xt85F1QfrHPGasPtc9MQTiNAxm4Z+Uds9WTIsIk7EpNPfGbueuwAA",
+  "color": "#ab8d72"
  },
  "assets/images/people_old/docs/brad.jpeg": {
   "hash": "e542aa69",
@@ -1565,7 +1753,9 @@
     320,
     "assets/opt/people_old/docs/brad-e542aa69-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBQCdASoUABkAPt1cp06opKMiMBgIARAbiWMAyRAQOozHfHkA2zd0/o5G++fXecxfq7QA7z+o/YviVo4l/9mKMSPfMdo+LXzbFI46hYSPb3hwYb6hSxEB+l7L6qn+Jg6scDtIk6VzHEBQ736UYcpgsRPUiblEi1t2wloVel22lU72ZVBDctQhXuqQAAAA",
+  "color": "#86827e"
  },
  "assets/images/people_old/docs/charlie.png": {
   "hash": "7792a66b",
@@ -1577,7 +1767,9 @@
     86,
     "assets/opt/people_old/docs/charlie-7792a66b-86.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwBQCdASoUABoAPt1kqE+opSOiKAqpEBuJZACzgdwLhPMyzOWuN8ctMROfY60RW3CO72AAAP7x4DobVL2RqK9hG+gglGPOAb6eKV/B7QQNGYFvhLnkaqoQf2jVeDbNRnVsed1vDvj4PlQIwC4qYHWqFXZQ9POfIH3lRkbLxXtLCZ1uHCzXkN3+rxAjYlk32l5gdpdY2i27kT2o8OSr+nJ/c48XZA8d3qpYuORMu8irXplHnFs3ALHFsPkWpARRnst8r43p6c2lHfGxAAA=",
+  "color": "#b1a098"
  },
  "assets/images/people_old/docs/chencheng.jpg": {
   "hash": "f90862cb",
@@ -1593,7 +1785,9 @@
     289,
     "assets/opt/people_old/docs/chencheng-f90862cb-289.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASoUABQAPt1mq1EopSOiqAgBEBuJQBgh3RAvUFgP5x3eQ88t4OTTZDr6Q7eWgAD+MVmvXpiLbjw7NZ97muASg5uWr5vOjtVZ/UCgjx6mKCHlm8J7s0V4nb/KZj+ICcGZwzpGj8blbsA5Lp7dLAXVLPg9MR3vUBUzR2PckkDXlOOnOWfNz7MqKsG8PLwptT8ex58Lbpt86sSvllwfoAA=",
+  "color": "#797370"
  },
  "assets/images/people_old/docs/Christen.jpg": {
   "hash": "e49dcaa5",
@@ -1605,7 +1799,9 @@
     155,
     "assets/opt/people_old/docs/christen-e49dcaa5-155.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAAAQBgCdASoUABcAPt1eqU6opSOiMBgIARAbiWwAsR7iMYNJoOb546oe2lLsPc+nIwfJqnJFmkO4qUAA/url9VuzS5agCoszqkxLxoP2IPLBZwTHeh5CWRg/WoqxwoZDViJRf1yQgHWVibTcP/86SyCxJzI/f+kAGIwVOfUr9bRRWwVM3XwtQlfP4ylogLLd72El43Zyuolh66GDTD5ILR/ydyo7nU7Bq1zxoP1j6q7KQkxouz93m2HXNJ9/P/C6Al0jfVwy382qN8//qb+ieUxeAK3pQb299Py1+O22nRAuHHIxgLdiIofAW7Df6/vQgAA=",
+  "color": "#907352"
  },
  "assets/images/people_old/docs/Chul.JPG": {
   "hash": "4796abba",
@@ -1621,7 +1817,9 @@
     229,
     "assets/opt/people_old/docs/chul-4796abba-229.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADwBQCdASoUABsAPt1irU6opaSiKAqpEBuJQBdg74jZaEUHWaVCOSXSsMw9AKSZ78+4HaMRmYUVEAD+37oHW3uZqlWeOpBcNomFB3MtPlmmL2qjGoJrtHTGWShc3VUePSxGBwQH0OpmdlfXRFvjctuvyivEEV0ySuc2tdE6sJX7RAVZyJqpMbJiSXH1bJAunzaq4psGG4YsJNZG8Re5Obqa+IS6O/2hlHdmGXi2icLzphMpc8zbOqNRP47TaJj5DYp5OfcHii/Qq38U5ocT6RuwJGv5jvw2IsAAAA==",
+  "color": "#747169"
  },
  "assets/images/people_old/docs/Daniel.jpg": {
   "hash": "d0160d95",
@@ -1637,7 +1835,9 @@
     163,
     "assets/opt/people_old/docs/daniel-d0160d95-163.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASoUABgAPt1iq08opaQiKAqpEBuJQAECBdCZwPKAzdGBW3DWmybywmDqXToAAP703IPPiTTJV7xaRycq06cUd6GF8D7XfSllgbI8d8O8y2xJiYO8aQe4Ko1Xq8B753jFfJU3vR9wXr8qVR48Nuv9Y8EbbVJFR99zvItnEYfuj55FNA0ycgDgPGnshsk9qHGv3LcKU9uMb8gF9gkVaIAAAA==",
+  "color": "#b8a7a8"
  },
  "assets/images/people_old/docs/diego.jpg": {
   "hash": "010c8ba4",
@@ -1649,7 +1849,9 @@
     150,
     "assets/opt/people_old/docs/diego-010c8ba4-150.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBACdASoUABgAPt1kqE+opaOiKAqpEBuJQBfJAS0uSmRRk7qUzphuGhsAAN8HFNSn9SwClMBGveFoSZ8PTDW2JbX/bjU0DQ2n+ApAzrc8Nai15gn5iTJlFusZBpNZw0kNaAWHAKX3oP4Lir8mKrIU5G3JYXb0658Cd2uJry0y7OMy92lrt6Rmayser4HEZTUls2JDxquP3gxLnrWOkFX5Fb1N2GM1AAA=",
+  "color": "#76626b"
  },
  "assets/images/people_old/docs/Francisco.png": {
   "hash": "73712225",
@@ -1665,7 +1867,9 @@
     320,
     "assets/opt/people_old/docs/francisco-73712225-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBQCdASoUABgAPt1iq0+opSOiKAqpEBuJYwC2yA94wVAwj3XA9W+eNXLwjTQBgFlaIAD3HkIS4bA64noVg24N+3iQZts4uez1eGSY18dE8JkjGGwySynxWQjIvKGJuFAwtgNBM7EDtEefNq9pWQ1dm4FDcjo/zvXsu92on2yzFBb51VVUXY7AJXKUQMpAAAA=",
+  "color": "#a09294"
  },
  "assets/images/people_old/docs/ge_ou.jpg": {
   "hash": "0e774cbd",
@@ -1677,7 +1881,9 @@
     153,
     "assets/opt/people_old/docs/ge-ou-0e774cbd-153.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAAAwBgCdASoUABsAPt1aqU6opKOiMBgIARAbiUATpmZdqNgE6AGBkFrqq3By90vSe+Lbi1CvYWfilvxYAPaDBvKFtyf+MKmcyYM4YzKK2EI6iUS5mONqHJsdkSO0PJ6UewQQgUmFAtvZnnFdpvxOgsyMy0OdmmnH4wwYKWgYHPowNnurFOlfUwvi7qmeLaMQi0yXf8QhcNF88lpic4xPRe0WQy0lgwtm1p86T24V8xIAT5UsEKEu7RFRlBJRZcbc3hDIEJwRuzPaihsynh2UuFZjQTpYxiid+T18O4qhMZ6OVDaom296haKjiXufEHTpwi0Bc4P1mkhPM53NTUm8IoAAAAA=",
+  "color": "#6c5556"
  },
  "assets/images/people_old/docs/JohnnyCondori.jpg": {
   "hash": "732e6d30",
@@ -1689,7 +1895,9 @@
     116,
     "assets/opt/people_old/docs/johnnycondori-732e6d30-116.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBQCdASoUABsAPt1iq08opSQiKAqpEBuJZAC7ABG502/FQgyu3XqMvBhtw/+3/YqzPBAAAP703deGhybdMqKen6YsaLsa+/LI1z/ShM77COuhL30Nrbqk7h1VuzMF06EC9/F4ASBoGkw5WSJBIFOngfmc4i9raPwPrLCoixvg7xNKgaGtdyAVM97jnN4qdHbidbmSbt6uR3EoL0v1fh7Ib/ZiP7dAAAA=",
+  "color": "#bab0a8"
  },
  "assets/images/people_old/docs/juan.jpg": {
   "hash": "49d2be32",
@@ -1701,7 +1909,9 @@
     104,
     "assets/opt/people_old/docs/juan-49d2be32-104.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoUABMAPt1kqU+opaOiKAqpEBuJZAAALkK8u0xI8TqoFUQDQAAA/uL1bj7e6PSG0GxAh4bRpQUUBBEu+I1H1mvKin+JEuDv1wsmemhRZSvS8TJgPhepUxWue7u8Yl9k7XNqAKpHFcMYBy6/ThY5UPbg+r59Ver+1ZEu9zDtjmHu/ITAXo5Igr1WN8einwAA",
+  "color": "#7d695b"
  },
  "assets/images/people_old/docs/nestor.jpg": {
   "hash": "6ac1ac92",
@@ -1713,7 +1923,9 @@
     150,
     "assets/opt/people_old/docs/nestor-6ac1ac92-150.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBACdASoUABsAPtFOokyoJCMiN/qoAQAaCUAXYAQ7+/VHT0/XPdMbzA+M7D/c4AAA/vDHj2YBcUPxu/gS4t//4lbHe8Ltf7b8+j7rYeXIvLeMZOUgJY/hbqe5+xeYG7TfEu5xCdH+wBlBJbN5s/5DBI5hBaFWN7SVBDcAEuKxtNZqmzt2AAAA",
+  "color": "#4d4742"
  },
  "assets/images/people_old/docs/osamu.jpg": {
   "hash": "cab1134d",
@@ -1725,7 +1937,9 @@
     104,
     "assets/opt/people_old/docs/osamu-cab1134d-104.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBACdASoUABMAPt1gq08opSQiKAqpEBuJYgC3uBEl7oQBTy2W5NwYmlDADvrAAP7oyd6eQtvesDAS8T5IjdspeOv14zirEB+oDrcXUlPIYx4Hxx870g9LNCW6bK9NPZOFC4YwDk3DxqJrwu/5s5NUzCmqt1NVpRKq3p/ZOMYRjQeRkJEVk+UYAoegFcv+Ki0XM2F0fuGNDNHjISn6OT9wY/iGYiuAAAA=",
+  "color": "#76615a"
  },
  "assets/images/people_old/docs/songwei.jpg": {
   "hash": "ba76cf4d",
@@ -1741,7 +1955,9 @@
     320,
     "assets/opt/people_old/docs/songwei-ba76cf4d-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACwBACdASoUABcAPt1cpkyopSOiMBgMARAbiWUAzNAPYHvOQQgPSIbrJm4VxkD4AP703eInf61Sn05MzZj18Z+/KyrnEvXPXj8C/fAXt5uPV1R1t1eyfV4nLzwVxeexTdcCFar/3cYX+P3+No1d392tl3nqguzKjXaApo7BDDSBiK0MKbAJNOAA",
+  "color": "#cfc7c0"
  },
  "assets/images/people_old/docs/Tony.jpg": {
   "hash": "2b401093",
@@ -1757,7 +1973,9 @@
     320,
     "assets/opt/people_old/docs/tony-2b401093-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBQCdASoUABkAPtVYpUyoJSOiMAwBABqJQBYj8dy4AvLimn3vfC9HP+9X5HM4dgcAAP7eywJJn6fY/Z2I1nIWadDv0jyxPlRcLUIYYCIN5O09g7geWJusqzVPT5Xy1gn6C2hHuhuYft2d98L8Lac4Gsa38vPPTpZTSxJHnOYq92dNUnfZRsTXIRe3uMVuZuPJFW+FrcYwtfP4jvZs0pSz8qvLzq0LcQ99n94AAAA=",
+  "color": "#897a6a"
  },
  "assets/images/people_old/docs/Xiaoyu%20Liu.jpg": {
   "hash": "7c23a2ce",
@@ -1773,7 +1991,9 @@
     320,
     "assets/opt/people_old/docs/xiaoyu-20liu-7c23a2ce-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADwBQCdASoUABoAPt1kp1AopSMiqAqpEBuJZACsAywTn4W+Icph1oPlEAIbHIKuOvRKyjykKn2gAAD3eJ1eWP+QyuJbS4XWk0yetYk/nAtVh2mkknBQAZcPl7qaPuNzUDHGLAC8NZFpIEwgqFAlTmk9F0CKkAZ8n6NUkfLHcQsxEMBC6NF5BRwH5HPX00w45xB7k38L+eE+rw+h9qXA+RZI6HwZjctzCgo604Yr9SpuiYftanedK5+R76pQEfyG6PGc5Rri/XHjzRbQocKi9LPAupJoDNAA",
+  "color": "#685144"
  },
  "assets/images/people_old/docs/xiuyu.jpg": {
   "hash": "0f8f6875",
@@ -1785,7 +2005,9 @@
     150,
     "assets/opt/people_old/docs/xiuyu-0f8f6875-150.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoUABUAPt1eqE6opKOiMBgIARAbiWIAnTKAAYJZKUmibci/EDIaAgAA/SE8W46gylu+ffJWBcU/XTPdrzX+c/7gcrBnG5zcyvCU0Trn1V5TToyvYGb9TrwH5c8N/et5oRcK1qEg5cYS8Wt5tmtQRMdznrhf4jT7U23y9I2p0COM5bPX8yMXQVBqI9+AGRbAAAA=",
+  "color": "#8a6c5d"
  },
  "assets/images/people_old/docs/Yumei.jpg": {
   "hash": "2a919706",
@@ -1801,7 +2023,9 @@
     220,
     "assets/opt/people_old/docs/yumei-2a919706-220.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASoUABkAPs1UoUynpKMiN/qoAPAZiWQAxNgesjQ1z5VSHxXzVN0wX3AAAPno3KjlR6n2j8KO7SPWnjIGfb9VNMEKuZtq/RDuhub+e7zavV+MLwqA9DEKhJgqhT5ug/1ejhPf36iwq05pHL9kh0Y7ir5Qn2j6xRmiHhOBV/NaMU/AVW+ozrc/UmO9q5uufZAvoEAAAA==",
+  "color": "#854d54"
  },
  "assets/images/people_old/masters/Benjamin.jpg": {
   "hash": "2b006c13",
@@ -1817,7 +2041,9 @@
     320,
     "assets/opt/people_old/masters/benjamin-2b006c13-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASoUABkAPt1mrFEopSQiqAgBEBuJQBXDgZt7mkB8AzcCCmyn4Y7PijsZIQgAAP5ld3yqygKklozZJFla1QjjoVGsSfkM8yNN4LaaPWOAZLDOMoFnUjWPAfBfngI88Ju8g2Z7R7Yeavowvrk1lEpBXEdwy7cu2zD0CiABMMPBKGm1QHgDE4DyYfks4Tl6Tu2pehqEpoRYWjds8ZQZJwq+OXhtQPgAAA==",
+  "color": "#7e7e72"
  },
  "assets/images/people_old/masters/corey.png": {
   "hash": "28fd726a",
@@ -1833,7 +2059,9 @@
     297,
     "assets/opt/people_old/masters/corey-28fd726a-297.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBQCdASoUABoAPt1cp06opKMiMBgIARAbiUAW2TGRTOSuR5ym4AFYwWqdVEdF2L5MRiAA9UtWFYJfG8Dg0Eg43pxLPBYrH3XPgm0zSxEBFyRpVWGP6lQ0P3vSi2k7AkuUvBODfLf04tbloIkirSe+KZIvniA0BvcivRuIidl25ArE7+MmoZdOl12HAuRwRN905frEUyTpi06gZO4yBMLCJylOpoPLAAA=",
+  "color": "#787276"
  },
  "assets/images/people_old/masters/ellen.jpg": {
   "hash": "e930e9e5",
@@ -1849,7 +2077,9 @@
     226,
     "assets/opt/people_old/masters/ellen-e930e9e5-226.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwBQCdASoUABkAPt1aqU6opKOiMBgIARAbiWoAtRCAAMpJfK5ddwGPQ2+hwFB4aXrqZMsAAP6NMJoFpxMUkgmys49zUkiHX+AiAuVAxqbeRoINF7MC0J2OriIW4gFpfxORiCyouMp+VQwrj1OJL4b3XqQE9SuMpYoOEnQsX4puycsFZFRhF97KhCOUN3tpFvEUUxTA6Db6G5gA",
+  "color": "#96a494"
  },
  "assets/images/people_old/masters/Erik.jpg": {
   "hash": "faf6026a",
@@ -1861,7 +2091,9 @@
     102,
     "assets/opt/people_old/masters/erik-faf6026a-102.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoUABUAPt1mq1EopSOiqAgBEBuJQAADKl9r/y5g1yir9mJoAAD+VM9RZcdhGk1KktVgecPXaO0vLLnE20Wtsv99MITD4qSxtNjzPwSxJiOBt8eb0zUCekO67jHGeq+OWocA+kTei9ieOlyvHHlEjDL5m/B7/H625C76Bk5BLRi/kYuLhymKa1G6YYAAAA==",
+  "color": "#c7b7b3"
  },
  "assets/images/people_old/masters/Farida.png": {
   "hash": "0ee604fe",
@@ -1877,7 +2109,9 @@
     320,
     "assets/opt/people_old/masters/farida-0ee604fe-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAACQBQCdASoUABsAPt1mq1EopSOiqAgBEBuJZACdMuz3ABWSud8wLI6jUT41cZe6a6zGQCO0AAD+m7lKH1f8sKiUz7nWX2RhL+XpSEt4zJ7D/99xixyq6YzCsbJviu8FJt1iUroBUt84xpCARgFrIzYuHm2BesIYyaJlN7skTskYE7WFMRiB5Mw+7KNkR4eRIcJIgLw4+N5AThzTzsrrBqWJetj1zFiI0wH/4vjILjzQeyAllLgnsX1ozfB/o2y199EAja1FC3Em7jpPz0XeSvV/45Ul9KTMv4h5FjOsPj6AAA==",
+  "color": "#8f7059"
  },
  "assets/images/people_old/masters/FuYi.jpg": {
   "hash": "4b9533e6",
@@ -1889,7 +2123,9 @@
     105,
     "assets/opt/people_old/masters/fuyi-4b9533e6-105.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBQCdASoUABQAPt1mq1EopSOiqAgBEBuJYwCBumUdlTsNAkwjv29/hZuLt9gKoWDT0PAA/szG6VZzmSN8G+zB5TYOK5rG1P0JPi6DeSo0nu2kDnHGcxk4JgB8QWNPh4TK+Eo9GygQOUuMt6wdijP5tFmYthLsSf7fwHJdScCfe5jUt8B6KwbzzLIGEk59GK3Tq6jGoGyzU1Suq/THULhGJ+GiVojwfiMgAl5QAAA=",
+  "color": "#74737d"
  },
  "assets/images/people_old/masters/Ghazi.JPG": {
   "hash": "2b604692",
@@ -1905,7 +2141,9 @@
     320,
     "assets/opt/people_old/masters/ghazi-2b604692-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoUABcAPt1mrFEopSQiqAgBEBuJQBOmZDAjMAM14D0I6+vW1bcDyzTNocloAAD+VGkj/pZYjq9LD0e9bb9JAOODLZa7YLDpveZzAYUi8ocYYv8/qq7MqWIfbo8z03QI9drG+Ke8sK+rBiE3SYdVCvFI9DJWILHzh1K+FtoA8/yK1puMaxXPcjVU7dLc0fCLs2LtCO/oZl39ZYVdziCJCLd9d3Yc674QK3JgaGLMOo8Ht/+d9Kuap/AA",
+  "color": "#5e5b48"
  },
  "assets/images/people_old/masters/huanhu.jpg": {
   "hash": "3f188ec4",
@@ -1917,7 +2155,9 @@
     90,
     "assets/opt/people_old/masters/huanhu-3f188ec4-90.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBQCdASoUAB8APt1cpkyopSOiMAgBEBuJYwDG9BdkHtLXCHgi7ERIBt1tmvAf04Xs/cAA01fDAfaF6p0StrKMrf2awEUbj7m+ytTcA9nrS6pFH40Af0onoGLvfG1h72Az1b9vNNxbB6OgWO7sX2HebNaFbaD7OiZtfT6R+rrApIwHwAA=",
+  "color": "#93867e"
  },
  "assets/images/people_old/masters/Jean.jpg": {
   "hash": "134aa357",
@@ -1933,7 +2173,9 @@
     320,
     "assets/opt/people_old/masters/jean-134aa357-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAADwBQCdASoUABwAPt1iq08opSQiKAqpEBuJaAC1GvUwt0ospj2vPOXiL9sn26PhRbdxMvLbYIHPMAD+8+Ai9HoXpXgtbI49z3l7vPoAAHs4JDx6l9aZbw51z4CuIVxK3HRAt5akBKctoP2sSmTJvS1IX2YUBf4ysAGAVP2qV2+GqaxMbRizJ4o100iTfoXDsJH2GTgyQXItwhB3864kWtZd9DU+Qt7xSTq3mJsSOYS7d2lYdGFBTT2zVR55+qY0ceEsvFbiSn+PKHAYIvSmY1KhAY5L31lWAiECTVYv4LZvRUJAXgTCjEs9YBQre4dvaNq/0ZNGoAA=",
+  "color": "#909493"
  },
  "assets/images/people_old/masters/Kenneth%20Alexander%20Pritchard.jpg": {
   "hash": "92411431",
@@ -1949,7 +2191,9 @@
     320,
     "assets/opt/people_old/masters/kenneth-20alexander-20pritchard-92411431-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADQBQCdASoUABsAPt1irE8opaQiKAqpEBuJYgCxHyX87SARRoOUMRph8gvpuZO9D2WX55joqLDkAP7dp1jbYsbw/CGzRL/7rDbFZh0PJ1zu+LHm/plJeYRXB/ci8yeofw4Y6iX8DBO6CCasLhaJ5AzTMEJgfoQYMwK4u03i7E8Hdlr3uBJHNjjFD2Ed7CIEyAhYHvFgwxEp8DZ4hoT836NBCSh/7E6Ggt5qrsNqXQaqeW6vlexOnv0vi0hpThikWbz+j2xSoAAAAA==",
+  "color": "#8f705d"
  },
  "assets/images/people_old/masters/krishnan_sriram.jpg": {
   "hash": "1eb537aa",
@@ -1961,7 +2205,9 @@
     100,
     "assets/opt/people_old/masters/krishnan-sriram-1eb537aa-100.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACQBQCdASoUAB4APt1gqE4opaOiMBgIARAbiUAZQAZCSimZwzlfnIvUAe8yc6QV+XROuUsxAAD+VHd1K6JDsKR4TXN9eWar6k9QE2PLwzu6qpCCxHBPAkb3fgXRRrd5xKud3jvQHX17V/uUgcwbsQ9M8pgph3E/0k4ep02BIT7IwklmiAQ6AZNZI5THlsDjvzPuBQFzAOcvYt21aAKU+qFCKkPjL79Wr9FgBZcMgI2tgbFYiCSNAAAA",
+  "color": "#79706f"
  },
  "assets/images/people_old/masters/LauraJ.jpg": {
   "hash": "ab424692",
@@ -1973,7 +2219,9 @@
     103,
     "assets/opt/people_old/masters/lauraj-ab424692-103.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADQBACdASoUABQAPt1mrFEopSQiqAgBEBuJQBOgAcjNMofkunnuh5y0wWJ0+WBOAAD+xXpKHwEOSyeECPzxaV32SqbPTtrVDKjVmu5eiDM8k65KBdZQE/lt/oFzaAnL+tp1hjwV2jbMsdi0p23CIrbTU7SCe9DeI5r8Z3XyPZmo/iBPFCVX7jbJ1AAAAA==",
+  "color": "#af9b99"
  },
  "assets/images/people_old/masters/Leslie.PNG": {
   "hash": "12f93a14",
@@ -1989,7 +2237,9 @@
     320,
     "assets/opt/people_old/masters/leslie-12f93a14-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADwBACdASoUABYAPt1orFEopaQiqAgBEBuJZQC84AuVjP01wfp4+/+D77llC8nOKsAAy/XCbPDHDRr57ArS6gQAzudSg0ALmy4MS0OHX/w3beJ+OeSp5QnR0gF1HyguK30tX+5snRyPFfNp+DJA+eAbgG9i+UGqZDvg8+ln6W8RGZRYBsBs+jQAOWP6EDxCjti9FmMw1UAAAA==",
+  "color": "#646569"
  },
  "assets/images/people_old/masters/mbarnes.jpg": {
   "hash": "09eb6e09",
@@ -2001,7 +2251,9 @@
     93,
     "assets/opt/people_old/masters/mbarnes-09eb6e09-93.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoUAB4APt1ep0yopSOiMAgBEBuJZgCdMt8DTq+btxueyBWGAmRKCqngAAD+y8W3OtIRxaQGEQa+y7nPxlVIOvcwTB3pjww3z5xJC7Q4gvxmfGesak+GspcCf6k/osPZZ47IOjs87WRzFxqGybf+eMyhdelK+LwGi3mp6iXhqmTUq4f7f8N4HFieWjdhze+iu+FVjUAAAAA=",
+  "color": "#675d74"
  },
  "assets/images/people_old/masters/Nichole.jpg": {
   "hash": "89d71189",
@@ -2017,7 +2269,9 @@
     320,
     "assets/opt/people_old/masters/nichole-89d71189-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADwBACdASoUABcAPt1mq1EopSOiqAgBEBuJYwCsAYwSPQ+MtFhsuYZmeZQOUK37XQAAzHbYU2eUXpOWITMo5W+T1dLewhnhrkNCWzUVHHgxjW+IimMbFgFBAVzpAaFeaJGkIAslAiwVQJfaksbyyLYjml9XwJkNnK7B35hgL/WolJQvG5Bp7kIIDu2qMb4Fk/ZKDWIHmGL3oQfbAO/omMSjrX+NVg8qaCNqXJy9CUskcQjtCiUVkfb6uyI/3IOAYXAtgAAA",
+  "color": "#585a65"
  },
  "assets/images/people_old/masters/Sanjay%20Nayak.jpg": {
   "hash": "8e091306",
@@ -2033,7 +2287,9 @@
     320,
     "assets/opt/people_old/masters/sanjay-20nayak-8e091306-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASoUABoAPt1YqU8opKOiMBgIARAbiWUAxNgPqXiYVzyGwKnJFXr1yRCq6PlS1C1AAP4WdmfXQqDiLaJupM78c5Wp3Yr+iCtm4wXukeeIKClTkb1ezvwBmXXqNrL24TT/nUV/y3c79eWL0D34825RbOz/E0sri/NevBlR4BRrxi47/3+pT9X9fHudSMYSPvqEPkAAAA==",
+  "color": "#514741"
  },
  "assets/images/people_old/masters/SeungwookSeok.jpg": {
   "hash": "fb00ec19",
@@ -2045,7 +2301,9 @@
     144,
     "assets/opt/people_old/masters/seungwookseok-fb00ec19-144.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAADwBQCdASoUABUAPt1gp04opaOiKA1REBuJZACdMuu6NcAAZI5dAA/yMGEDwbK02T/wkUMcM5eMuAD+84JgZIE/EKILgEGJvSrPUkwDLn3ZLOYY0gcLtzE1k1chvGM2unZ5QuMD0BE11V8IUoNpf4MGg/cToU6zULnSxf+qcKQF+38kbON00MMXcvvMvxXl7uK68wLXxSuilzoou+FeP9wuQ+yvf/KPpUKyxRl0AI4ryEvB4UINEQmQU20n0CMEu3C/N1QlYwzaeQAA",
+  "color": "#78787a"
  },
  "assets/images/people_old/masters/Steve.jpg": {
   "hash": "023c0f5a",
@@ -2057,7 +2315,9 @@
     107,
     "assets/opt/people_old/masters/steve-023c0f5a-107.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwBACdASoUABQAPt1orFEopaQiqAgBEBuJZQDPDDZBhgtWg2rBYF3iQ1k/ExIXYAAA/u6dbSiFmERFSF30+cdoLaVXE9In5B7rkGfixcHIgDr9m0RFFJYoaMAGxycwtUyMQmKRAkEDJMPi6Dh+/NxIZ5brwNdjsmbX7mAKTmn+96IbSAAAAA==",
+  "color": "#655d52"
  },
  "assets/images/people_old/masters/Sunny.jpg": {
   "hash": "8f39a1eb",
@@ -2073,7 +2333,9 @@
     320,
     "assets/opt/people_old/masters/sunny-8f39a1eb-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADwBQCdASoUABwAPt1apUyopSOiMAgBEBuJQBWGWbX/wG0lkJ0KlCZlV3fVj3dZw3Sbo1VYPywYAAD+m4/p4pdusaOE5Fcg9eoNUvnO4bD3uTKt1mRo/dyW7959HeWRQVp60MrQGYwKAjifBwZQGNo5Y4Lmoa7sIq6IcR9cqu3gYYDHp5h1WTJC8sYE2viagNTMcXSneGOI+PSWoJa5oGMokce+2sSlYHMjT8GvAL4f5sEtUOjXGVMO2s89zc7lU8VmMURxIKfrcSJDuO1QemHe9dCRiq2Ry4AAAA==",
+  "color": "#717374"
  },
  "assets/images/people_old/masters/suzy.jpg": {
   "hash": "daaca290",
@@ -2085,7 +2347,9 @@
     104,
     "assets/opt/people_old/masters/suzy-daaca290-104.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABQBQCdASoUABMAPt1kqE+opSOiKAqpEBuJYwCzgBEk2JSNJ2zB52zpYMgsaMfSoeJ1++wA/uvvqmmccoeU6ofPz0NonJO7o2Cta+ivVL0Ri13/rgLlcqPcUV42slDcJNZv/P8a/NnqH7FXNSuIYp0rO+p0Wc3TU2yHBO7GjKqXtkeu1IggafVomHDfLH9O2ft6SFxJD9BvDvkpeDN8eSjVRR1RM4Q1FM25FucuDOJ8eQAA",
+  "color": "#665c56"
  },
  "assets/images/people_old/masters/wally.jpg": {
   "hash": "0b718489",
@@ -2097,7 +2361,9 @@
     108,
     "assets/opt/people_old/masters/wally-0b718489-108.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQBACdASoUABYAPt1gqk+opSOiKAqpEBuJQBUegci2xTtsxhCQm4cjov8DrjpswAD323gmUpqheyEvvV1OyuVK//V5+nNV6dgVeqWbisucVgd9n0L47qC+a6wskqDhd4QI0AELkIlvk9KFcWok5Hg9yP/ryWQaPMHD2hN+vifhFQcqMLRYhnOHY9iT/TQimERYlLrDNYTC2mZZJ8RJAAAA",
+  "color": "#8a6f61"
  },
  "assets/images/people_old/masters/Xinghuai Huang.jpg": {
   "hash": "bdafbcaf",
@@ -2109,7 +2375,9 @@
     134,
     "assets/opt/people_old/masters/xinghuai-huang-bdafbcaf-134.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABwBgCdASoUABwAPt1cpkyopSOiMAgBEBuJbACdMoPEGogFQUK5aFC6hE+qr3hcqf2ijno3Qbta5CJLCgAA/tNhZqbcvN+pVK+Lh8SF0zYoZ/RVrrsJFd20u/mdMXKe5RQQkzpHPg9ICLVGrhrFpTmAo4x+QFIdpZUcYdnTuhgCbB4PJRI9ySwAnb+FHUi+bOTZ09w/p8aMBwcItbzIZZaluw5RRkr4jsu2SRTK9E9WUqe/j2UBLwSUPTSjtvzcfY5H545Yg30bQAIuhylzzRhEhCvWeVydl7l8ZfGYuTHZvEKTp73DACY8FcO9K4AA",
+  "color": "#8c8f99"
  },
  "assets/images/people_old/masters/Ziyi Zhao.jpg": {
   "hash": "275726bb",
@@ -2125,7 +2393,9 @@
     320,
     "assets/opt/people_old/masters/ziyi-zhao-275726bb-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwBACdASoUABoAPt1ipk4opaMiMBgIARAbiWIAtQipwV4LXF9iDLT3RWzqk5f+YTAA2zdsuReoybWT7HKhfVHPrFHrKztgB531Wi/VSiVIWyVer0ZXis+13cibO3EtY6REWw8tnQcH0vXndtrppmtdjwNbbS9MbuwWQW9r2J1IG4Qti3sikWDgAAA=",
+  "color": "#886d54"
  },
  "assets/images/people_old/postdocs/Alana.jpg": {
   "hash": "9409e1f4",
@@ -2137,7 +2407,9 @@
     124,
     "assets/opt/people_old/postdocs/alana-9409e1f4-124.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACwBQCdASoUABcAPtlWoEyoJKMiMAwBABsJagCzoOZgxhf7LwVMzkTngyKyKIi7s2OK1ninTCAA/ta6Iw6dyduhvBt5tC4EsvOwHm2XWEJwlwHDVnH49/rGuvFQBSP0BQwojDUhLPXzgwntg1J9Gz4CXE8/pirK2woxrSioi2pjxP9cbEbjKYn/WtkTnQtAyh9trraEQNMDXNsJcmuAsFCmCaUWe8jRA2W54A0L066ne8hVf/sZG0jq2+WzqY7NihhJTAAA",
+  "color": "#afa8aa"
  },
  "assets/images/people_old/postdocs/Ali-Lenjani.jpeg": {
   "hash": "3c07bfe3",
@@ -2153,7 +2425,9 @@
     320,
     "assets/opt/people_old/postdocs/ali-lenjani-3c07bfe3-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoUABgAPt1apE2opKMiMBgMARAbiWoAnQAPp9DkaWsZUQ1Fa23YEAD+w98I+6fK+7kI3UW/+ZH0nrc29HTieu/4CTN6dw4FCrQ9oWOB9AKSFvfbZHLptnhF5stljHsC0mVLIn5b2IdGqJVSB12jk9gXRkFR5QRPLzSu0qK2hTcHYi6d4cXMG+Ec8A0kVgAA",
+  "color": "#938d88"
  },
  "assets/images/people_old/postdocs/Amin.png": {
   "hash": "7c35ebb3",
@@ -2165,7 +2439,9 @@
     118,
     "assets/opt/people_old/postdocs/amin-7c35ebb3-118.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoUABgAPt1epk6opSMiMBgIARAbiWYAtOgQqmiZvpkAK8S6ll+ukAD+jEGv5pBGWhKrZDhl5rmF9QEhcNYGKBOrjFWx4kQreVKVN42WaNvr6wkenEIcYTpfOKBFrCi4041EXgTDvPmnos/lLJ2144IPnB0Xt85F1QfrHPGasPtc9MQTiNAxm4Z+Uds9WTIsIk7EpNPfGbueuwAA",
+  "color": "#ab8d72"
  },
  "assets/images/people_old/postdocs/bhk.jpg": {
   "hash": "0cc17670",
@@ -2177,7 +2453,9 @@
     147,
     "assets/opt/people_old/postdocs/bhk-0cc17670-147.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBQCdASoUABQAPt1gp04opaOiKA1REBuJQBfNJ7fbAKGakHMN2Vkpqh2N2/ghK9vxIAD+8eDI/ruLkAHbnLA6PCOKIYYF2+VhI1iG9+BWwVVk+l9/GdRr/zjNwhcTAt5mhT5eYwYBF6X74dwCiZAc/wOqGv1OiG6QTaM1k/5CtxtdCOHnHkzcZC5pOad5zbsN1sdSnYjShCaYTmgjyGKQQ7IlthCr3gAAAA==",
+  "color": "#af9a9d"
  },
  "assets/images/people_old/postdocs/Chul.JPG": {
   "hash": "4796abba",
@@ -2193,7 +2471,9 @@
     229,
     "assets/opt/people_old/postdocs/chul-4796abba-229.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADwBQCdASoUABsAPt1irU6opaSiKAqpEBuJQBdg74jZaEUHWaVCOSXSsMw9AKSZ78+4HaMRmYUVEAD+37oHW3uZqlWeOpBcNomFB3MtPlmmL2qjGoJrtHTGWShc3VUePSxGBwQH0OpmdlfXRFvjctuvyivEEV0ySuc2tdE6sJX7RAVZyJqpMbJiSXH1bJAunzaq4psGG4YsJNZG8Re5Obqa+IS6O/2hlHdmGXi2icLzphMpc8zbOqNRP47TaJj5DYp5OfcHii/Qq38U5ocT6RuwJGv5jvw2IsAAAA==",
+  "color": "#747169"
  },
  "assets/images/people_old/postdocs/drtan1.jpg": {
   "hash": "c7474355",
@@ -2205,7 +2485,9 @@
     107,
     "assets/opt/people_old/postdocs/drtan1-c7474355-107.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASoUABMAPt1orFEopaQiqAgBEBuJQBdgMYONfTG185o1JsG634/r95HDOFIVilowAP703eIwfcBUfG4PMIg74TLwV7iA2E+WffIDvQe96saPVfJiA0hLXi86edhZcZD8VIjIqrw8C6auY/9v6FMTrb9rR/qcRYtGt95KSegwYnnqtdC0MFz81iDnfep9A5cgMs+moOZAHP68lIyCEmOAAA==",
+  "color": "#c0b0a5"
  },
  "assets/images/people_old/postdocs/Grace.jpg": {
   "hash": "a3df14cd",
@@ -2221,7 +2503,9 @@
     320,
     "assets/opt/people_old/postdocs/grace-a3df14cd-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoUABgAPt1irE8opaSiKAqpEBuJagCdMtpBpLSDoTfEEeUdq9cw762Xr7v0AAD+6nu4nPyD/6osn5CYyoVDnZPWClIHeKUBZy1Gy5/TvJh3y90Eycyov2Td1Bmq6UH6IfQm3AOIq0IjF8vnARCSpsoBszhZqi6zQDxPIzwXeeDeCzjsa48m4edOK7e8HxnJ82SomlYmpxBgwj9wMh0FLmntFj8BKpyU+mCEFDPIAAA=",
+  "color": "#b2988c"
  },
  "assets/images/people_old/postdocs/Yuguang.JPG": {
   "hash": "6932322f",
@@ -2237,7 +2521,9 @@
     320,
     "assets/opt/people_old/postdocs/yuguang-6932322f-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAwBQCdASoUABkAPt1orFEopaQiqAgBEBuJZQDNwYvgUPZrP3G/efAbzxkGsEcEXnAAAADOGfHkQW7Lbw6g0PuILr5RVywI1yEevYDFgYY2s0xmUxnDJt8YirsrUff6HoIbVWZkMHWmkKo4anYlrhFt1gsCXWvouu0m2uRCMVDKHxzjSKW+msZqhflZRNtFSQJCJI1/QYYuR6ENk+eDfNAW6RtG2c7iQkrH21UcrZQ8mWFoxcFyerEtQVDjXASyYdCVsZV/cAA=",
+  "color": "#5b535a"
  },
  "assets/images/people_old/postdocs/yun.jpg": {
   "hash": "1214da97",
@@ -2253,7 +2539,9 @@
     320,
     "assets/opt/people_old/postdocs/yun-1214da97-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBQCdASoUABoAPt1epkyopSOiMAgBEBuJQBYdg9LlOsx/XMBrg3eYd6r7g6dy6TFAgAD+FjHyM2tGM+n9ZyF6toVxabjnKN02NgDKxn3rBAfr8jMNB+sjjmGFgvOHk56GZBrOcOO449RvUoPiB+0WrrQZmYVt4eEfWGWbKaHuE8TkHti3QSorIF/3EMZp1DgRMd2rRJNr+W22TrrsOB+x77lYi0MPmCVndAAA",
+  "color": "#7b6e5e"
  },
  "assets/images/people_old/undergraduate/catherine.jpg": {
   "hash": "e00ed275",
@@ -2269,7 +2557,9 @@
     320,
     "assets/opt/people_old/undergraduate/catherine-e00ed275-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoUABQAPt1orFEopaQiqAgBEBuJQAAE1gHH1m5adzGm7cLtPBJ6MAD+3ukcKq2ukNWloqukgMCSfegIxTW+tE7jo+5PJDyofLYpg3vdMZVVERg/nO4jjedOv1XAFNiL/gAQZMXo/IhRXaN7nymvRORW/H1zOpgZgbOQYU9b2ek4AAAA",
+  "color": "#a78882"
  },
  "assets/images/people_old/undergraduate/chris.jpg": {
   "hash": "152395ea",
@@ -2285,7 +2575,9 @@
     225,
     "assets/opt/people_old/undergraduate/chris-152395ea-225.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAQBQCdASoUABwAPt1cp0yopSOiMAgBEBuJbACdKLNVACg0HydhwxDOb8sG0AVVNmwAANsLjHEWVdOaoZzZQT+dzrhkcSvh0lEmDxtjEiyXeDZmNBovm5vbi47Hd0u1d8E/APVMTe6ePGljjSLFGK+ENRBKRpFbat7sAEVKMEZV7N5ewa3GbMFsYQX/JSN+J+iriezCT6qf1V1q2/VMhTFkRY9CtECPSX3ds41fB2n9shfOnLT60BZR/axIAAAA",
+  "color": "#8b7772"
  },
  "assets/images/people_old/undergraduate/chrisBeeler.jpg": {
   "hash": "4985728a",
@@ -2297,7 +2589,9 @@
     105,
     "assets/opt/people_old/undergraduate/chrisbeeler-4985728a-105.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAAAQBQCdASoUABsAPtVWoUyoJKMiMAwBABqJagC7AYxYxtD/x6TTU/ZZ77LSp9oxiT1wAP72Ejop8fV6v8TWi6h/BVsuNshAZLD7inbHYADLQKJ9A3CbkK2ZX07WO4RuW1B5aVeaWMv/Mc9zPUF81JI8WeGApLewvd2JS0/9cAlwa4Yo/fIONPqr1O4sjdiZdUDvK9IM6bUVVhxErPkasE7O2Mm2tZQtXT2F9O16ZA6wvCzzO3qqEE/ncmT21LjL+aTn6VIG5iRchK7P7HaYfjIegAA=",
+  "color": "#c9a7a5"
  },
  "assets/images/people_old/undergraduate/craigcollins.jpg": {
   "hash": "0cf6c383",
@@ -2309,7 +2603,9 @@
     99,
     "assets/opt/people_old/undergraduate/craigcollins-0cf6c383-99.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAwBQCdASoUAB4APt1iqk+opSOiKAqpEBuJZgCo9Auyw1Y8GjY4eZjoY05nCG20sA3j4AD8pv71VCwwyZ/UIIMVqvbhvAOIh55aGVyrHsPBRmUBdKpfS+pCcrE1C07HP4L5fYeZaJH6+8zFpHDpnLkExQ/ygQO5nMoDLw56StKDki8Y30K32hDeq4bT4PGHu7DAF3OwqYnIY/L6tEbE6YHVntlh8uXgjyuLaOrYfKztasuE+2bfdXyPhYId/Z50awsFzB2lsAA=",
+  "color": "#adb28d"
  },
  "assets/images/people_old/undergraduate/Dowd_Teal.jpg": {
   "hash": "be6c0924",
@@ -2325,7 +2621,9 @@
     320,
     "assets/opt/people_old/undergraduate/dowd-teal-be6c0924-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADQBACdASoUAB4APt1cpEyopSOiMBgMARAbiUAXyQId/jGxOC1yHC8DAvj4Nv0HwAD+8MTYErE8FGg/grpklxhkmoa8mvU+f0FLskZHD9WGffhco9TJf4bX+v3lqSuVowmBMWaIUQp0lgQEOigtiAHDDkwmMGEKag8Exk1Npra2f1bjZAemSuogiVn8kloPYdJMfNIyQbtcW+xGmQ6YLt2hdKVL8sAAAAA=",
+  "color": "#3f332a"
  },
  "assets/images/people_old/undergraduate/feinstein.jpg": {
   "hash": "0525486f",
@@ -2341,7 +2639,9 @@
     320,
     "assets/opt/people_old/undergraduate/feinstein-0525486f-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADQBACdASoUABYAPt1kqU+opaOiKAqpEBuJQBfnAe/+TfBNtot/th1d/rYwZRCQkAD+72H5jDpezrtgwfpgt8EAj53zzPVXLW4LUdIpxypOc7zsWJAVZ54/GcpzwJeZT/gPHQahkOz2Q/N+/Q7cvZyKaidER/HXpHtJfdVQBE2a5a+9nmTWsMgaSbNikGY7GUQmiVzsr2HJiFU3m6LytzmrnX0GtF7YoDeKjgeCUy/hC5sznW/BEH1GgdQmESAAAAA=",
+  "color": "#73645c"
  },
  "assets/images/people_old/undergraduate/frech.jpg": {
   "hash": "d072b927",
@@ -2353,7 +2653,9 @@
     120,
     "assets/opt/people_old/undergraduate/frech-d072b927-120.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwBACdASoUABQAPt1kplAopSMiqAqpEBuJZQDJEAxdPgvEFz5RFs/fhIczRR0owAAA/uJeHREp7d1UblXRKC3NKinfzXlDZ0ayK2xEK4KsHNKIECr9D5vXPsJJl+qqEDkEzrCLGGWhVlEx8WUN321HehWw5kEjaDtb3Jg+9sbxjLjVUB1M9h1oT5KsXKCNIdjvu2nmLzcpxEQ5QFsgmv6jS8uxb2GAAAA=",
+  "color": "#999498"
  },
  "assets/images/people_old/undergraduate/Gary.jpg": {
   "hash": "2fc17e74",
@@ -2369,7 +2671,9 @@
     320,
     "assets/opt/people_old/undergraduate/gary-2fc17e74-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACQBQCdASoUABsAPt1kqU+opSOiKAqpEBuJYwC0+f/gGwTScWSiWA+lSk2NFP7pK8imSrL5UAD8CARnrfvZvRpkqkCo47w9ICWRatYXe1Y975f0Gd6odb3NrTRr+hwebBjTT1YjZ2rbjPsNWs2k7EXOs2+Ih16n2VL/Voc3Kmy9kbFBUrhIwDV0oAhXdsdGsoGJC0UDx0qb0960F1QR2VL5eB+0jkO9lms8Z7WsBm6t97Vx/jf2DNdOJL9Y8LIp08GSXiH6yqheVRSiw924nAAA",
+  "color": "#494649"
  },
  "assets/images/people_old/undergraduate/JonghyunKim.png": {
   "hash": "9a6b8631",
@@ -2385,7 +2689,9 @@
     320,
     "assets/opt/people_old/undergraduate/jonghyunkim-9a6b8631-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADQBACdASoUABkAPt1gp02opaOiKA1REBuJYwDE2BBcjxWeC+1V2jd+Od8uI3KG1gD+Y+01xPBvuAqQ2076N1ENaOFh0oUEm1Qh8Nswq3WfydeUZCtjy5gSQNqLnRd4aOv7OpU/OFweuBDBPfJ5kt9DfTJR9HOW85tixXnRY1AJSbiSC8BKbhyIo6kavbNfNwYRyrR5tVMDYqzHNiPaIsQnWYAAAA==",
+  "color": "#696773"
  },
  "assets/images/people_old/undergraduate/keenan.jpg": {
   "hash": "52db0442",
@@ -2397,7 +2703,9 @@
     104,
     "assets/opt/people_old/undergraduate/keenan-52db0442-104.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwBACdASoUABMAPt1mq1EopSOiqAgBEBuJYwC+YaAAMOfNODrtxzpSASwuA/xqxMAA/LTNQzFMAD1+aMv4COIT95YcUdnMkHUYZHhJW8BjtcaY3SBx3SCjEksD0KEMVE3FBcmRNPVsKcJ9/urY0gqSeF3f2za50fr+DkqJ2tDwxNbmPA8WXDjenVi1D/S0sX7Kfz8fqr63Tvl9sxLEgZ7skXnaiDeAAAA=",
+  "color": "#a19184"
  },
  "assets/images/people_old/undergraduate/kenzo.PNG": {
   "hash": "9585f855",
@@ -2413,7 +2721,9 @@
     320,
     "assets/opt/people_old/undergraduate/kenzo-9585f855-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBACdASoUABsAPtFWpUyoJKOiMAwBABoJQBgbhDueEKMH2LhH2rv1+hMgnrVDCwAA/vKhfx9R+jNtjgYPZ4XfJVJED0Em6ly00jo005Gsauqh6NVlo/iAAeKN6uLAppj9Y13MCHD5xwoQ/5rum/aSR9cF8/SUC0tJUr/dB7GuGpQNHhYG3aJkgGSrWotXXqOJIKuFwfkubpMzND9FwTe3vcIOGpFFWtYIWQ8F5l7DknWMsJ+xDBpnQllAAA==",
+  "color": "#4d403d"
  },
  "assets/images/people_old/undergraduate/Lauren.jpg": {
   "hash": "14d429f2",
@@ -2429,7 +2739,9 @@
     300,
     "assets/opt/people_old/undergraduate/lauren-14d429f2-300.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASoUABkAPt1ep04opSOiKA1REBuJZwC2yBI/2jXrN/UgrS1qeL8TtXZOALBAAP54EdRZfYt4svqkuDl9IXwCqn4FAfsGptDAyuBMV5DXjnvjau53St6y+hSGUdLznFOvndQjrHL173/DQDjrebjCOybWsAFgFOiBKBzBQ7H0jHzxTKJp/7P1Y5BVI2Y4Z/5Sh89Gk2/4vsgAAA==",
+  "color": "#706e7a"
  },
  "assets/images/people_old/undergraduate/Le_Yu.jpg": {
   "hash": "78a62b32",
@@ -2441,7 +2753,9 @@
     108,
     "assets/opt/people_old/undergraduate/le-yu-78a62b32-108.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBQCdASoUABkAPt1kqk+opaOiKAqpEBuJQBihUAAwTXO7zWJ9CPUm7KOEVL4EvTp0dWkAAPxQNyw+yMdkUHLIHbmTN97lP2fy7jUjs68dlckdfHZ1gn5ctaEKS2/lPKGlVZYChqseVNDY3hpSrGca0p+AogPi38mbyi9QjeZtPuxVjxMSXX4/imyrBnBPVyBHoaBvQwt3J7tuOX92IVi/dYoH4AWYWSNBoloLwAA=",
+  "color": "#7f8482"
  },
  "assets/images/people_old/undergraduate/lucas.jpeg": {
   "hash": "d27ee0a5",
@@ -2457,7 +2771,9 @@
     320,
     "assets/opt/people_old/undergraduate/lucas-d27ee0a5-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBQCdASoUABsAPtFOokyoJCMiN/qoAQAaCWoAnTKEhvnQiEyjDNOc5Hl7DIcnjkvxbGaoAAD1v14UGZHZKB8L7LLXc28t73NoiTXelu157rooPwp+HEbtBpHWNJM7PijT9FYFG6+mlk8pdkpu2So/rMnkHGu4CYBlUDN80WFDDTuPgLQPg2KEnArSOmvfycFmKfHaqgfPe/xWkCLCREw0dBUSQjfkAdXbXQKyP7nweoXe8y+lcsXbHHi4vgAA",
+  "color": "#7b634b"
  },
  "assets/images/people_old/undergraduate/OuyangJian.jpg": {
   "hash": "c3cbb1bf",
@@ -2469,7 +2785,9 @@
     120,
     "assets/opt/people_old/undergraduate/ouyangjian-c3cbb1bf-120.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBACdASoUABcAPt1eo0yopSMiMBgMARAbiUAWnTF9TKsc/JzcU37a96l9YAAA/vTeycyUvCmYnV9Cg2HabwzUxdgnIDNaIarxCSe8UuL7qcMQkLW9GPwnex0pmZtKzoHkk1mJpBSB7ZUsr3O1o/DHu/Hvt8dMbwzakP4K2v8f8O4YAmmCwiD3Y8FyctCt1XZS8CjwEccgsQAA",
+  "color": "#c9bab4"
  },
  "assets/images/people_old/undergraduate/Oware.jpg": {
   "hash": "75ff3d78",
@@ -2481,7 +2799,9 @@
     106,
     "assets/opt/people_old/undergraduate/oware-75ff3d78-106.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBQCdASoUABQAPt1mq1EopSOiqAgBEBuJYwC2yA6y63fSDiuAI0UAeeyym5BqnuLAAP7tYCRpdl+bhYHe6EWd+ilU0EdUgUHos2O4OBb6DxXEiHsG6emFII+zHrY1Am2qU8wOWgXcE5/LffXzOFo3sgp5YWwowE279AMsVJZFACIA6dhpGwqxZ2OjNcAB4FyMhPu0dZAvDGXk/wTUWOuApJjYdLNCRw8gAAAA",
+  "color": "#928388"
  },
  "assets/images/people_old/undergraduate/Sarah_H.png": {
   "hash": "0a5f602f",
@@ -2497,7 +2817,9 @@
     165,
     "assets/opt/people_old/undergraduate/sarah-h-0a5f602f-165.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAACQBQCdASoUABgAPt1orFEopaQiqAgBEBuJYgCdMtP3WCGccjZ2ULTT/M4bEZqoYEjnFNnT4AD+wkji3ttaCXC51T0tBDvh4CMH+VbOBxJVf+7QmbONh4IJ8S7cZcMvrAh6MuTQwg4TZzyaAkO7l2ocrKt4YW7YJ2oPG4cXsMmIsdssXkqy1fqNAdnQs4u/BadPOv4D4X9K1xlv7Z6Sd/SqDuGpQ+gAUnkZQvvo35c76ySTuO7bg/YVBRAKBZHoaHJBNFiUaFZk4rw0UK3Xak3G2rhjqqq6V2NfCVwA",
+  "color": "#8e8181"
  },
  "assets/images/people_old/undergraduate/ScottJ.jpg": {
   "hash": "855e34a3",
@@ -2509,7 +2831,9 @@
     104,
     "assets/opt/people_old/undergraduate/scottj-855e34a3-104.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwBACdASoUABQAPt1eqE2opSQiKA1REBuJYwDE2YwwZlj1kELPlsXycz2O8H0tVAAA/u1MVgsHXREqsqjBl/IYmRuV/9lIfe++YB8gGjJo9GUuEOQdm9wWGHMCgW35KDN0e3iGSyrhyvVQGnbMXQeTYNuC7ngip2p3wscXWwOVaz/aIWctQ2qMnKYdagk5ftr/2GAA",
+  "color": "#b9a7a4"
  },
  "assets/images/people_old/undergraduate/ShadmanJubaer.jpg": {
   "hash": "af2369e8",
@@ -2521,7 +2845,9 @@
     110,
     "assets/opt/people_old/undergraduate/shadmanjubaer-af2369e8-110.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAQBQCdASoUAB4APt1apEyopSOiMAgBEBuJaACdAB6/2VrLehTS8ErZa+j++g1w17xgANqghHeoMC/Sm3NoLM7J2uJH1+Qz8QmW538icxivTBKHJ92HHFAieg54GTgkee41PTDzbsxnKylbH8RQaFJpURlLkrealbs87QE87hOxKiuBhvB7BU69VWLJptzjYHnBHEtZq5qIVxjSy6jzKBY2TY5MmXUfw8e9BqvBziKWiNOastnliOc6Iyt4o+7QAAA=",
+  "color": "#a9a48b"
  },
  "assets/images/people_old/undergraduate/Tong.png": {
   "hash": "2a8ff079",
@@ -2537,7 +2863,9 @@
     223,
     "assets/opt/people_old/undergraduate/tong-2a8ff079-223.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBQCdASoUAB4APt1cpkyopSOiMAgBEBuJQBajYdBtb1Ur9LO0/A48jVvl+Xs718A8HfAA/l7hW0OpEQDnDz4icmrGqd3X+Ol+ZUNLPl0Q2KiImuxPrTjOLe3ls6B/rJ2NskBSF4yjJcLu+LW/fPaJOqaNmbezm12wXXKFNRgS+5tlWceazVRLHos/qEYZiy0grtpdrwoc78IrqfQRGyEWVQ6WuBlW8cQAVXERDQAAAA==",
+  "color": "#756b6f"
  },
  "assets/images/people_old/undergraduate/Tyler.jpg": {
   "hash": "b22cf6ab",
@@ -2549,7 +2877,9 @@
     104,
     "assets/opt/people_old/undergraduate/tyler-b22cf6ab-104.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBACdASoUABMAPt1ep04opSOiKA1REBuJYgCsM2QBgbRqwiUX/6XNwhn2f0jXAAD+6PBhcEK7vAg0d3pDebnnIqL/vaLMknAWD0os/jbP4ptVfLxnSmvIicPBLKISCqZa0feS79eHwLOpbw3j7gPxfaJx1p1U6DDvmI5Y6yaVOrfILJEQsQgGQAA=",
+  "color": "#7e6a66"
  },
  "assets/images/people_old/undergraduate/WookjinChung.png": {
   "hash": "c3a669f3",
@@ -2565,7 +2895,9 @@
     320,
     "assets/opt/people_old/undergraduate/wookjinchung-c3a669f3-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAACwBQCdASoUABoAPt1apUyopSOiMAgBEBuJYgCzgYzG28VB97oZvM/O1rXaUNlwqVuUaEXT2gAA/vTTxh/ULW6oLZuHeru/nSnMxFOayTTmQ/8vSw6GvKlrBr9ZfrmPfbN2pHntW7C2/ddIXfRF2cqA/jwJvjUzIx1F+rMIw2SN+i/W7VbcyG0ZTIaaXRyf2lZ/A6/LuU1p4slEzePBaJsLpurWeDmuEmBhZAEE5VZ53ARXNO1PPJeya5l7Dx6apxLx+i7viYzOAQEziMkcUwQ5eO5dApRjYUZMBHwAAAA=",
+  "color": "#857875"
  },
  "assets/images/people_old/undergraduate/Yang_Liu.jpg": {
   "hash": "7cc08a8e",
@@ -2577,7 +2909,9 @@
     100,
     "assets/opt/people_old/undergraduate/yang-liu-7cc08a8e-100.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABwBQCdASoUAB4APt1ep0yopSOiMAgBEBuJZgC9WB7AteBt+mitHbaYMmg2GXuyiGetvbMAAL1ZufKiFgV0NOhBzKFPFQBDtWwOtCZ6/ci+Hh1wqo7xRPA6Ss2s/GUbpDVI5YeIxIm/5qT96zmMWFfFSbLy3HnoABQGm/ELKlki8Y5pSq8YCdrEMLuXNoNGyeYddVHGvjtyQXwjvHAVzSkZu8HBh+KRRmHmmrrO2tPRMxJ9K0QwLYBx9ZdMnT1JX0MAAA==",
+  "color": "#77645e"
  },
  "assets/images/people_old/undergraduate/Yili.JPG": {
   "hash": "02b5f49e",
@@ -2589,7 +2923,9 @@
     124,
     "assets/opt/people_old/undergraduate/yili-02b5f49e-124.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADwBACdASoUAB4APt1ep0yopSOiMAgBEBuJQBhuAmdQAuZFjGOgkiS3PCysZ3MiVwAA+eLdvPzLRafmqfF9hQZjcJm/RSt0fXNgiqFcwxvmRuJCBVcgWPqbI+/b+uZrfU+hrSm81W54VFxT62pmeFoOspMcAw0yFSziqAWK+7Xlwqn0hRKlapI+LluTx5xSiNUdkBBCfSHsbxj5YAA=",
+  "color": "#595051"
  },
  "assets/images/people_old/undergraduate/Yisong.jpg": {
   "hash": "2b79e176",
@@ -2601,7 +2937,9 @@
     117,
     "assets/opt/people_old/undergraduate/yisong-2b79e176-117.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAACQBQCdASoUABoAPt1iq08opSQiKAqpEBuJaACdMoR1QBWTPXKJX8ym401TW04QXWKzEeJMoAD+05Q3PxaicyRkwp81aaT7K3ZQald4nC9u7n4caCMVaXMgK9yjkbpZbZynnjshIdo73cdhFiSkmaLwdafTrj24xzb0UN7DkyGbNtptFhvNIo3ZE5gr6FXs4uCZNXHzwGrusxG/gU3GD2zmTQRRKmdB5HyfHfo0pR9aWg8xhDRLiFM/KD1Owh46zMCzFEo9Z/gCKgBVNtwSb41AAAA=",
+  "color": "#b19a8b"
  },
  "assets/images/people_old/visiting/Anthony.jpg": {
   "hash": "8b1d2e06",
@@ -2613,7 +2951,9 @@
     107,
     "assets/opt/people_old/visiting/anthony-8b1d2e06-107.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBACdASoUABIAPt1Wpk0opCOosBgMARAbiWoAsOwRW4ubgBCJ97UjAKIjbcAA/tk1T3yUy3chRdpttACPiW8XPKGaM1q/rmJvgdrtIFEtbacQ/9EMpLgtUF10jBzEvGrvdUMFrzOTXqtnv2CVD3Ka+U3R7p5BpLXV3Lmgn+lU4CyXMyyT/OLQ4dDghg+AaBusEbP8JVZN1EoHzUzsn/KZ9JnODo2hteTHGsAA",
+  "color": "#755c42"
  },
  "assets/images/people_old/visiting/BarbaraN.jpg": {
   "hash": "43d8bdc3",
@@ -2625,7 +2965,9 @@
     106,
     "assets/opt/people_old/visiting/barbaran-43d8bdc3-106.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBQCdASoUABMAPt1orFEopaQiqAgBEBuJZgCsO/7AXOO7ueRQP0lWuJnCVVVN65Z8AADOOiEGbGylTFt94EAQyedHZjWldoLMVigZHDFZ6HCchYHFjdzc8MlD0ORQTjSaV0YAaJAYJpza7IVBeAFV1+38OxhHietzRJJDt8iD933tBrxWJBfxriQnNw1mwAA=",
+  "color": "#806e62"
  },
  "assets/images/people_old/visiting/Bin Xu.jpg": {
   "hash": "b4cbb394",
@@ -2637,7 +2979,9 @@
     150,
     "assets/opt/people_old/visiting/bin-xu-b4cbb394-150.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwBACdASoUABwAPt1ip04opaOiMBgIARAbiWIAAC52S5FqIkav5bQWDsQw7Q5gAgAA/ujoX2vwbjvbjQNbbXc7cMbZBXjhqxBV02Bg9jrCVcD8qUAjFteAF9zddAPwin/Q0U71g8kC2VnTy3odyMAgFJF7HBSmsq8wYfvPb6s23ccbO/yRrZmEddzF84AAAAA=",
+  "color": "#42332d"
  },
  "assets/images/people_old/visiting/carlos.jpg": {
   "hash": "3927c891",
@@ -2649,7 +2993,9 @@
     95,
     "assets/opt/people_old/visiting/carlos-3927c891-95.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBQCdASoUABsAPt1cpEyopSOiMAgBEBuJagCdINiCybHRf0svLHYjaB2VFqsXizWKLi7zAAD+xKbsX/WrOAK9+aNZnaFtvFO7RTrOVwB7IspAQnS9u1EZw/HaslGfvCa8rsxfzZCTXmoQFpt/YsO3U51IA7TG9T/156XYh46SV2icbrxmotSSQxDlibT6XTC3QaCuY3xVhAA4biQOUBEuHKD7XSvMxL/tzsh9TGcwEjt9eXg49KCRDnXFkPOy3gMUiA/hAAA=",
+  "color": "#98929d"
  },
  "assets/images/people_old/visiting/Cindy.jpg": {
   "hash": "56c3bc6f",
@@ -2665,7 +3011,9 @@
     187,
     "assets/opt/people_old/visiting/cindy-56c3bc6f-187.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABQBQCdASoUABgAPt1mq1EopSOiqAgBEBuJbACxHuN1sBDPwn45Tf7w0cOaAXBpQjKYRcAA/nyEqOCQiqs5Swsm0zfL3U8qY+4NwPpsMS8o8bA618UJFf+NSGPrJUeeTfCHbIKS/IPbSRXu1lGSaAPMb1hC3k52hmfhUOD/SKZhvQNloI3zuoHhr+QqJNfF7iLQyZKQO9G+wgb7MaUmIA+SEMIlWjZ+yn4nF0yBxK4CTS8ShZKoO8xLyXLPjwH4PcAAAA==",
+  "color": "#683b1a"
  },
  "assets/images/people_old/visiting/Fangshu.jpg": {
   "hash": "a25a43d3",
@@ -2677,7 +3025,9 @@
     140,
     "assets/opt/people_old/visiting/fangshu-a25a43d3-140.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBQCdASoUABcAPtFOokyoJCMiN/qoAQAaCWIAnTLog1eI6I07nTQFNSBD8Wt5xxKLjlkAAP7jRAad4o4TNPMsdqFZmIRqC3U8BaAbnbp+q5QtJLErwXU3rzh/p/ikVrIMoBkmC53hM4XwEpwUKaGIgDQI+vueoPDoJTDxipKAaxCTK5Kekff+J5+qdvK8GB83tXlOWIOGN7P1jSAAAA==",
+  "color": "#504852"
  },
  "assets/images/people_old/visiting/Feihong Xu.jpg": {
   "hash": "8e41816b",
@@ -2693,7 +3043,9 @@
     320,
     "assets/opt/people_old/visiting/feihong-xu-8e41816b-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAAAQBQCdASoUABoAPt1mq1CopSOiqAgBEBuJaACdMoAA5rFUe7RKYuOCcflzAgImEI/AAP5W13XOHurcal11piXi47UhJxcJNZ3iKbb513MhZGSZ+7LRGHRO3JEz+8QtZqEUrQvxbj0PyiuzDHxjD8Yw95lBOaDvKUp8NnKpqKuAsYs8AwEAmsZaW/RR2A8stazD/kMwAXepgk6lnJIcfGVx0B4Mqx9S8iETEwoniOuIJ7MahXiIdjrjxmkYhbaN8BRHZ2Fcfg3bvFTAfYz1t7Si2AAAAA==",
+  "color": "#ad9380"
  },
  "assets/images/people_old/visiting/Felipe.png": {
   "hash": "3d1f4156",
@@ -2709,7 +3061,9 @@
     320,
     "assets/opt/people_old/visiting/felipe-3d1f4156-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAACwBgCdASoUABwAPt1co0yopSMiMBgMARAbiWYAnS91uFoI+4QUvKKodDsMflwcfmea7IpxaheGltHR7mHSAAD+k6J+5VsVZks/qRoQP9uGp2ug1awtBtrK3d70p3KTwOD2/d4cXvrPwtZ/GXMk0yz+YbZELSgI0wrT2G5ljv4j4SGErvKHdijhp20UK4YgN6mSX8slS3HDR7xdYqnz5hdnfvcQ3YF7z135kNupIVGgd+2SCW8VfGb3K/IEc6CjYjNXqBJVcmFgOOViROuVSy3IWAOFMwt2rufxE/dOYfFiL5/CCW2U1NAA",
+  "color": "#947c69"
  },
  "assets/images/people_old/visiting/GeYang.JPG": {
   "hash": "1bd3129b",
@@ -2721,7 +3075,9 @@
     113,
     "assets/opt/people_old/visiting/geyang-1bd3129b-113.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBQCdASoUABsAPt1irE8opSSiKAqpEBuJYwCsMuiBqCyOk5i0bNwWLUcJ8u+cQztRYAD+5yGsRw0zchP0r7Pqy4aZG0LPL/CuoJ/pzHfj4p4q9l7NOQ4mAhecMIiCdNU0CAJOB5Daq/8XGpgdF3yI8LpSPlf2wE0nPloum2LFLIW6OusrzmK+r1z3Fo5KseBi5Qc8R1Bb3eOQ3qRQ55UeD65L9emHYuA4AAAA",
+  "color": "#776a65"
  },
  "assets/images/people_old/visiting/ikhouane.jpg": {
   "hash": "89eccf57",
@@ -2733,7 +3089,9 @@
     150,
     "assets/opt/people_old/visiting/ikhouane-89eccf57-150.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBACdASoUABYAPt1gpk4opaMiKA1REBuJQBbZAdZXbm4pOp8sPRmX3fL14UXaAAD+2W+m1so6Y4liTAKuIszjDnFzxMW8C80Hnrqg3bDePK1wAyAqdrVuH63QyYS2O9fwHAV0iLdpOFKbpKio+Uo90mejg34UFuHgNJ2Nia+OThBNZdahWccmW6IxOkT8QjRN0walSVT3WqKGBNFkxcNp8PAfgAAA",
+  "color": "#897364"
  },
  "assets/images/people_old/visiting/Jeff.jpg": {
   "hash": "c7c4ae02",
@@ -2745,7 +3103,9 @@
     84,
     "assets/opt/people_old/visiting/jeff-c7c4ae02-84.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBQCdASoUABQAPt1mqFAopaOiqAqpEBuJYgCxHxgBgmj7A/+ClRMoOjYV4s23u/2CAAD+cSsxAz0c6aS3jVFWmrg9yvRiP7X6B/iTMuKMHSksWUE26iTc/80ASaY4CQYtWnv4awp/cXOZbA0+y/ehaIxlRr2gMMKzzp2bu9gHWwhkXp3gqrS3sFoJglyeH6lXSqzYkXNO4AAA",
+  "color": "#9e9f8a"
  },
  "assets/images/people_old/visiting/JieLiu.png": {
   "hash": "5e170040",
@@ -2761,7 +3121,9 @@
     320,
     "assets/opt/people_old/visiting/jieliu-5e170040-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAAAQBQCdASoUABoAPt1kp02opiOiMBgIARAbiUAAEF+Hcl6fnIaMhNFG0LFtLyiFDJMgAP6NPPI+nSBsgbWUgIpvZsRLAF0eHJDD7wRFQgui9bIvF1aWfNkX6wsMng9OFH/oPLD87N8BTTb4OmMgZeMxISxO3M0ipwVuTUEHSj9rkw0CdZRiuZL7mxeU3lFidL8PPQmOV2Al4r99nZKiqA5e32e7vQ3RK1c00aSOT0XkZqkSO/uRPLcphnGo/RmUAlp5+Mlb/pS2FclPvqRYDJqjYmUlXZMYCiDcAA==",
+  "color": "#9b897b"
  },
  "assets/images/people_old/visiting/jun.jpg": {
   "hash": "a6e5b3bc",
@@ -2777,7 +3139,9 @@
     295,
     "assets/opt/people_old/visiting/jun-a6e5b3bc-295.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADQBQCdASoUABwAPt1eqU6opKOiMBgIARAbiWoAwzXcAHDAWGDDh72P5e8rYXcbNl1mOndAO9BAAP7038Shv6JgxZOXF88k8xSQpmJ5I73XrFX7myE37L5kQQg7pYgNmEtU1Mu7pFrQFQzlxq6491cRiCVpK3067p6tWWK/ysIPL9wLpvdEJdO3yFO9hTMqmLcaTIutr+Tonw4ulaeAaXd4WJTQzwuVfiAAAA==",
+  "color": "#c7bbbd"
  },
  "assets/images/people_old/visiting/Ken.jpg": {
   "hash": "cf2fa373",
@@ -2793,7 +3157,9 @@
     320,
     "assets/opt/people_old/visiting/ken-cf2fa373-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAwBgCdASoUACAAPt1epkyopSOiMAgBEBuJbACdMoR1cKlCEhcyifnN7/prfS/Uogvn2OxhL+9LLdKAAP6M7y+J7/kx1cBPPQnrrHLpkm/1Y9++Yc99Mp3uGir/zfpi9dfowWUa3ofEbm90/71eJ983AYRoFdHChts1dhbkPYVb3P07mpJG6I12byUbzCMxI7OLZAqxKD4QJWwVsrK0TwzeBaBKJBDBChIpgtIW8sYgHiUYpbp8H7O0Gh8V+dQA18tF6dAA",
+  "color": "#6b6b6c"
  },
  "assets/images/people_old/visiting/Kohei.jpg": {
   "hash": "bd2c9c6b",
@@ -2805,7 +3171,9 @@
     107,
     "assets/opt/people_old/visiting/kohei-bd2c9c6b-107.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwBACdASoUABMAPtFYpkyoJSOiMAwBABoJYwDA3CHf/wut8OWb1E0CmaWT3/d06AAA/vKikji2+XE2WE/2bloHCFbnaGAyHzQsUL1XCT76EBadYUBB1BCH07WSXBOwfaXG1n/PqW+ETBwOzvl8K3AkBx92LK/lJTI/2dajEL71YAAA",
+  "color": "#453e3c"
  },
  "assets/images/people_old/visiting/LinLiu.jpg": {
   "hash": "32cd0177",
@@ -2821,7 +3189,9 @@
     320,
     "assets/opt/people_old/visiting/linliu-32cd0177-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASoUABQAPt1mrFEopSQiqAgBEBuJQBkXE2kAEDMFcsPr+yl/v7CiqXQk22HOgAD+9NWvnPaHdAhyUoYWTRMnVloGPiY4ifdJonvy32E4I2Hroc2mu8hTZk+N1NAs5PPboe3rOfwnuXdTkgxPoDvGfE9zUSwXrBPYVL2kpoYgtIY9rvU9MQUfiTgN3e/9n7z2WidbnDcjpaDr0TgWP/lnP4XoiTNtq0kk2OW7u+sHcEA51AHHxe0/FigAAAA=",
+  "color": "#a69b9a"
  },
  "assets/images/people_old/visiting/liuj.jpg": {
   "hash": "433f4a6a",
@@ -2833,7 +3203,9 @@
     155,
     "assets/opt/people_old/visiting/liuj-433f4a6a-155.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBACdASoUABQAPt1mqlEopSOiqAgBEBuJZQC/OBEI8tuz6nrQBqTfHc8/wAD+5ysFlJ83BsE+Rep7mHPDyJhbukcvQ61y0Qu2UeNzBlIMv8/Mb33WViIL4C3EoKdcosyq7suCJ0OosSVCS+AAAA==",
+  "color": "#cec4bc"
  },
  "assets/images/people_old/visiting/Luca.jpg": {
   "hash": "9a1ac671",
@@ -2845,7 +3217,9 @@
     107,
     "assets/opt/people_old/visiting/luca-9a1ac671-107.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoUABQAPt1iqU+opSOiKAqpEBuJQBjPgZMnrDTnFZudv7ocZsG//ZwA/sv61Zi6t1VtX7C3xVP9KxaRTTt6QPKkw1ZH3BWE4ifbaqKM9EXtED/01NOyxvhzMJ8uDoehwz+OlcjaZ9Bxip/Yp0XU+OefEKuxeDR7Aw4RIb3rVTJKS98gbcAAAA==",
+  "color": "#6f6357"
  },
  "assets/images/people_old/visiting/manolo2.jpg": {
   "hash": "164801fd",
@@ -2857,7 +3231,9 @@
     101,
     "assets/opt/people_old/visiting/manolo2-164801fd-101.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoUABMAPt1mq1CopSOiqAgBEBuJYwC7AA95KUoDX2RfvUIV2kHoAP7qle+2l4E4567tWXMUBzifvbqoPVMiOiVBGK1hqqZ2fImwGlBpZflmJC4krfuYlU/C3EAgs1LnR3hWRp0SDCqBmh7FxFn/Su6y7SMKFAlX9Nldu5oI9K5DKiAA",
+  "color": "#aa9b90"
  },
  "assets/images/people_old/visiting/mauricio.jpg": {
   "hash": "1cc23533",
@@ -2869,7 +3245,9 @@
     150,
     "assets/opt/people_old/visiting/mauricio-1cc23533-150.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAABwBQCdASoUABYAPt1iqk8opSOiKAqpEBuJbACsMt9OABKb+I3xxuvNEQT4VaSoqwDq5iqAAP3RgZEfpbWXhGuh+E4uAbSpZmZBmjTgbWM8ivsX+asusRT7vKM43z7+95vFkNkJdwPQCWOwKp2D0XO9tD7w8Q+S14DvtSlWokBJdpNoLbl/fIpvIwGSTr5mTHtuiAc8YK4j1cqgvQ+bKhw82L0BchAhUsKLCw3D24srn8erm2L0+AdOD87u+JweAQASR4fPQK1xpsNWWwWe80BNLEwAAA==",
+  "color": "#967870"
  },
  "assets/images/people_old/visiting/RedLee.JPG": {
   "hash": "d5c651ff",
@@ -2885,7 +3263,9 @@
     320,
     "assets/opt/people_old/visiting/redlee-d5c651ff-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAAAwBQCdASoUABcAPt1iq08opaQiKAqpEBuJQBYj5i3wADo4ygrEPBFzorbIMkc+RVv/gADOCuRskmVjOBEW50s4JjLxWEvYeSR4JcVw1x6NxorpjHYPI3sYYohkaYwUzM4V/yyop0YVdYFAg/hpDBQGPT4Gv0iqOdZEYBO5gJL9N4fmHYWape9pMfDHGkDTwza5YWooSmhQKlConG5/nw3g1gAxnpBh9Rl6KvB2cvYoywuRshntdSz3uYIcuMGtLdX3l+qxVrTbBzSWnDCiVUH/bQRUAA==",
+  "color": "#736557"
  },
  "assets/images/people_old/visiting/saraArango2.jpg": {
   "hash": "f91deb3b",
@@ -2901,7 +3281,9 @@
     227,
     "assets/opt/people_old/visiting/saraarango2-f91deb3b-227.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAQBgCdASoUACAAPt1kqE2opiOiMBgIARAbiWIApzSqA7g36L4B6WMLZAFG7MY01YFnjdV7jka1QAAA/qM1JrQKeoR+8gJAeFqcpuC1VeFfvD4j7U2ntDxeOkNf+wYvi5Z1mr5AVMBo3LaBo6hlAmhQvrl2wKBdfZZFwNV8URxkwrT6JgPLz8X58XaNN+B+YZK17ILFmjKrTaCsWFprZY1nht1SgwPdvwd3NjUcw/3C5cpVwVYUuhuX7XbefViDbHK6xqgjl6zOJho4MfBUfxLo4ZjpQyQVGNudjMg5rgA=",
+  "color": "#6f6258"
  },
  "assets/images/people_old/visiting/ShenKai-Peng.jpg": {
   "hash": "f8e72c26",
@@ -2917,7 +3299,9 @@
     320,
     "assets/opt/people_old/visiting/shenkai-peng-f8e72c26-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQBACdASoUABUAPt1iqU+opSOiKAqpEBuJZQC/OBBcj/b6trwil2riS4tFtdo+WAD+9N+Vc63b/w6TC/tkKUV57Jok+m2cOph3XeuLby9LsFHSXc0ZZYyW6E5vAE8RTNdGQJy9vOLOlqaYfciqkHjt3qewQoz3pp5AzK1gAc20hE1q/XbjXHTIq3CfidmE9hrODAAA",
+  "color": "#d4d2d3"
  },
  "assets/images/people_old/visiting/Sherif.jpg": {
   "hash": "ff88a691",
@@ -2933,7 +3317,9 @@
     320,
     "assets/opt/people_old/visiting/sherif-ff88a691-320.webp"
    ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABQBQCdASoUABsAPt1apUyopSOiMAgBEBuJZACdMoAlxA6PhgolS0RO5eyLvsNrCP/9VhwA7r0ryJNVpzJasAf69t1PiDWJoy7VcavmzrcFRxmwn+paxPY7lQ2qiIDC+9nIWiKcsAZdj7T4Ze24MmxR1KPeIyGJG9WZ1nq7zQ+zjbDiUzYOGMQxdL/blUCB5zSpxJkvNadVgxyA+Ks5uWcmcX8q/71DorZac/yvvxCVoCmR2k1vrB0JsY8lrJ9OIIuSC/AAAAA=",
+  "color": "#7a6c5e"
  },
  "assets/images/people_old/visiting/yunjia.PNG": {
   "hash": "5ddc77c7",
@@ -2949,99 +3335,9 @@
     320,
     "assets/opt/people_old/visiting/yunjia-5ddc77c7-320.webp"
    ]
-  ]
- },
- "assets/images/research/benchmark-marths-setup.jpg": {
-  "hash": "3c0f261b",
-  "role": "area",
-  "w": 915,
-  "h": 572,
-  "variants": [
-   [
-    480,
-    "assets/opt/research/benchmark-marths-setup-3c0f261b-480.webp"
-   ],
-   [
-    915,
-    "assets/opt/research/benchmark-marths-setup-3c0f261b-915.webp"
-   ]
-  ]
- },
- "assets/images/research/control-damped-frame.jpg": {
-  "hash": "b2bfadf7",
-  "role": "area",
-  "w": 864,
-  "h": 540,
-  "variants": [
-   [
-    480,
-    "assets/opt/research/control-damped-frame-b2bfadf7-480.webp"
-   ],
-   [
-    864,
-    "assets/opt/research/control-damped-frame-b2bfadf7-864.webp"
-   ]
-  ]
- },
- "assets/images/research/impacts-shake-table.jpg": {
-  "hash": "b0b5b0ac",
-  "role": "area",
-  "w": 1520,
-  "h": 1140,
-  "variants": [
-   [
-    480,
-    "assets/opt/research/impacts-shake-table-b0b5b0ac-480.webp"
-   ],
-   [
-    960,
-    "assets/opt/research/impacts-shake-table-b0b5b0ac-960.webp"
-   ],
-   [
-    1440,
-    "assets/opt/research/impacts-shake-table-b0b5b0ac-1440.webp"
-   ]
-  ]
- },
- "assets/images/research/monitoring-uav-facade.jpg": {
-  "hash": "e0251705",
-  "role": "area",
-  "w": 1758,
-  "h": 1099,
-  "variants": [
-   [
-    480,
-    "assets/opt/research/monitoring-uav-facade-e0251705-480.webp"
-   ],
-   [
-    960,
-    "assets/opt/research/monitoring-uav-facade-e0251705-960.webp"
-   ],
-   [
-    1440,
-    "assets/opt/research/monitoring-uav-facade-e0251705-1440.webp"
-   ]
-  ]
- },
- "assets/images/research/rths-substructures.jpg": {
-  "hash": "4f27334d",
-  "role": "area",
-  "w": 2000,
-  "h": 1250,
-  "variants": [
-   [
-    480,
-    "assets/opt/research/rths-substructures-4f27334d-480.webp"
-   ],
-   [
-    960,
-    "assets/opt/research/rths-substructures-4f27334d-960.webp"
-   ],
-   [
-    1440,
-    "assets/opt/research/rths-substructures-4f27334d-1440.webp"
-   ]
-  ]
+  ],
+  "ph": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABQBQCdASoUABYAPt1mq1EopSOiqAgBEBuJZQC/OBEKs2pj1GVKlLiViX2ExTlldfbeJaAA/vJ2RELZRrV/g/VOpyu0cWXxxIo87Lk1BOwv6Xhr6Er7vNK2D+xdyTibDdSD2v2KLu0gNbpp/IuHPMY+//M/mikjWwLiHTZJQEVgd3GmaKbCZH9lImFyfDfYs2IN590GKYWxUCszFdf9UMHOXfV5VMs4ChYvTBehYVo7SYPbyOULtjSqSK4AAA==",
+  "color": "#848482"
  },
  "logo.png": {
   "hash": "3bd1545c",

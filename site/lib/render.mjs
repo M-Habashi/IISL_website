@@ -8,8 +8,6 @@ const ARROW = '<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" ari
 const keep = (html) => html.replace(/\b(Real-[Tt]ime)\b/g, '<span class="nw">$1</span>');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const svg = (d, size = 20) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const PAUSE = '<svg class="i-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const PLAY = '<svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.6v8.8L12.4 8z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const SEARCH = '<svg class="search__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 
 // ---------------------------------------------------------------- shared pieces
@@ -220,7 +218,7 @@ function person(p, o, i) {
   const role = !more && f.role.length ? `<span class="person__role">${f.role.map((r) => plain(r)).map(esc).join(', ')}</span>` : '';
   const face = `<span class="person__photo">${personPhoto(p, o, '(min-width: 700px) 180px, 45vw')}</span><span class="person__name">${esc(p.name)}</span>${role}`;
   const card = more
-    ? `<button type="button" class="person__card" data-person aria-haspopup="dialog">${face}<span class="person__more" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="sr-only">, view profile</span></button><template>${personDetails(f)}</template>`
+    ? `<button type="button" class="person__card" data-person aria-haspopup="dialog">${face}<span class="sr-only">, view profile</span></button><template>${personDetails(f)}</template>`
     : `<div class="person__card">${face}</div>`;
   return `<li class="person" data-reveal style="--d:${i % 6}">${card}</li>`;
 }
@@ -364,7 +362,7 @@ function hero(d, o) {
 		<h1 id="hero-h" class="hero__title" tabindex="-1"><span class="ln"><span>Intelligent</span></span> <span class="ln"><span>Infrastructure</span></span> <span class="ln"><span class="hero__accent">Systems Laboratory</span></span></h1>
 		<div class="hero__show" data-slides>
 			<div class="hero__media">
-				<figure class="slide is-current">${o.images.img(first.src, { root: '', alt: first.alt, sizes, cls: 'slide__img', eager: true }).replace('<img ', first.focus ? `<img style="object-position:${esc(first.focus)}" ` : '<img ')}</figure>
+				<figure class="slide is-current">${o.images.img(first.src, { root: '', alt: first.alt, sizes, cls: 'slide__img', eager: true, style: first.focus ? `object-position:${esc(first.focus)};--php:${esc(first.focus)}` : '' })}</figure>
 			</div>
 			<p class="hero__caption" data-caption>${esc(first.caption ?? '')}</p>
 			<div class="hero__dots" role="group" aria-label="Photos">${dots}</div>
@@ -392,17 +390,28 @@ function seismograph() {
   return `<div class="seis" data-seis aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" focusable="false"><defs><clipPath id="seis-clip"><rect x="-2" y="-${H}" width="${W + 4}" height="${H * 3}"/></clipPath></defs><path class="seis__base" d="M0 ${H / 2}H${W}"/><path class="seis__trace" clip-path="url(#seis-clip)" d="M${pts.join('L')}"/></svg><i class="seis__pen"></i></div>`;
 }
 
-// Research areas: an index in two columns. Each area: number, name, a photograph or figure that
-// shows the work, and its projects.
+// A research area's line drawing (data/research-art.json) on a 16 x 10 grid: members as lines, nodes
+// as dots; white for the structure or the numerical part, gold for the physical or active part. This
+// SVG is what shows without the script or with reduced motion; site.js otherwise draws the same
+// nodes and members with the background particles (from data-art).
+function areaArt(art) {
+  if (!art) return '';
+  const opt = art.options.find((x) => x.id === art.pick);
+  const lines = opt.members.map(([a, b, c, dash]) => { const [x1, y1] = opt.nodes[a], [x2, y2] = opt.nodes[b]; return `<line class="${c}${dash ? ' d' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }).join('');
+  const dots = opt.nodes.map(([x, y, c]) => `<circle class="${c}" cx="${x}" cy="${y}" r=".07"/>`).join('');
+  return `<span class="area__art" data-art="${esc(JSON.stringify({ n: opt.nodes, m: opt.members }))}"><svg viewBox="0 0 16 10" aria-hidden="true" focusable="false">${lines}${dots}</svg></span>`;
+}
+
+// Research areas: an index in two columns. Each area: number, name, a line drawing of the work (drawn
+// by the background particles as the row scrolls into view), and its projects.
 function researchAreas(d, o) {
   const items = d.projects.map((p, i) => {
-    const pic = o.images.exists(p.image) ? o.images.img(p.image, { root: '', alt: '', sizes: '(min-width: 1000px) 600px, (min-width: 760px) 46vw, 92vw' }) : '';
     const topics = p.sections.map((s) => `<li>${keep(esc(s.heading))}</li>`).join('');
-    return `<li class="area-item" data-reveal style="--d:${i % 2}"><a class="area" href="pages/${p.page}">
+    return `<li class="area-item"><a class="area" href="pages/${p.page}" data-area="${esc(p.id)}">
 	<span class="area__num">${String(i + 1).padStart(2, '0')}</span>
 	<span class="area__title">${keep(esc(p.title))}</span>
 	<span class="area__go">${ARROW}</span>
-	<span class="area__media">${pic}</span>
+	${areaArt(d.researchArt[p.id])}
 	<ul class="area__topics">${topics}</ul>
 </a></li>`;
   }).join('\n');
@@ -413,9 +422,14 @@ function researchAreas(d, o) {
 		<ul class="areas">
 ${items}
 		</ul>
+		<script type="application/json" id="research-art">${artOptions(d.researchArt)}</script>
 	</div>
 </section>`;
 }
+
+// Every drawing option of every area, so that index.html?art=ABBAC can show the others (site.js).
+// Only numbers and the letters w, g and A to C, so it cannot close the script element.
+const artOptions = (all) => JSON.stringify(Object.fromEntries(Object.entries(all).map(([id, a]) => [id, a.options.map((x) => ({ id: x.id, n: x.nodes, m: x.members }))])));
 
 // A news card on the homepage: photo (or a placeholder), category, headline, date. The cards sit in
 // one row that drifts slowly to the left (site.js); without that it is a row to scroll or swipe.
@@ -424,7 +438,7 @@ function newsCard(n, id, o) {
   const size = im ? o.images.size(im.src) : null;
   const portrait = size && size[1] > size[0] * 0.9;
   const media = im
-    ? o.images.img(im.src, { root: '', alt: '', sizes: '(max-width: 640px) 80vw, 300px', cls: portrait ? 'is-portrait' : '' })
+    ? o.images.img(im.src, { root: '', alt: '', sizes: '(max-width: 640px) 46vw, 300px', cls: portrait ? 'is-portrait' : '' })
     : `<span class="ncard__ph">${o.images.img('logo.png', { root: '', alt: '', sizes: '120px' })}</span>`;
   return `<li><a class="ncard" href="pages/news.html#${id}">
 	<span class="ncard__media">${media}</span>
@@ -473,7 +487,7 @@ export function homePage(d, o) {
 ${researchAreas(d, o)}
 <section class="section latest" aria-labelledby="news-h">
 	<div class="wrap">
-		<div class="section__head" data-reveal><h2 id="news-h">News</h2><p class="section__links"><button type="button" class="drift-toggle" data-drift-toggle hidden><span class="sr-only">Pause the moving news</span>${PAUSE}${PLAY}</button><a class="more" href="pages/news.html">All news ${ARROW}</a></p></div>
+		<div class="section__head" data-reveal><h2 id="news-h">News</h2><a class="more" href="pages/news.html">All news ${ARROW}</a></div>
 	</div>
 	<div class="nrow" data-drift data-reveal>
 		<ul class="ncards">
@@ -481,7 +495,7 @@ ${cards}
 		</ul>
 	</div>
 </section>
-<section class="section recent" aria-labelledby="pubs-h">
+<section class="section section--card recent" aria-labelledby="pubs-h">
 	<div class="wrap">
 		<div class="section__head" data-reveal><h2 id="pubs-h">Recent journal papers</h2><a class="more" href="pages/publications.html">All publications ${ARROW}</a></div>
 		<ol class="pub-list pub-list--panel" data-reveal>
@@ -489,13 +503,13 @@ ${recent}
 		</ol>
 	</div>
 </section>
-<section class="section lab" aria-labelledby="lab-h">
+<section class="section section--card lab" aria-labelledby="lab-h">
 	<div class="wrap">
 		<div class="section__head" data-reveal><h2 id="lab-h">Facilities</h2><p class="section__links"><a class="more" href="${esc(d.home.youtube)}">Lab videos ${ARROW}</a> <a class="more" href="pages/facility.html">Tour the facilities ${ARROW}</a></p></div>
 		<ul class="tiles">${tiles}</ul>
 	</div>
 </section>
-<section class="section join" aria-labelledby="join-h">
+<section class="section section--card join" aria-labelledby="join-h">
 	<div class="wrap join__in">
 		<div class="join__copy">
 			<h2 id="join-h" data-reveal>Join the lab</h2>

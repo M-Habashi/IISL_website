@@ -60,15 +60,17 @@ export function createImages(rootDir) {
   const manifest = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
   const exists = (src) => Boolean(src) && (src in manifest || existsSync(join(rootDir, decodeURI(src))));
 
-  /** @param {string} src @param {{root:string, alt?:string, sizes?:string, cls?:string, eager?:boolean}} o */
+  /** @param {string} src @param {{root:string, alt?:string, sizes?:string, cls?:string, eager?:boolean, style?:string}} o */
   function img(src, o) {
     const cls = o.cls ? ` class="${o.cls}"` : '';
     const load = o.eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
     const m = manifest[src];
-    if (!m) return `<img${cls} src="${url(o.root, src)}" alt="${esc(o.alt ?? '')}"${load} />`;
+    if (!m) return `<img${cls} src="${url(o.root, src)}" alt="${esc(o.alt ?? '')}"${o.style ? ` style="${o.style}"` : ''}${load} />`;
     const srcset = m.variants.map(([w, f]) => `${o.root}${f} ${w}w`).join(', ');
     const fallback = m.variants[Math.min(1, m.variants.length - 1)][1];
-    return `<img${cls} src="${o.root}${fallback}" srcset="${srcset}" sizes="${o.sizes ?? '100vw'}" width="${m.w}" height="${m.h}" alt="${esc(o.alt ?? '')}"${load} />`;
+    // a tiny preview of the photo and its average colour show until it has loaded (site.css, site.js)
+    const style = [m.ph && `--ph:url(${m.ph});--phc:${m.color}`, o.style].filter(Boolean).join(';');
+    return `<img${cls} src="${o.root}${fallback}" srcset="${srcset}" sizes="${o.sizes ?? '100vw'}" width="${m.w}" height="${m.h}" alt="${esc(o.alt ?? '')}"${m.ph ? ' data-ph' : ''}${style ? ` style="${style}"` : ''}${load} />`;
   }
   const largest = (src, root) => (manifest[src] ? root + manifest[src].variants.at(-1)[1] : url(root, src));
   const smallest = (src, root) => (manifest[src] ? root + manifest[src].variants[0][1] : url(root, src));
