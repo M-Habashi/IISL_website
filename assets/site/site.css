@@ -11,7 +11,9 @@
 	/* lines (Purdue "Dust" at low strength) */
 	--line: rgb(235 217 159 / .11); --line-strong: rgb(235 217 159 / .28); --line-control: rgb(235 217 159 / .46);
 	/* gold glass: cards and controls are see-through, and the particles behind them show blurred */
-	--glass: rgb(235 217 159 / .1); --glass-2: rgb(235 217 159 / .16); --glass-line: rgb(235 217 159 / .42); --glass-hover: rgb(235 217 159 / .8);
+	--glass: rgb(70 57 22 / .44); --glass-2: rgb(92 75 29 / .52); --glass-line: rgb(235 217 159 / .42); --glass-hover: rgb(235 217 159 / .8);
+	/* solid dark gold: the footer and the person card, where reading comes first */
+	--gold-deep: #1e180b;
 	--glass-edge: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 rgb(235 217 159 / .16);
 	--blur: blur(6px) saturate(1.35);
 	/* Purdue golds */
@@ -74,14 +76,14 @@ html { scrollbar-color: #7a663f #0a0907; scrollbar-width: thin; }
 /* ---------- gold glass ---------- */
 
 .statement__panel, .area, .area__go, .ncard, .join__block, .section--card > .wrap, .pub-list--panel, .lead, .person__card,
-.pcard, .pcard__close, .post, .facility, .prose, .site-nav ul, .js .nav-toggle, .btn--quiet, .more, .tabs a, .jump a,
+.post, .facility, .prose, .site-nav ul, .js .nav-toggle, .btn--quiet, .more, .tabs a, .jump a,
 .seg__btn, .search input, .ptag, .pubs__reset {
 	-webkit-backdrop-filter: var(--blur);
 	backdrop-filter: var(--blur);
 }
 /* where the blur is not available, or the reader asks for less transparency, the glass is solid */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glass: #1d1a12; --glass-2: #27231a; } }
-@media (prefers-reduced-transparency: reduce) { :root { --glass: #1d1a12; --glass-2: #27231a; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glass: #1f190c; --glass-2: #2a2210; } }
+@media (prefers-reduced-transparency: reduce) { :root { --glass: #1f190c; --glass-2: #2a2210; } }
 
 /* ---------- page changes (site.js swaps the page in place; this is how it looks) ---------- */
 
@@ -310,12 +312,12 @@ main.is-forward { animation: page-forward 200ms var(--ease-out) both; }
 	.ncards > li { scroll-snap-align: start; }
 }
 .ncard { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--r-l); background: var(--glass); box-shadow: var(--glass-edge); color: inherit; text-decoration: none; transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
-.ncard__media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
+.ncard__media { display: block; aspect-ratio: 16 / 10; margin: .5rem .5rem 0; overflow: hidden; border-radius: calc(var(--r-l) - .5rem); background: var(--surface-2); }   /* inset in the card, so its border runs all round */
 .ncard__media img { --php: center 22%; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform 900ms var(--ease-out); }
 .ncard__media img.is-portrait { object-position: 50% 22%; }
 .ncard__ph { display: grid; place-items: center; width: 100%; height: 100%; background: var(--surface-3); }
 .ncard__ph img { width: 34%; height: auto; opacity: .55; }
-.ncard__body { display: flex; flex: 1; flex-direction: column; gap: .55rem; padding: 1.05rem 1.2rem 1.2rem; }
+.ncard__body { display: flex; flex: 1; flex-direction: column; gap: .55rem; padding: .95rem 1.1rem 1.15rem; }
 .ncard__cat { color: var(--field); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .ncard__title { display: -webkit-box; overflow: hidden; font-size: 1.05rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 .ncard time { margin-top: auto; padding-top: .35rem; color: var(--muted); font-size: .875rem; }
@@ -327,7 +329,8 @@ main.is-forward { animation: page-forward 200ms var(--ease-out) both; }
 @media (max-width: 640px) {
 	.ncards { gap: .75rem; }
 	.ncards > li { width: calc((100vw - 2 * var(--gutter) - .75rem) / 2); }
-	.ncard__body { gap: .4rem; padding: .75rem .8rem .85rem; }
+	.ncard__media { margin: .375rem .375rem 0; border-radius: calc(var(--r-l) - .375rem); }
+	.ncard__body { gap: .4rem; padding: .7rem .75rem .85rem; }
 	.ncard__cat { font-size: .6875rem; letter-spacing: .06em; }
 	.ncard__title { font-size: .875rem; line-height: 1.3; -webkit-line-clamp: 4; }
 	.ncard time { font-size: .75rem; }
@@ -459,7 +462,7 @@ button.person__card { position: relative; cursor: pointer; }
 
 /* person details (inside the lead card and the pop-up card) */
 .pd__role { margin: 0 0 .6rem; color: var(--ink); font-weight: 500; }
-.pd__edu p { margin: 0 0 .35rem; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.pd__edu p { margin: 0 0 .35rem; color: var(--ink-2); font-size: .95rem; line-height: 1.5; }
 .pd__interests { margin-top: 1.1rem; }
 .pd__interests h4 { margin-bottom: .55rem; color: var(--ink-2); font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .pd__interests ul { display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -467,11 +470,11 @@ button.person__card { position: relative; cursor: pointer; }
 .pd__contact { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--line); }
 .pd__contact p { margin: 0 0 .25rem; color: var(--ink-2); font-size: .95rem; overflow-wrap: anywhere; }
 
-.pcard { width: min(100% - 2rem, 760px); max-height: min(90vh, 720px); padding: 0; border: 0; border-radius: var(--r-xl); background: var(--glass-2); color: var(--ink); box-shadow: var(--glass-edge); overflow: auto; }
-.pcard::backdrop { background: rgb(0 0 0 / .66); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: opacity 320ms var(--ease); }
+.pcard { width: min(100% - 2rem, 760px); max-height: min(90vh, 720px); padding: 0; border: 0; border-radius: var(--r-xl); background: var(--gold-deep); color: var(--ink); box-shadow: var(--glass-edge); overflow: auto; }
+.pcard::backdrop { background: rgb(0 0 0 / .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: opacity 320ms var(--ease); }
 .pcard.is-closing::backdrop { opacity: 0; }
 .pcard__photo { transform-origin: 0 0; }
-.pcard__in { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 1.75rem; padding: 1rem; }
+.pcard__in { display: grid; grid-template-columns: clamp(150px, 34%, 250px) minmax(0, 1fr); align-items: start; gap: clamp(1.1rem, 3vw, 1.75rem); padding: 1rem; }   /* the photo a column on the left, the words beside it */
 .pcard__photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r-l); background: var(--surface-2); display: grid; place-items: center; }
 .pcard__photo img { --php: center 22%; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
 .pcard__body { padding: 1rem 3.5rem 1rem 0; }
@@ -559,7 +562,7 @@ button.person__card { position: relative; cursor: pointer; }
 
 /* ---------- footer, lightbox ---------- */
 
-.site-footer { margin-top: clamp(3rem, 8vh, 6rem); padding-block: 3.5rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+.site-footer { margin-top: clamp(3rem, 8vh, 6rem); padding-block: 3.5rem 3rem; border-top: 1px solid var(--glass-line); background: var(--gold-deep); color: var(--muted); font-size: .95rem; }
 .site-footer__in { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2.5rem; }
 .site-footer__mark { width: auto; height: 38px; margin-bottom: 1.1rem; }
 .site-footer__name { margin-bottom: .3rem; color: var(--ink); font-size: 1.2rem; font-weight: 560; letter-spacing: -.02em; }
@@ -618,10 +621,6 @@ body:has(dialog[open]) { overflow: hidden; }
 	.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.prose, .facility { grid-template-columns: minmax(0, 1fr); }
 	.facility__body { padding: .25rem 1rem 1rem; }
-	.pcard__in { grid-template-columns: minmax(0, 1fr); }
-	.pcard__photo { max-width: 132px; }
-	.pcard__body { padding: 0 .5rem 1.25rem; }
-	.pcard__body h2 { padding-right: 3rem; }
 }
 @media (max-width: 760px) {
 	.areas { grid-template-columns: minmax(0, 1fr); }
@@ -633,6 +632,11 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 640px) {
 	:root { --r-xl: 22px; --r-l: 18px; }
+	/* on a phone the person card is one column: a small photo above the words */
+	.pcard__in { grid-template-columns: minmax(0, 1fr); }
+	.pcard__photo { max-width: 132px; }
+	.pcard__body { padding: 0 .5rem 1.25rem; }
+	.pcard__body h2 { padding-right: 3rem; }
 	.section { padding-block: 2.5rem; }
 	.hero__media { border-radius: var(--r-l); }
 	.hero__actions { width: 100%; }
