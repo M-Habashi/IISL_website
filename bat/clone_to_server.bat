@@ -101,7 +101,8 @@ if not exist "%PUBLICATIONS_DIST%\index.html" (
 
 rem Repo-only folders and files are not part of the website. They are excluded by full path,
 rem because a bare name (e.g. "data") would also skip CPS_website\assets\data.
-robocopy "%SOURCE%" "%DEST%" /E /PURGE /COPY:DT /DCOPY:T /XD .git unused node_modules dist publications_modern "%SOURCE%\data" "%SOURCE%\site" "%SOURCE%\tools" "%SOURCE%\bat" /XF "%SOURCE%\README.md" "%SOURCE%\AGENTS.md" "%SOURCE%\SETUP_PROCEDURE.md" "%SOURCE%\.gitattributes" "%SOURCE%\.gitignore" /R:1 /W:1 /TEE /LOG:"%LOG%"
+rem "%DEST%\redesign" holds the proposed new design (https://engineering.purdue.edu/IISL/redesign/): excluded, so the purge keeps it.
+robocopy "%SOURCE%" "%DEST%" /E /PURGE /COPY:DT /DCOPY:T /XD .git unused node_modules dist publications_modern "%DEST%\redesign" "%SOURCE%\data" "%SOURCE%\site" "%SOURCE%\tools" "%SOURCE%\bat" /XF "%SOURCE%\README.md" "%SOURCE%\AGENTS.md" "%SOURCE%\SETUP_PROCEDURE.md" "%SOURCE%\.gitattributes" "%SOURCE%\.gitignore" /R:1 /W:1 /TEE /LOG:"%LOG%"
 set "ROBOCOPY_EXIT=%ERRORLEVEL%"
 
 echo.

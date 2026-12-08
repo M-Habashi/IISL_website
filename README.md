@@ -123,12 +123,14 @@ Steps:
 `clone_to_server.bat` uses `robocopy /PURGE`, which deletes server files that are not in the local repository. Before the first publish from a new machine, preview the changes with a dry run:
 
 ```powershell
-robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern "$PWD\data" "$PWD\site" "$PWD\tools" "$PWD\bat" /XF "$PWD\README.md" "$PWD\AGENTS.md" "$PWD\SETUP_PROCEDURE.md" "$PWD\.gitattributes" "$PWD\.gitignore"
+robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern Z:\entities\IISL\redesign "$PWD\data" "$PWD\site" "$PWD\tools" "$PWD\bat" /XF "$PWD\README.md" "$PWD\AGENTS.md" "$PWD\SETUP_PROCEDURE.md" "$PWD\.gitattributes" "$PWD\.gitignore"
 ```
 
 With the Cisco Secure Client connected (full tunnel), you can instead map `Z:` straight to `\\tools.ecn.purdue.edu\web` and skip vpn-box.
 
 Setup details and troubleshooting are in [`SETUP_PROCEDURE.md`](SETUP_PROCEDURE.md).
+
+The share also holds `redesign/`, the proposed new design (https://engineering.purdue.edu/IISL/redesign/), made from the `redesign` branch. It is not in this repository, so `clone_to_server.bat` and the dry run above exclude it; keep that exclusion while the preview is in use.
 
 ## Prof Dyke Manuscript Link Request Instructions
 
