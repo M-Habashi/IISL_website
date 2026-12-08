@@ -24,7 +24,7 @@ The IISL pages are **generated**. All content lives in `data/` (structured recor
 - `publications_modern/`: the "modern view" of the publications (React/Vite). It reads the same `data/publications/*.json` files.
 - `assets/`: files used by the IISL pages:
   - `assets/site/`: `site.css` (the look of every page) and `site.js` (menu, slideshow, fade-ins, publication filter, photo viewer).
-  - `assets/vendor/tsparticles-3.9.1/`: the particle library (tsParticles, MIT licence) behind the page titles and the whole page. `site.js` loads it after the page has loaded.
+  - `assets/vendor/tsparticles-3.9.1/`: the particle library (tsParticles, MIT licence) behind the hero and the page titles. `site.js` loads it after the page has loaded.
   - `assets/fonts/`: the font (Reddit Sans), hosted here so that pages do not call other servers.
   - `assets/images/`: the original photos. `assets/opt/`: **generated** resized WebP copies that the pages actually load.
   - `assets/videos/`
@@ -120,7 +120,7 @@ Commit the new files in `assets/opt/` and `data/image-manifest.json` together wi
 
 **How pages behave:** `assets/site/site.js` moves between the site's own pages without reloading them (it fetches the next page, often already while the pointer rests on its link, and swaps the header, main part and footer in place; Back and Forward keep the reader's place). Filters keep their state in the address (`publications.html?type=dissertations&topics=shm`, `news.html?cat=awards&q=housner`), so a filtered view can be shared or bookmarked. `pages/publications.html` lists everything; the older publication addresses still work and open with their own filter. Without JavaScript every page still works as a plain page.
 
-**Look:** colours, type sizes and corner radii are the variables at the top of `assets/site/site.css` (`:root`). The site uses flat colours only (no gradients). Cards and buttons are "gold glass": see-through, with the particles behind them blurred (the `--glass` variables and the list under "gold glass" in `site.css`); where the browser cannot blur, or the reader asks their system for less transparency, they are solid. The particle network is drawn where the markup has a `data-particles` element: the homepage hero and the top of inner pages, plus a lighter field behind every page that stays with the screen; visitors who ask their system for reduced motion or to save data get no particles and no animation.
+**Look:** colours, type sizes and corner radii are the variables at the top of `assets/site/site.css` (`:root`). The site uses flat colours only (no gradients). Cards and buttons are "gold glass": see-through, with the particles behind them blurred (the `--glass` variables and the list under "gold glass" in `site.css`); where the browser cannot blur, or the reader asks their system for less transparency, they are solid. The particle network is drawn where the markup has a `data-particles` element: the homepage hero and the top of inner pages; visitors who ask their system for reduced motion or to save data get no particles and no animation.
 
 ## Local Preview
 

@@ -398,7 +398,7 @@
 		return () => { cancelAnimationFrame(raf); clearTimeout(resume); io.disconnect(); };
 	}
 
-	/* research areas: the page's particle field runs behind the cards. Each card holds the points that
+	/* research areas: each card holds the points that
 	   make its line drawing (nodes and members from
 	   data-art, on a 16 x 10 grid): as a row of cards reaches the middle of the screen they gather into
 	   the drawing; as the row leaves at the top they burst and drift loose again. It follows the scroll
@@ -599,11 +599,11 @@
 		return particlesLib;
 	};
 	let firstLoad = true;
-	// the particles: behind the hero, behind each page title, and a lighter field behind the whole page
+	// the particles: behind the hero and behind each page title, the top of the page only
 	// (the counts are per 1440 x 900 of area)
 	const particleOptions = (kind) => {
-		const small = innerWidth < 700, page = kind === 'page';
-		const count = { hero: small ? 55 : 125, head: small ? 36 : 83, page: small ? 150 : 70 }[kind];
+		const small = innerWidth < 700;
+		const count = kind === 'hero' ? (small ? 55 : 125) : (small ? 36 : 83);
 		return {
 			fullScreen: { enable: false },
 			fpsLimit: small ? 30 : 60,
@@ -616,7 +616,7 @@
 				color: { value: ['#ebd99f', '#ddb945', '#cfb991', '#ffffff', '#f7f4ee'] },
 				opacity: { value: { min: 0.3, max: 0.95 }, animation: { enable: true, speed: 0.35, sync: false } },
 				size: { value: { min: 1, max: 2.8 } },
-				links: { enable: true, distance: page ? (small ? 115 : 150) : (small ? 120 : 160), color: { value: '#d9c58f' }, opacity: page ? 0.24 : 0.3, width: 1.1 },
+				links: { enable: true, distance: small ? 120 : 160, color: { value: '#d9c58f' }, opacity: 0.3, width: 1.1 },
 				move: { enable: true, speed: 0.45, direction: 'none', random: false, straight: false, outModes: { default: 'out' } },
 			},
 			interactivity: {
@@ -626,24 +626,25 @@
 			},
 		};
 	};
-	/* the field behind every page: it stays with the screen, shows softly through the glass cards, and
-	   keeps going through page changes (it is started once, outside the page's own features) */
-	function pageField() {
-		const host = $('[data-particles="page"]');
-		if (!host || reduced || slow) return;
-		const start = () => loadParticles()
-			.then((tsp) => tsp.load({ id: (host.id ||= 'page-particles'), element: host, options: particleOptions('page') }))
-			.then(() => requestAnimationFrame(() => host.classList.add('is-on')))
-			.catch(() => { /* the page is complete without it */ });
-		if (document.readyState !== 'complete') addEventListener('load', () => idle(start), { once: true });
-		else idle(start);
-	}
 	function particles() {
 		const hosts = $$('main [data-particles]');
 		if (!hosts.length || reduced || slow) return null;
 		const options = particleOptions;
 		let alive = true;
 		const made = [];
+		// a page title's particles also run behind the controls just below it (the publication filters,
+		// the news search and categories); they follow that block's size as topics open and close
+		const head = $('main .page-head'), fx = head && $('.page-head__fx', head), ctl = $('main .pubs__bar, main .news-side');
+		let ro = null;
+		if (fx && ctl) {
+			const reach = () => {
+				const below = ctl.parentElement.getBoundingClientRect().top + ctl.offsetHeight - head.getBoundingClientRect().bottom;
+				fx.style.bottom = below > 0 ? `${-Math.round(below)}px` : '';
+			};
+			reach();
+			ro = new ResizeObserver(reach);
+			ro.observe(ctl);
+		}
 		const start = () => loadParticles().then(async (tsp) => {
 			for (const [i, el] of hosts.entries()) {
 				if (!alive || !el.isConnected) return;
@@ -658,7 +659,29 @@
 		else if (particlesLib) setTimeout(start, 300);
 		else idle(start);
 		firstLoad = false;
-		return () => { alive = false; made.forEach((c) => c?.destroy()); };
+		return () => { alive = false; ro?.disconnect(); made.forEach((c) => c?.destroy()); };
+	}
+
+	/* the sticky bars (publication filters; news search and categories on smaller screens) are solid
+	   black, so the page never shows through them once they stick under the header. Only while a bar
+	   sits in its place, well below the point where it sticks, is it see-through over the title's
+	   particles; it turns solid before it sticks, so even a fast scroll never shows the page under it. */
+	function stuckBars() {
+		const bars = $$('main .pubs__bar, main .news-side');
+		if (!bars.length) return null;
+		let raf = 0;
+		const check = () => {
+			raf = 0;
+			for (const b of bars) {
+				const top = parseFloat(getComputedStyle(b).top);   // not a number when the bar does not stick
+				b.classList.toggle('is-free', !Number.isFinite(top) || b.getBoundingClientRect().top > top + 120);
+			}
+		};
+		const soon = () => { raf ||= requestAnimationFrame(check); };
+		on(window, 'scroll', check, { passive: true });   // at once, in the same frame as the scroll
+		on(window, 'resize', soon);
+		check();
+		return () => cancelAnimationFrame(raf);
 	}
 
 	/* publications: kind, topics (several at once) and search, all in place */
@@ -887,7 +910,7 @@
 
 	// two groups: the filters first (they set the page's length), then what depends on the scroll position
 	const layoutFeatures = [tabsInView, pubs, people, news, photos];
-	const scrollFeatures = [reveal, slideshow, statement, seismo, researchArt, newsRow, particles];
+	const scrollFeatures = [reveal, slideshow, statement, seismo, researchArt, newsRow, stuckBars, particles];
 	let cleanups = [];
 	const run = (list) => list.map((f) => { try { return f(); } catch (err) { console.error(err); return null; } }).filter(Boolean);
 	function mount(part = 'all') {
@@ -1084,7 +1107,6 @@
 	const icon = $('link[rel="icon"]');
 	if (icon) icon.href = icon.href;   // make it absolute before any page change
 	mount();
-	pageField();
 	// a reload or a return to this page goes back to where the reader was
 	const nav = performance.getEntriesByType?.('navigation')[0]?.type;
 	if ((nav === 'reload' || nav === 'back_forward') && history.state?.scroll && !location.hash) {

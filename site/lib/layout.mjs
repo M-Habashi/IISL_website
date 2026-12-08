@@ -87,7 +87,6 @@ ${GENERATED_NOTE}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="page-fx" aria-hidden="true"><div class="particles" data-particles="page"></div></div>
 ${header(p)}
 <main id="main" tabindex="-1">
 ${p.main.trim()}
