@@ -10,5 +10,5 @@ if pgrep -x openconnect >/dev/null; then
 else
   echo "VPN is not running."
 fi
-pkill -f 'socat TCP4-LISTEN:29786' 2>/dev/null   # sign-in callback relay started by vpn-up
+pkill -f 'socat.*29786' 2>/dev/null   # sign-in callback relay started by vpn-up
 true

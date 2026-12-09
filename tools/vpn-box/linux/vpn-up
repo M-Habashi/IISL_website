@@ -21,6 +21,7 @@ set -- --protocol="${VPN_PROTOCOL:-anyconnect}" \
        --script-tun --script "$OCPROXY"
 [ -n "$VPN_USER" ]      && set -- "$@" --user="$VPN_USER"
 [ -n "$VPN_AUTHGROUP" ] && set -- "$@" --authgroup="$VPN_AUTHGROUP"
+[ "${VPN_DEBUG:-0}" = "1" ] && set -- "$@" --dump-http-traffic
 
 echo "Connecting to $VPN_SERVER ..."
 echo "A browser tab will open: sign in with your Purdue account and approve MFA."
@@ -28,11 +29,22 @@ echo "When connected, the SOCKS5 proxy is at 127.0.0.1:${SOCKS_PORT:-11080}."
 [ -n "$FORWARDS" ] && echo "Port forwards on 127.0.0.1: $FORWARDS"
 # openconnect waits for the browser's sign-in callback on [::1]:29786 only, but Chromium
 # browsers (Chrome, Comet, Brave, Edge) send "localhost" to 127.0.0.1. Relay IPv4 -> IPv6.
-pkill -f 'socat TCP4-LISTEN:29786' 2>/dev/null
+pkill -f 'socat.*29786' 2>/dev/null
+sleep 0.2
 setsid socat -d -d TCP4-LISTEN:29786,bind=127.0.0.1,reuseaddr,fork 'TCP6:[::1]:29786' </dev/null >/dev/null 2>>/var/log/sso-relay.log &
 
 LOG=/var/log/vpn-up.log
 echo "=== $(date) connecting to $VPN_SERVER" > "$LOG"
-openconnect "$@" "$VPN_SERVER" 2>&1 | tee -a "$LOG"
+if [ "${VPN_DEBUG:-0}" = "1" ]; then
+  openconnect "$@" "$VPN_SERVER" 2>&1 | awk '{
+    gsub(/<session-token>[^<]*/, "<session-token>[REDACTED]");
+    gsub(/<sso-token>[^<]*/, "<sso-token>[REDACTED]");
+    gsub(/[Cc]ookie: .*/, "Cookie: [REDACTED]");
+    gsub(/acSamlv2Token=[^;& ]*/, "acSamlv2Token=[REDACTED]");
+    print; fflush();
+  }' | tee -a "$LOG"
+else
+  openconnect "$@" "$VPN_SERVER" 2>&1 | tee -a "$LOG"
+fi
 echo "=== $(date) openconnect exited" >> "$LOG"
-pkill -f 'socat TCP4-LISTEN:29786' 2>/dev/null
+pkill -f 'socat.*29786' 2>/dev/null
