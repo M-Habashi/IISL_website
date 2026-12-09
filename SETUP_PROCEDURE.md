@@ -272,22 +272,30 @@ Check the `*EXTRA` lines: those are server files that a full publish would **del
 Everything can be scripted, and only the Authenticator approval needs a person.
 
 - **Status** (exit code 0 means connected): `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-status`
-- **Sign-in without opening the default browser:** start the VPN in its own console with
+- **Sign-in without opening the default browser (must be a detached Windows process):** stop any stale process (`vpn-down` and `rm -f /tmp/sso-url`), then launch `vpn-up` **outside the agent's shell/job object** so command exit or agent restarts do not kill `wsl.exe` and drop the 7-day VPN session:
+  ```powershell
+  Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
+    CommandLine = 'wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up'
+  }
   ```
-  wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up
-  ```
-  The sign-in link is written to `/tmp/sso-url` inside vpn-box instead of opening a browser. The automation opens that link once, in any browser it controls (for example Playwright or a browser extension), enters `<careeraccount>@purdue.edu`, clicks **Next**, reads the two-digit number from the page and passes it to the person. After approval it clicks **Yes** on "Stay signed in?". The page then reports success and the VPN connects.
+  Do **not** launch `vpn-up` inside a short-lived shell command or an agent-owned background daemon: when that command exits or the agent restarts, Windows kills the child `wsl.exe` and terminates `openconnect`. Add `VPN_DEBUG=1` only when diagnosing sign-in failures; it logs redacted HTTP traffic (tokens and cookies replaced with `[REDACTED]`) so Cisco ASA `<error>` XML is visible.
+  The sign-in link is written to `/tmp/sso-url` inside vpn-box instead of opening a browser. The automation opens that link once, in any browser it controls (for example T3 preview, Playwright, or a browser extension), enters `<careeraccount>@purdue.edu`, clicks **Next**, reads the two-digit number from the page and passes it to the person promptly. After approval it clicks **Yes** on "Stay signed in?". The page then reports success and the VPN connects.
+- **Mapping `Z:`:** pass `boilerad\<username>` (not `<username>@purdue.edu`, which returns `System error 86` against `\\127.0.0.1\web`) using an ECN web share account with **write access** to `\\tools.ecn.purdue.edu\web\entities\IISL`.
 - Stop: `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-down`.
 
 ---
 
 ## 10. Troubleshooting
 
-Each of these happened while the setup was first built.
+Each of these happened while the setup was built and used.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Sign-in in the browser succeeds, but the vpn-box window stays at "Please complete the authentication process in the browser window" | The browser's last step goes to `http://localhost:29786`. OpenConnect listens only on IPv6 `[::1]`, but Chromium browsers (Chrome, Edge, Brave, Comet) use IPv4 `127.0.0.1`. | Already fixed: `vpn-up` starts a `socat` relay from `127.0.0.1:29786` to `[::1]:29786`. Check `/var/log/sso-relay.log` for "accepting connection". |
+| Sign-in in the browser succeeds, but the vpn-box window stays at "Please complete the authentication process in the browser window" | The browser's last step goes to `http://localhost:29786`. OpenConnect listens only on IPv6 `[::1]`, but Chromium browsers (Chrome, Edge, Brave, Comet) use IPv4 `127.0.0.1`. | Already fixed: `vpn-up` starts a `socat` relay from `127.0.0.1:29786` to `[::1]:29786` (and cleans it up with `pkill -f 'socat.*29786'`). Check `/var/log/sso-relay.log`. |
+| Browser reaches "You have successfully authenticated", but `/var/log/vpn-up.log` shows `XML response has no "auth" node` | Either sign-in took too long and Cisco ASA's aggregate-auth handle expired, or Cisco returned an `<error>` XML block that OpenConnect hides behind `XML response has no "auth" node`. | Run `vpn-down`, start a fresh detached `vpn-up`, and approve promptly. If it repeats, pass `VPN_DEBUG=1` to log the redacted Cisco `<error>` response. |
+| VPN disconnects right after a command finishes or when an AI agent restarts | `wsl.exe ... vpn-up` was started inside a shell/job object or agent-owned daemon instead of a detached Windows process. | Start `vpn-up` with `Invoke-CimMethod -ClassName Win32_Process -MethodName Create` (Section 9) or double-click `D:\wsl\vpn-box\vpn-up.cmd`. |
+| `net use Z: \\127.0.0.1\web /TCPPORT:4450` fails with `System error 86` | Username was entered in UPN format (`<user>@purdue.edu`). | Use `boilerad\<username>` instead of `<user>@purdue.edu`. |
+| `Z:\entities\IISL` is readable, but `robocopy` fails with `ERROR 5 (Access is denied)` | The mapped account only has read-only permission on the ECN share (common with a personal Career Account). | Unmap (`bat\map_server_drive_via_vpn.bat off`) and remap with the ECN web share account that has write/publish permission. |
 | Browser shows **"Validation failure"** (`webvpn.purdue.edu/+CSCOE+/message.html?mc=5`) | The sign-in link was opened twice (two browsers or tabs), or the sign-in took several minutes. | `vpn-down.cmd`, then `vpn-up.cmd`, and complete the sign-in once, promptly, in the tab that opened. |
 | Sign-in tab stays blank on "Loading…" | The browser did not follow Purdue's redirect, seen with a backgrounded Comet window. | Bring the browser to the front and reload the tab. If it stays blank, `vpn-down` and start again. |
 | `vpn-status` says running but the socks5 port is closed | Still waiting for sign-in, or the sign-in failed. | Read `/var/log/vpn-up.log`. |
