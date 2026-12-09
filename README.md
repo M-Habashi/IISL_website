@@ -28,14 +28,14 @@ The IISL pages are **generated**. All content lives in `data/` (structured recor
   - `assets/fonts/`: the font (Reddit Sans), hosted here so that pages do not call other servers.
   - `assets/images/`: the original photos. `assets/opt/`: **generated** resized WebP copies that the pages actually load.
   - `assets/videos/`
-  - `assets/css/`, `assets/js/`, `assets/SpryAssets/`: files of the previous design, no longer used by the pages.
+  - `assets/css/`, `assets/js/`, `assets/SpryAssets/`: files of the previous design, used only by `legacy/`. Keep them, and keep the photos under `assets/images/`, which `legacy/` also loads.
+- `legacy/`: frozen copy of the previous design, served at https://engineering.purdue.edu/IISL/legacy/ (see "Legacy site" below). Not generated; do not edit.
 - `CPS_website/`: standalone CPS/MechWorks site. Keep this folder in place and avoid unrelated edits.
 - `MECHS/`: MECH website files.
 - `RTHS_Curriculum/`: curriculum content kept at the original IISL path because the live MECH Learning Materials page links to it directly.
 - `Publications/`: publication PDFs and related documents.
 - `bat/`: Windows helper scripts for server sync and GitHub pull/push workflows.
 - `tools/optimize-images/`: makes the resized photo copies in `assets/opt/` (see "Photos" below).
-- `tools/redesign-preview/`: makes the copy of the new design served at `/IISL/redesign/` (see "Redesign preview" below).
 - `tools/vpn-box/`: installer and scripts for vpn-box, the isolated Purdue VPN used to publish from off campus (see `SETUP_PROCEDURE.md`).
 - `unused/`: quarantined files that are not part of the live website.
 
@@ -160,25 +160,23 @@ Steps:
 `clone_to_server.bat` uses `robocopy /PURGE`, which deletes server files that are not in the local repository. Before the first publish from a new machine, preview the changes with a dry run:
 
 ```powershell
-robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern Z:\entities\IISL\redesign "$PWD\data" "$PWD\site" "$PWD\tools" "$PWD\bat" /XF "$PWD\README.md" "$PWD\AGENTS.md" "$PWD\SETUP_PROCEDURE.md" "$PWD\.gitattributes" "$PWD\.gitignore"
+robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern "$PWD\data" "$PWD\site" "$PWD\tools" "$PWD\bat" /XF "$PWD\README.md" "$PWD\AGENTS.md" "$PWD\SETUP_PROCEDURE.md" "$PWD\.gitattributes" "$PWD\.gitignore"
 ```
 
 With the Cisco Secure Client connected (full tunnel), you can instead map `Z:` straight to `\\tools.ecn.purdue.edu\web` and skip vpn-box.
 
 Setup details and troubleshooting are in [`SETUP_PROCEDURE.md`](SETUP_PROCEDURE.md).
 
-### Redesign preview (https://engineering.purdue.edu/IISL/redesign/)
+## Legacy site (https://engineering.purdue.edu/IISL/legacy/)
 
-The proposed new design is served from the `redesign` folder of the share, next to the current site, so the two can be compared. It is not linked from the live site, and its pages carry `noindex` so search engines do not list it. `clone_to_server.bat` excludes that folder, so its purge keeps it. To update it from the `redesign` branch, with `Z:` mapped as above:
+The new design went live in December 2026. The previous design is kept at `/IISL/legacy/`: `legacy/index.html` and `legacy/pages/*.html` are the old pages as generated at commit `0791024` (the last commit of `main` with the old design). They differ from those pages only in that:
 
-```powershell
-node site/build.mjs
-node tools/redesign-preview/make.mjs "$env:TEMP\iisl-redesign-preview"
-robocopy "$env:TEMP\iisl-redesign-preview" Z:\entities\IISL\redesign /E /PURGE /COPY:DT /DCOPY:T /L /NJH   # dry run: check the list
-robocopy "$env:TEMP\iisl-redesign-preview" Z:\entities\IISL\redesign /E /PURGE /COPY:DT /DCOPY:T /NJH
-```
+- links to shared files (photos, styles, scripts, publication PDFs, `favicon.png`, `publications_modern/`) point one folder up, to the live site's own folders, so nothing is stored twice;
+- each page carries `noindex`, so search engines list only the current site, and a bar at the top that links to the current site.
 
-`make.mjs` copies the pages and the files they load, and points the publication PDF links at the live site's `Publications/` folder. When the redesign goes live, delete `Z:\entities\IISL\redesign` (with `cmd /c rmdir /s /q`, since PowerShell cannot delete over the vpn-box mapping).
+The build does not touch `legacy/`, and `clone_to_server.bat` publishes it like any other folder. It does not get new content. Two links in it were already broken on the old site: a former member's photo and `IISL_Report_007.pdf`, neither of which is in the repository.
+
+The temporary preview of the new design at `/IISL/redesign/` was retired when it went live: `clone_to_server.bat` no longer excludes that folder, so its purge removes it from the share.
 
 ## Prof Dyke Manuscript Link Request Instructions
 
