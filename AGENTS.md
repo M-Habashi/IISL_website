@@ -8,21 +8,20 @@ Do not move or replace `RTHS_Curriculum/`; the live MECH Learning Materials page
 Never commit credentials. The ECN share login is entered at run time; `.gitignore` blocks `credential*` files. A leaked `credential.txt` was purged from the git history on 2026-12-06.
 Publishing changes the live site. Only publish when asked, and preview `clone_to_server.bat`'s `robocopy /PURGE` with a `/L` dry run first. Off campus, publish through vpn-box (see README "Publishing to the Live Site").
 
-### Connecting to Purdue VPN and ECN Share (Agent Procedure)
-Follow this tested sequence to get ready for server work without extra back-and-forth (only the Authenticator approval and the secure share login card need the user):
-1. **Check if already ready:** run `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-status` (exit 0 with `socks5 127.0.0.1:11080: listening`) and `Test-NetConnection 127.0.0.1 -Port 4450 -InformationLevel Quiet`. If both pass, skip to step 3.
-2. **Connect `vpn-box` cleanly:**
-   - Stop any stale processes first: `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-down` and `wsl.exe -d vpn-box -u root --exec rm -f /tmp/sso-url`.
-   - Start `wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up` in a **detached Windows process outside the agent's job object** (e.g., `Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = 'wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up' }` — do not use a short-lived shell or an agent-owned daemon, because when the shell/agent restarts it kills `wsl.exe` and drops the 7-day VPN session). Add `VPN_DEBUG=1` only when diagnosing failures; it redacts tokens/cookies while showing any Cisco ASA `<error>` XML that OpenConnect otherwise hides behind `XML response has no "auth" node`.
-   - Read `/tmp/sso-url` from `vpn-box` and open it **once** in an agent-controlled browser (e.g., T3 `preview_open`, not desktop SendKeys/Comet).
-   - Enter `<careeraccount>@purdue.edu`, click **Next**, read the two-digit Microsoft Authenticator number, and notify the user immediately (e.g., via `send_to_user` while watching). Complete sign-in promptly so the server's SAML/aggregate-auth handle does not expire.
-   - Poll both the browser tab (click **Yes** if "Stay signed in?" appears) and `vpn-status` until `socks5 127.0.0.1:11080: listening`, then close the preview tab. Verify `127.0.0.1:4450` is reachable. One sign-in lasts ~7 days.
-3. **Map `Z:` to the ECN web share:**
-   - If `Test-Path Z:\entities\IISL\` is already `True`, skip mapping.
-   - Request the ECN share credentials **with write/publish access** to `\\tools.ecn.purdue.edu\web\entities\IISL` via `request_secret` (`delivery: "file"`, separate `user` and `password` fields; never print, log, or save either value). Note: a personal Purdue Career Account may mount `Z:\entities\IISL\` read-only and fail on publish with `ERROR 5 (Access is denied)` — use the lab/maintainer ECN web share account.
-   - Map `Z:` with `net.exe use Z: \\127.0.0.1\web /TCPPORT:4450 /user:boilerad\<username> <password> /persistent:no` using `ProcessStartInfo.ArgumentList` (no shell echoing). If the user typed `<username>@purdue.edu`, strip `@...` and prefix `boilerad\` (UPN format triggers `System error 86` against `\\127.0.0.1\web`).
-   - Confirm `Test-Path Z:\entities\IISL\` is `True`.
-4. **Before publishing:** run `node site/build.mjs --check`, then run the read-only `robocopy /L` dry run matching `bat/clone_to_server.bat`'s exclusions and report the added/changed/`*EXTRA` summary to the user before modifying `Z:\entities\IISL`. Unmap with `bat\map_server_drive_via_vpn.bat off` and disconnect with `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-down` when done.
+### Purdue VPN & ECN Share (Agent Procedure)
+1. **Check status:** If `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-status` exits 0 (`listening`) and `Test-NetConnection 127.0.0.1 -Port 4450 -InformationLevel Quiet` is `True`, skip to step 3.
+2. **Connect VPN (detached):**
+   - Clean up: `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-down` and `wsl.exe -d vpn-box -u root --exec rm -f /tmp/sso-url`.
+   - Start detached (outside the shell/agent job object so restarts don't drop the 7-day session):
+     `Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = 'wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up' }`
+     (Add `VPN_DEBUG=1` only when troubleshooting auth errors to log redacted Cisco `<error>` XML.)
+   - Open `/tmp/sso-url` once in T3 `preview_open`, enter `<careeraccount>@purdue.edu` → **Next**, send the 2-digit Authenticator code immediately via `send_to_user`, click **Yes** on "Stay signed in?" if prompted, wait until `vpn-status` reports `listening`, then close the preview tab.
+3. **Map `Z:` (write access required):**
+   - If `Test-Path Z:\entities\IISL\` is `True`, skip mapping.
+   - Request the **write-access** ECN web share login via `request_secret` (`delivery: "file"`, separate `user` and `password` fields; never print/log/save them).
+   - Map using `ProcessStartInfo.ArgumentList`: `net.exe use Z: \\127.0.0.1\web /TCPPORT:4450 /user:boilerad\<username> <password> /persistent:no` (strip `@purdue.edu` if present — UPN returns `System error 86`).
+   - Verify `Test-Path Z:\entities\IISL\` **and** write access (create/delete a temp folder). A personal Career Account mounts read-only (`Access is denied`); publishing requires an ECN account with write permission on `entities\IISL`.
+4. **Publish:** Run `node site/build.mjs --check`, run the read-only `robocopy /L` dry run matching `bat/clone_to_server.bat`'s exclusions, and confirm the summary with the user before writing to `Z:\entities\IISL`. Leave `vpn-box` running (~7-day session) unless asked to disconnect.
 
 Reference links:
 - Live IISL website: https://engineering.purdue.edu/IISL/

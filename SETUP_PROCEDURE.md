@@ -269,19 +269,20 @@ Check the `*EXTRA` lines: those are server files that a full publish would **del
 
 ## 9. Optional: letting an automation or AI agent drive it
 
-Everything can be scripted, and only the Authenticator approval needs a person.
+Only the Microsoft Authenticator approval and the ECN share login need a person.
 
-- **Status** (exit code 0 means connected): `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-status`
-- **Sign-in without opening the default browser (must be a detached Windows process):** stop any stale process (`vpn-down` and `rm -f /tmp/sso-url`), then launch `vpn-up` **outside the agent's shell/job object** so command exit or agent restarts do not kill `wsl.exe` and drop the 7-day VPN session:
-  ```powershell
-  Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
-    CommandLine = 'wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up'
-  }
-  ```
-  Do **not** launch `vpn-up` inside a short-lived shell command or an agent-owned background daemon: when that command exits or the agent restarts, Windows kills the child `wsl.exe` and terminates `openconnect`. Add `VPN_DEBUG=1` only when diagnosing sign-in failures; it logs redacted HTTP traffic (tokens and cookies replaced with `[REDACTED]`) so Cisco ASA `<error>` XML is visible.
-  The sign-in link is written to `/tmp/sso-url` inside vpn-box instead of opening a browser. The automation opens that link once, in any browser it controls (for example T3 preview, Playwright, or a browser extension), enters `<careeraccount>@purdue.edu`, clicks **Next**, reads the two-digit number from the page and passes it to the person promptly. After approval it clicks **Yes** on "Stay signed in?". The page then reports success and the VPN connects.
-- **Mapping `Z:`:** pass `boilerad\<username>` (not `<username>@purdue.edu`, which returns `System error 86` against `\\127.0.0.1\web`) using an ECN web share account with **write access** to `\\tools.ecn.purdue.edu\web\entities\IISL`.
-- Stop: `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-down`.
+1. **Check status** (exit 0 = connected): `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-status`
+2. **Start detached** (outside the shell/agent job object so command exit or restarts don't kill the 7-day VPN session):
+   ```powershell
+   wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-down
+   wsl.exe -d vpn-box -u root --exec rm -f /tmp/sso-url
+   Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
+     CommandLine = 'wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up'
+   }
+   ```
+   Open `/tmp/sso-url` once in an agent-controlled browser, enter `<careeraccount>@purdue.edu` → **Next**, pass the two-digit Authenticator number to the user promptly, and click **Yes** on "Stay signed in?" if shown. (Add `VPN_DEBUG=1` only when troubleshooting auth errors to log redacted Cisco `<error>` XML.)
+3. **Map `Z:`:** use `boilerad\<username>` (not `<username>@purdue.edu`, which returns `System error 86`) with an ECN account that has **write access** to `\\tools.ecn.purdue.edu\web\entities\IISL`, then test write access before publishing.
+4. **Stop (when desired):** `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-down`.
 
 ---
 
