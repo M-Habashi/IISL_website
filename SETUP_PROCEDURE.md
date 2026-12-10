@@ -50,7 +50,7 @@ The live site lives on an ECN Windows file share, `\\tools.ecn.purdue.edu\web\en
 | Node.js LTS (npm) | Builds the pages (`site/build.mjs`), runs the local preview (`site/serve.mjs`) and builds `publications_modern`. | https://nodejs.org (LTS) |
 | A web browser | For the Purdue sign-in page. Any browser works. | |
 | Purdue Career Account with Microsoft Authenticator, allowed to use the VPN | VPN sign-in. | Purdue IT |
-| ECN web share login (username and password for `\\tools.ecn.purdue.edu\web`) | Publishing. **Never commit it.** | Ask the lab's website maintainer. |
+| ECN web share login (the lab's web account for `\\tools.ecn.purdue.edu\web`, not your personal Career Account, which is read-only there) | Publishing. **Never commit it.** | Ask the lab's website maintainer. |
 | About 300 MB free disk, plus about 1 GB for the repository | | |
 | Internet access to `dl-cdn.alpinelinux.org` and `github.com` | The vpn-box installer downloads Alpine Linux and the ocproxy source code. | |
 
@@ -281,7 +281,7 @@ Only the Microsoft Authenticator approval and the ECN share login need a person.
    }
    ```
    Open `/tmp/sso-url` once in an agent-controlled browser, enter `<careeraccount>@purdue.edu` → **Next**, pass the two-digit Authenticator number to the user promptly, and click **Yes** on "Stay signed in?" if shown. (Add `VPN_DEBUG=1` only when troubleshooting auth errors to log redacted Cisco `<error>` XML.)
-3. **Map `Z:`:** use `boilerad\<username>` (not `<username>@purdue.edu`, which returns `System error 86`) with an ECN account that has **write access** to `\\tools.ecn.purdue.edu\web\entities\IISL`, then test write access before publishing.
+3. **Map `Z:`:** use `boilerad\<username>` (not `<username>@purdue.edu`, which returns `System error 86`) with the lab's ECN web share account, which has **write access** to `\\tools.ecn.purdue.edu\web\entities\IISL`. A personal Career Account maps and reads but cannot write. An agent can read the login from a git-ignored `.env` in the repository root (`IISL_SERVER_USER`, `IISL_SERVER_PASSWORD`) instead of asking each time. Test write access before publishing.
 4. **Stop (when desired):** `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-down`.
 
 ---
