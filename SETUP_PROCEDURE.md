@@ -304,7 +304,7 @@ Only the Microsoft Authenticator approval needs a person. The share login comes 
    ```
    Open the link **once** in an agent-controlled browser, enter `<careeraccount>@purdue.edu` → **Next**, pass the two-digit Authenticator number to the person at once (they have about a minute), and click **Yes** on "Stay signed in?" if shown. The session then lasts about 7 days, so leave it running between publishes. (Add `VPN_DEBUG=1` before `/usr/local/bin/vpn-up` only when troubleshooting sign-in errors; it logs Cisco's hidden `<error>` reply with tokens removed.)
 3. **Map `Z:`:** `cmd /c bat\map_server_drive_via_vpn.bat`. Exit code 0 = mapped and writable. 5 = mapped but read-only: a personal account is mapped, so run it with `off` and then again. 1 = not mapped.
-4. **Dry run, then publish:** `cmd /c bat\clone_to_server.bat dryrun`, show the person what it lists, then `cmd /c bat\clone_to_server.bat`. Exit code 0 = no errors. Neither script waits for a key press when run without a console.
+4. **Dry run, then publish:** `cmd /c bat\clone_to_server.bat dryrun`, then `cmd /c bat\clone_to_server.bat`. Exit code 0 = no errors. Neither script waits for a key press when run without a console. An agent goes on without asking when the dry run lists only what its task explains, and stops to show the list when the dry run would delete or upload anything else (`AGENTS.md` has the exact rule).
 5. **Stop (when desired):** `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-down`.
 
 ---

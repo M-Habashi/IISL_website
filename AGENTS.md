@@ -6,7 +6,11 @@ Do not touch `unused/` unless explicitly specified; it is quarantined content an
 Do not move or replace `RTHS_Curriculum/`; the live MECH Learning Materials page (`https://mechs.designsafe-ci.org/resources/learning-materials/`) links its Curriculum item to the original IISL path `/RTHS_Curriculum/rthsCurriculum2.html`.
 
 Never commit credentials. The lab's ECN share login lives only in `.env` in the repository root. `.gitignore` blocks `.env*` and `credential*` files, and neither `site/serve.mjs` nor `bat/clone_to_server.bat` exposes them. Never open, print or copy `.env`: `bat\map_server_drive_via_vpn.bat` reads it for you. A leaked `credential.txt` was purged from the git history on 2026-12-06.
-Publishing changes the live site. Only publish when asked. Copy the site to the server only with `bat\clone_to_server.bat`; never write your own `robocopy` of the repository root, because the script's exclusion list is what keeps `.env` and repository-only files off the public server.
+Publishing changes the live site. Publish when the user asks for a change to the website ("add this paper", "update the news", "put it live"). When they ask to try, draft or preview something, stop after the local build and show them the local preview instead. Copy the site to the server only with `bat\clone_to_server.bat`; never write your own `robocopy` of the repository root, because the script's exclusion list is what keeps `.env` and repository-only files off the public server.
+
+**Do the whole job without asking.** The user does not want questions or confirmations along the way. A request to update the website covers all of it: make the change, `node site/build.mjs`, commit, publish (the four steps below), check the live page, tag, and `git push origin main --tags`. Stop and ask only where a step below says **Stop**. End with a short report: what changed, what is now live, and anything left undone.
+
+The one thing only the user can do is approve a Microsoft Authenticator number, and only when the VPN has to sign in again (after the PC restarts, or after its 7 days). Check the VPN first (step 1): if a sign-in is needed, do it before the rest of the work, so the user approves once at the start and can then leave.
 
 ### Publishing (agent procedure)
 Four steps, in order. Each has one command and one expected result. SETUP_PROCEDURE.md has the background and a troubleshooting table.
@@ -15,17 +19,19 @@ Four steps, in order. Each has one command and one expected result. SETUP_PROCED
    - Clean up: `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-down`, then `wsl.exe -d vpn-box -u root --exec rm -f /tmp/sso-url`.
    - Start it **detached**, so it survives the end of your command and agent restarts (one sign-in then lasts about 7 days):
      `Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = 'wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up' }`
-   - Read the sign-in link with `wsl.exe -d vpn-box -u root --exec cat /tmp/sso-url` and open it **once** in the agent browser (T3 `preview_open`). Enter `<careeraccount>@purdue.edu` → **Next**, then send the 2-digit number to the user at once (T3 `send_to_user`): they have about a minute to approve it in Microsoft Authenticator. Click **Yes** on "Stay signed in?". When `vpn-status` prints `listening`, close the tab.
-   - This approval is the only thing that needs the user. If sign-in fails ("Validation failure", or `XML response has no "auth" node` in `/var/log/vpn-up.log`), repeat this step from the clean-up; never reuse an old link.
+   - Read the sign-in link with `wsl.exe -d vpn-box -u root --exec cat /tmp/sso-url` and open it **once** in the agent browser (T3 `preview_open`). Enter the user's own Purdue address (`<careeraccount>@purdue.edu`; the page may already show it) → **Next**. Send the 2-digit number to the user at once (T3 `send_to_user`), in one line such as "Purdue VPN sign-in: enter 42 in Microsoft Authenticator within a minute". Click **Yes** on "Stay signed in?". When `vpn-status` prints `listening`, close the tab.
+   - If the sign-in fails or the user was too slow ("Validation failure", or `XML response has no "auth" node` in `/var/log/vpn-up.log`), repeat this step from the clean-up and send the new number; never reuse an old link.
 2. **Map `Z:`.** `cmd /c bat\map_server_drive_via_vpn.bat`. It maps `Z:` with the lab login from `.env` and tests write access. Expected: `Z: is mapped and writable`, exit code 0.
    - Exit code 5 (`READ-ONLY`): `Z:` is mapped with a personal account. Run `cmd /c bat\map_server_drive_via_vpn.bat off`, then the command again.
-   - Only if `.env` does not exist: ask the user for the **lab's** ECN web share login (T3 `request_secret`, `delivery: "file"`, fields `user` and `password`) and write it to `.env` as the lines `IISL_SERVER_USER=...` and `IISL_SERVER_PASSWORD=...`, without printing it.
-3. **Dry run.** `node site/build.mjs --check`, then `cmd /c bat\clone_to_server.bat dryrun`. Nothing changes on the server. Tell the user what it lists, `New File` and `Newer` (would be uploaded) and every `*EXTRA` line (would be **deleted** from the server), and wait for their go-ahead.
-   - Expect only the files you changed, plus about 10 files of `publications_modern`, which is rebuilt every time. Hundreds of `Newer` files you did not touch mean this copy has fresh file dates: fix that first (SETUP_PROCEDURE.md, Troubleshooting).
+   - **Stop** only if `.env` does not exist: ask the user for the **lab's** ECN web share login (T3 `request_secret`, `delivery: "file"`, fields `user` and `password`) and write it to `.env` as the lines `IISL_SERVER_USER=...` and `IISL_SERVER_PASSWORD=...`, without printing it.
+3. **Dry run.** `node site/build.mjs --check`, then `cmd /c bat\clone_to_server.bat dryrun`. Nothing changes on the server. It lists `New File` and `Newer` (would be uploaded) and `*EXTRA` (would be **deleted** from the server).
+   - Go on to step 4 without asking when the list holds only what your task explains: the files you changed or added, the generated pages, about 10 files of `publications_modern` (rebuilt every time), and `*EXTRA` lines only for files your task removed or renamed on purpose.
+   - **Stop** and show the user the list when it would delete anything your task did not remove, or uploads files you cannot explain. Hundreds of `Newer` files you did not touch mean this copy has fresh file dates: fix that yourself first (SETUP_PROCEDURE.md, Troubleshooting) and repeat the dry run.
 4. **Publish.** `cmd /c bat\clone_to_server.bat`. Expected: `Clone to server completed successfully`, exit code 0. Then:
-   - check that `https://engineering.purdue.edu/IISL/` and one changed page answer 200 (`curl.exe -s -o NUL -w "%{http_code}" <url>`);
-   - record the publish: `git tag live-YYYY-MM-DD`;
+   - check that `https://engineering.purdue.edu/IISL/` and one changed page answer 200 (`curl.exe -s -o NUL -w "%{http_code}" <url>`) and that the change is in the page;
+   - record the publish: `git tag live-YYYY-MM-DD` (add `-2`, `-3` for a second publish on the same day), then `git push origin main --tags`. If the push is rejected, do not force it: report it;
    - unmap: `cmd /c bat\map_server_drive_via_vpn.bat off`. Leave vpn-box connected unless asked to disconnect.
+   - **Stop** if the publish does not end with exit code 0, and report the errors it printed. Running it again is safe: it only copies what is still different. The previous site is the last `live-...` tag.
 
 Do not:
 - ask the user for "their" share login or for a "write-access account". Their own Purdue account can read the share but not write to it, by design, and the lab login is already in `.env`;
