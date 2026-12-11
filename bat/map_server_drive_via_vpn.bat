@@ -43,7 +43,7 @@ if errorlevel 1 (
     powershell -NoProfile -Command "Write-Host 'vpn-box is not connected (nothing on 127.0.0.1:%PORT%).' -ForegroundColor Red"
     echo Run D:\wsl\vpn-box\vpn-up.cmd, sign in, then run this script again.
     echo.
-    pause
+    call :wait_for_key
     exit /b 1
 )
 
@@ -88,9 +88,17 @@ exit /b 5
 powershell -NoProfile -Command "Write-Host 'Mapping Z: failed.' -ForegroundColor Red"
 echo "System error 86" or "1326" means a wrong username or password.
 echo Write the username without @purdue.edu.
-pause
+call :wait_for_key
 exit /b 1
 
 :unmap
 net use Z: /delete /y
 exit /b
+
+rem Keeps a double-clicked window open until a key is pressed. Skipped when there is no
+rem keyboard (the script was started by a program or an AI agent), so it never hangs there.
+:wait_for_key
+powershell -NoProfile -Command "exit [int][Console]::IsInputRedirected"
+if errorlevel 1 exit /b 0
+pause
+exit /b 0

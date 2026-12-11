@@ -37,7 +37,7 @@ if not exist "%DEST%\" (
     powershell -NoProfile -Command "Write-Host 'Clone to server failed: destination path is not available.' -ForegroundColor Red"
     echo Check that the Z: drive is connected and this path exists: "%DEST%"
     echo.
-    pause
+    call :wait_for_key
     exit /b 16
 )
 
@@ -47,7 +47,7 @@ if /I "%SOURCE%"=="%DEST_FULL%" (
     echo Run the local repo copy instead:
     echo "%USERPROFILE%\OneDrive\Desktop\Folder old windows\IISL_website_working\bat\clone_to_server.bat"
     echo.
-    pause
+    call :wait_for_key
     exit /b 17
 )
 
@@ -56,7 +56,7 @@ if not exist "%SOURCE%\.git\" (
     echo Source path: "%SOURCE%"
     echo Expected a .git folder under the source path.
     echo.
-    pause
+    call :wait_for_key
     exit /b 18
 )
 
@@ -68,7 +68,7 @@ if errorlevel 1 (
     powershell -NoProfile -Command "Write-Host 'Clone to server failed: site build failed (see the data problems above).' -ForegroundColor Red"
     echo Fix the files in data\ and run this script again.
     echo.
-    pause
+    call :wait_for_key
     exit /b 23
 )
 popd
@@ -88,7 +88,7 @@ if exist "%PUBLICATIONS_APP%\package.json" (
             popd
             powershell -NoProfile -Command "Write-Host 'Clone to server failed: npm ci failed for publications_modern.' -ForegroundColor Red"
             echo.
-            pause
+            call :wait_for_key
             exit /b 19
         )
     )
@@ -97,7 +97,7 @@ if exist "%PUBLICATIONS_APP%\package.json" (
         popd
         powershell -NoProfile -Command "Write-Host 'Clone to server failed: publications_modern build failed.' -ForegroundColor Red"
         echo.
-        pause
+        call :wait_for_key
         exit /b 20
     )
     popd
@@ -105,7 +105,7 @@ if exist "%PUBLICATIONS_APP%\package.json" (
     powershell -NoProfile -Command "Write-Host 'Clone to server failed: publications_modern package.json was not found.' -ForegroundColor Red"
     echo Expected path: "%PUBLICATIONS_APP%\package.json"
     echo.
-    pause
+    call :wait_for_key
     exit /b 21
 )
 
@@ -113,7 +113,7 @@ if not exist "%PUBLICATIONS_DIST%\index.html" (
     powershell -NoProfile -Command "Write-Host 'Clone to server failed: publications_modern dist output was not found.' -ForegroundColor Red"
     echo Expected path: "%PUBLICATIONS_DIST%\index.html"
     echo.
-    pause
+    call :wait_for_key
     exit /b 22
 )
 
@@ -164,6 +164,14 @@ echo Robocopy exit code: %ROBOCOPY_EXIT% (below 8 means no errors)
 if defined PUBLICATIONS_ROBOCOPY_EXIT echo Publications robocopy exit code: %PUBLICATIONS_ROBOCOPY_EXIT%
 echo Robocopy log: "%LOG%"
 echo.
-if not defined DRYRUN pause
+if not defined DRYRUN call :wait_for_key
 
 exit /b %DEPLOY_EXIT%
+
+rem Keeps a double-clicked window open until a key is pressed. Skipped when there is no
+rem keyboard (the script was started by a program or an AI agent), so it never hangs there.
+:wait_for_key
+powershell -NoProfile -Command "exit [int][Console]::IsInputRedirected"
+if errorlevel 1 exit /b 0
+pause
+exit /b 0
