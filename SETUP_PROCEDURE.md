@@ -5,7 +5,18 @@ This guide explains how to edit the IISL website and publish it to the live serv
 - how the setup works and why it was built this way,
 - installing everything from scratch on a new machine, step by step,
 - connecting, checking, publishing and disconnecting,
-- troubleshooting every problem hit while it was first built (2026-12-06).
+- troubleshooting every problem hit while it was built (2026-12-06) and first used (2026-12-10).
+
+**In short**, once everything is installed, a publish is four commands:
+
+```powershell
+D:\wsl\vpn-box\vpn-up.cmd              # connect; approve the number in Microsoft Authenticator
+bat\map_server_drive_via_vpn.bat       # must end with "Z: is mapped and writable"
+bat\clone_to_server.bat dryrun         # lists what would be uploaded and deleted; changes nothing
+bat\clone_to_server.bat                # publish
+```
+
+Part E explains each step.
 
 It needs only Windows, WSL, Git and a web browser. It does **not** need the Cisco Secure Client, an AI tool, or any special editor or terminal app.
 
@@ -50,7 +61,7 @@ The live site lives on an ECN Windows file share, `\\tools.ecn.purdue.edu\web\en
 | Node.js LTS (npm) | Builds the pages (`site/build.mjs`), runs the local preview (`site/serve.mjs`) and builds `publications_modern`. | https://nodejs.org (LTS) |
 | A web browser | For the Purdue sign-in page. Any browser works. | |
 | Purdue Career Account with Microsoft Authenticator, allowed to use the VPN | VPN sign-in. | Purdue IT |
-| ECN web share login (the lab's web account for `\\tools.ecn.purdue.edu\web`, not your personal Career Account, which is read-only there) | Publishing. **Never commit it.** | Ask the lab's website maintainer. |
+| ECN web share login: the **lab's** web account for `\\tools.ecn.purdue.edu\web`. Your personal Career Account is not enough: it can read the share but not write to it. | Publishing. **Never commit it.** It is kept in a local `.env` file (Part E, step 6). | Ask the lab's website maintainer. |
 | About 300 MB free disk, plus about 1 GB for the repository | | |
 | Internet access to `dl-cdn.alpinelinux.org` and `github.com` | The vpn-box installer downloads Alpine Linux and the ocproxy source code. | |
 
@@ -184,15 +195,14 @@ curl.exe -s https://api.ipify.org
 #   your normal home or Wi-Fi IP: proof that normal traffic does not use the VPN
 ```
 
-To check the web share itself (read-only), map it, list it, then unmap it. Windows asks for the ECN share password:
+To check the web share itself, map it and unmap it again (Part E, step 6 explains the login):
 
 ```powershell
-net use \\127.0.0.1\web /TCPPORT:4450 /user:<ECN-share-username> * /persistent:no
-dir \\127.0.0.1\web\entities\IISL
-net use \\127.0.0.1\web /delete /y
+bat\map_server_drive_via_vpn.bat       # must end with "Z: is mapped and writable"
+bat\map_server_drive_via_vpn.bat off
 ```
 
-Seeing `assets`, `pages`, `index.html` and so on means publishing will work.
+"Z: is mapped and writable" means publishing will work. Seeing the files on `Z:` is **not** enough: every Purdue account can read the share, but only the lab's account can write to it.
 
 ---
 
@@ -200,15 +210,15 @@ Seeing `assets`, `pages`, `index.html` and so on means publishing will work.
 
 Publishing changes the public website. Work through these steps in order. Steps 1 to 5 happen locally and need no VPN.
 
-**1. Update the content.** Edit `data/` (publications, people, news, homepage) or `site/` (menus, page bodies). README "Updating content" has the record formats. Never edit `index.html` or `pages/*.html` by hand: they are generated.
+**1. Update the content.** Edit `data/` (publications, people, news, homepage, research pages, facilities), `site/` (layout, menus) or `assets/site/` (styles, scripts). README "Updating content" has the record formats. Never edit `index.html` or `pages/*.html` by hand: they are generated.
 
 **2. Build and check:**
 ```powershell
 node site/build.mjs           # regenerate the pages; stops with a clear message if the data has errors
-node site/build.mjs --check   # must print "All 22 generated pages are up to date."
+node site/build.mjs --check   # must print "All <number> generated pages are up to date."
 ```
 
-**3. Build the modern publications view** (needed when publications changed):
+**3. Build the modern publications view** (only needed to preview it locally; the publish script builds it itself):
 ```powershell
 cd publications_modern
 npm ci          # first time on this machine only
@@ -224,7 +234,16 @@ It prints an `https://....trycloudflare.com` address. The link works until you s
 
 **5. Commit** the source change together with the regenerated pages (`git add data pages index.html ...`, then `git commit`), and push if your copy has a remote.
 
-**6. Connect and map the share.** Start vpn-box (Part C), then run `bat\map_server_drive_via_vpn.bat`. It checks that vpn-box is up, asks for the ECN share username and password (the password is not shown or saved), and maps `Z:` to `\\127.0.0.1\web` on port 4450. You can preset the username with `set IISL_SERVER_USER=<username>`.
+**6. Connect and map the share.** Start vpn-box (Part C), then run `bat\map_server_drive_via_vpn.bat`. It checks that vpn-box is up, maps `Z:` to `\\127.0.0.1\web` on port 4450, and then tests that the login can write to the site folder. It must end with **`Z: is mapped and writable`**.
+
+The login is the **lab's ECN web share account**, not your personal Purdue account. Your own account also signs in and can read the share, but every write fails with "Access is denied"; the script then reports `READ-ONLY`.
+
+So that nobody has to type the login, keep it in a file named `.env` in the repository root, with these two lines:
+```
+IISL_SERVER_USER=<lab account username>
+IISL_SERVER_PASSWORD=<lab account password>
+```
+The script reads the file and asks nothing. `.env` is ignored by Git, hidden by the local preview and never copied to the server. Do not paste its contents anywhere. Without the file, the script asks for the username and password (the password is not shown or saved).
 
 **7. Back up what you are about to replace** (recommended, takes seconds):
 ```powershell
@@ -236,23 +255,25 @@ robocopy Z:\entities\IISL\publications_modern "$bk\publications_modern" /E
 
 **8. Dry run** (lists changes, copies and deletes nothing):
 ```powershell
-robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern "$PWD\data" "$PWD\site" "$PWD\tools" "$PWD\bat" /XF "$PWD\README.md" "$PWD\AGENTS.md" "$PWD\SETUP_PROCEDURE.md" "$PWD\.gitattributes" "$PWD\.gitignore"
+bat\clone_to_server.bat dryrun
 ```
-Check the `*EXTRA` lines: those are server files that a full publish would **delete** (`/PURGE`). On 2026-12-06 there were none. A fresh copy of the repository lists every file as "Newer" because copying sets new dates, so a full publish from a new machine re-uploads everything (about 1 GB).
+It runs the same steps as a publish but only lists what would happen. Read the list before you publish:
+- `New File` and `Newer`: files that would be uploaded.
+- `*EXTRA File` and `*EXTRA Dir`: files on the server that are not in the repository. A publish **deletes** them.
 
-**9. Publish.** Choose one:
-- **Changed files only** (fast; recommended for content updates). For data changes, only the generated pages and the modern view change:
-  ```powershell
-  robocopy . Z:\entities\IISL index.html favicon.png /COPY:DT
-  robocopy pages Z:\entities\IISL\pages *.html /COPY:DT
-  robocopy publications_modern\dist Z:\entities\IISL\publications_modern /E /PURGE /COPY:DT
-  ```
-  Also copy any new photo or PDF to the same path under `Z:\entities\IISL` (for example `assets\images\people_current\...` or `Publications\...`). To list every file changed since the last publish, run `git diff --name-only live-2026-12-06 HEAD` (use the latest `live-...` tag).
-- **Full mirror:** `bat\clone_to_server.bat`. It rebuilds the pages from `data/` (stopping if the data has errors), builds `publications_modern`, mirrors the whole site and prints a summary. Repository-only files (`data/`, `site/`, `tools/`, `bat/`, the root `.md` files) are not copied.
+You should see only the files you changed, plus about 10 files of `publications_modern`, which is rebuilt every time. If hundreds of files you did not touch are listed as `Newer`, stop and see Troubleshooting ("lists hundreds of `Newer` files").
+
+**9. Publish:**
+```powershell
+bat\clone_to_server.bat
+```
+It rebuilds the pages from `data/` (stopping if the data has errors), builds `publications_modern`, copies what changed, deletes server files that are no longer in the repository, and prints a summary. It must end with "Clone to server completed successfully."
+
+Repository-only files (`data/`, `site/`, `tools/`, `bat/`, the root `.md` files), secrets (`.env`, credential and key files) and operating-system leftovers (`.DS_Store`, `Thumbs.db`, macOS `._` files) are not copied. That list lives only in this script. **Do not copy the site with a `robocopy` command of your own:** one missing exclusion would put `.env` on the public server.
 
 **10. Verify** https://engineering.purdue.edu/IISL/ in a browser. Do a hard refresh (Ctrl+F5) so the browser doesn't show cached pages, and check that your change appears.
 
-**11. Record the publish and clean up.** Tag the published commit so the next publish knows what changed: `git tag live-YYYY-MM-DD` (and `git push --tags` if you push). Unmap with `bat\map_server_drive_via_vpn.bat off`, then disconnect (Part F).
+**11. Record the publish and clean up.** Tag the published commit: `git tag live-YYYY-MM-DD` (and `git push --tags` if you push). The tags show what was live and when. Unmap with `bat\map_server_drive_via_vpn.bat off`, then disconnect (Part F).
 
 **Rollback:** copy the files backed up in step 7 back to `Z:\entities\IISL` with `robocopy`.
 
@@ -269,20 +290,22 @@ Check the `*EXTRA` lines: those are server files that a full publish would **del
 
 ## 9. Optional: letting an automation or AI agent drive it
 
-Only the Microsoft Authenticator approval and the ECN share login need a person.
+Only the Microsoft Authenticator approval needs a person. The share login comes from `.env` (Part E, step 6), so an agent never has to ask for it or see it. `AGENTS.md` holds the same steps in short form for AI agents.
 
 1. **Check status** (exit 0 = connected): `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-status`
-2. **Start detached** (outside the shell/agent job object so command exit or restarts don't kill the 7-day VPN session):
+2. **Start detached.** A VPN started inside a shell command or an agent's background task ends when that command or agent ends, and the person has to approve a new sign-in. Start it as its own Windows process instead:
    ```powershell
    wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-down
    wsl.exe -d vpn-box -u root --exec rm -f /tmp/sso-url
    Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
      CommandLine = 'wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up'
    }
+   wsl.exe -d vpn-box -u root --exec cat /tmp/sso-url     # the sign-in link (appears after a few seconds)
    ```
-   Open `/tmp/sso-url` once in an agent-controlled browser, enter `<careeraccount>@purdue.edu` → **Next**, pass the two-digit Authenticator number to the user promptly, and click **Yes** on "Stay signed in?" if shown. (Add `VPN_DEBUG=1` only when troubleshooting auth errors to log redacted Cisco `<error>` XML.)
-3. **Map `Z:`:** use `boilerad\<username>` (not `<username>@purdue.edu`, which returns `System error 86`) with the lab's ECN web share account, which has **write access** to `\\tools.ecn.purdue.edu\web\entities\IISL`. A personal Career Account maps and reads but cannot write. An agent can read the login from a git-ignored `.env` in the repository root (`IISL_SERVER_USER`, `IISL_SERVER_PASSWORD`) instead of asking each time. Test write access before publishing.
-4. **Stop (when desired):** `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-down`.
+   Open the link **once** in an agent-controlled browser, enter `<careeraccount>@purdue.edu` → **Next**, pass the two-digit Authenticator number to the person at once (they have about a minute), and click **Yes** on "Stay signed in?" if shown. The session then lasts about 7 days, so leave it running between publishes. (Add `VPN_DEBUG=1` before `/usr/local/bin/vpn-up` only when troubleshooting sign-in errors; it logs Cisco's hidden `<error>` reply with tokens removed.)
+3. **Map `Z:`:** `cmd /c bat\map_server_drive_via_vpn.bat`. Exit code 0 = mapped and writable. 5 = mapped but read-only: a personal account is mapped, so run it with `off` and then again. 1 = not mapped.
+4. **Dry run, then publish:** `cmd /c bat\clone_to_server.bat dryrun`, show the person what it lists, then `cmd /c bat\clone_to_server.bat`. Exit code 0 = no errors. Neither script waits for a key press when run without a console.
+5. **Stop (when desired):** `wsl -d vpn-box -u root --exec /usr/local/bin/vpn-down`.
 
 ---
 
@@ -295,8 +318,11 @@ Each of these happened while the setup was built and used.
 | Sign-in in the browser succeeds, but the vpn-box window stays at "Please complete the authentication process in the browser window" | The browser's last step goes to `http://localhost:29786`. OpenConnect listens only on IPv6 `[::1]`, but Chromium browsers (Chrome, Edge, Brave, Comet) use IPv4 `127.0.0.1`. | Already fixed: `vpn-up` starts a `socat` relay from `127.0.0.1:29786` to `[::1]:29786` (and cleans it up with `pkill -f 'socat.*29786'`). Check `/var/log/sso-relay.log`. |
 | Browser reaches "You have successfully authenticated", but `/var/log/vpn-up.log` shows `XML response has no "auth" node` | Either sign-in took too long and Cisco ASA's aggregate-auth handle expired, or Cisco returned an `<error>` XML block that OpenConnect hides behind `XML response has no "auth" node`. | Run `vpn-down`, start a fresh detached `vpn-up`, and approve promptly. If it repeats, pass `VPN_DEBUG=1` to log the redacted Cisco `<error>` response. |
 | VPN disconnects right after a command finishes or when an AI agent restarts | `wsl.exe ... vpn-up` was started inside a shell/job object or agent-owned daemon instead of a detached Windows process. | Start `vpn-up` with `Invoke-CimMethod -ClassName Win32_Process -MethodName Create` (Section 9) or double-click `D:\wsl\vpn-box\vpn-up.cmd`. |
-| `net use Z: \\127.0.0.1\web /TCPPORT:4450` fails with `System error 86` | Username was entered in UPN format (`<user>@purdue.edu`). | Use `boilerad\<username>` instead of `<user>@purdue.edu`. |
-| `Z:\entities\IISL` is readable, but `robocopy` fails with `ERROR 5 (Access is denied)` | The mapped account only has read-only permission on the ECN share (common with a personal Career Account). | Unmap (`bat\map_server_drive_via_vpn.bat off`) and remap with the ECN web share account that has write/publish permission. |
+| Mapping `Z:` fails with `System error 86` | Wrong password, or the username was typed as `<user>@purdue.edu`. | Type the username alone. `.env` may hold either form: the script turns it into `boilerad\<username>`. |
+| `Z:\entities\IISL` is readable, but every write fails with `Access is denied` (`ERROR 5`); the map script says `READ-ONLY` | `Z:` is mapped with a personal Purdue account. Every Purdue account can sign in to the share and read it; only the lab's ECN web account can write. It is **not** a server outage or a permission that ECN has to restore, and no other spelling of the username helps. On 2026-12-09 this cost a day. | `bat\map_server_drive_via_vpn.bat off`, put the lab's login in `.env` (Part E, step 6), and map again. |
+| The dry run lists hundreds of `Newer` files that you did not change (about 1 GB) | The repository folder was made with `git clone`, which gives every file today's date, and the publish script compares dates. A folder copied from another PC keeps the dates and does not have this problem. | Run the date fix below this table ("Fresh clone: take the server's file dates"), then repeat the dry run. Or simply publish: everything is uploaded once (about an hour through vpn-box) and later publishes are fast. |
+| A tool or an AI agent reports that `robocopy` "failed" with exit code 1, 2 or 3 | Robocopy's exit codes below 8 mean success (1 = files copied, 2 = extra files on the server, 3 = both). | Nothing to fix. `clone_to_server.bat` itself returns 0 when there were no errors. |
+| PowerShell `Remove-Item` on `Z:` fails ("not supported") | A limit of this kind of mapping. | Use `cmd /c del "<file>"` or `cmd /c rmdir /s /q "<folder>"`. |
 | Browser shows **"Validation failure"** (`webvpn.purdue.edu/+CSCOE+/message.html?mc=5`) | The sign-in link was opened twice (two browsers or tabs), or the sign-in took several minutes. | `vpn-down.cmd`, then `vpn-up.cmd`, and complete the sign-in once, promptly, in the tab that opened. |
 | Sign-in tab stays blank on "Loading…" | The browser did not follow Purdue's redirect, seen with a backgrounded Comet window. | Bring the browser to the front and reload the tab. If it stays blank, `vpn-down` and start again. |
 | `vpn-status` says running but the socks5 port is closed | Still waiting for sign-in, or the sign-in failed. | Read `/var/log/vpn-up.log`. |
@@ -309,11 +335,34 @@ Each of these happened while the setup was built and used.
 | `git` refuses a repository on another drive or user folder ("dubious ownership") | Git's safe-directory check. | `git config --global --add safe.directory "<path>"` |
 | `wsl --manage ... --set-sparse` says the vhdx is in use | Another WSL distro is running. | Optional step. Retry when nothing else is running (`wsl -l --running`). Never run `wsl --shutdown` without checking, because it stops all distros. |
 
+### Fresh clone: take the server's file dates
+
+Use this when the dry run lists hundreds of `Newer` files that you did not change. With `Z:` mapped, run it in PowerShell from the repository root. It changes dates on your PC only and nothing on the server. It only touches files that are unchanged since the last `live-...` tag and have the same size as the server's copy:
+
+```powershell
+$tag = git describe --tags --abbrev=0 --match "live-*"
+$changed = @(git -c core.quotepath=false diff --name-only $tag HEAD)
+git -c core.quotepath=false ls-files | Where-Object { $changed -notcontains $_ } | ForEach-Object {
+    $mine = Get-Item -LiteralPath $_ -Force -ErrorAction SilentlyContinue
+    $live = Get-Item -LiteralPath (Join-Path 'Z:\entities\IISL' $_) -Force -ErrorAction SilentlyContinue
+    if ($mine -and $live -and $mine.Length -eq $live.Length) { $mine.LastWriteTimeUtc = $live.LastWriteTimeUtc }
+}
+
+# Then tell Git that the re-dated files are unchanged:
+git -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false update-index -q --refresh
+git status --short      # must list only your own changes
+```
+
+The last two lines matter. Many photos and PDFs were added to the repository before Git LFS was switched on, and Git treats those as unchanged only while their date matches the one it recorded. After the dates change, `git status` lists about 300 of them as modified, although nothing in them changed, until that `update-index` command has run. It changes no file.
+
+Afterwards `bat\clone_to_server.bat dryrun` should list only your own changes (checked on 2026-12-10: 457 files re-dated, dry run clean).
+
 ---
 
 ## 11. Security notes
 
-- **Never commit credentials.** The ECN share login is typed at run time. `.gitignore` blocks `credential*`, `*.env`, `*.pem` and `*.key`. `AGENTS.md` repeats this rule for AI agents.
+- **Never commit credentials.** The ECN share login is typed at run time or kept in `.env` in the repository root. `.gitignore` blocks `.env*`, `*.env`, `credential*`, `*.pem` and `*.key`; the local preview hides files whose name starts with a dot; `clone_to_server.bat` excludes the same patterns from the upload. `AGENTS.md` repeats this rule for AI agents.
+- `.env` holds the lab's share password in plain text. Keep it only on the PC that publishes, do not paste it into chats or documents, and let `map_server_drive_via_vpn.bat` read it.
 - On 2026-12-06 a file `unused/root_misc/credential.txt` containing the share login was found in this **public** repository. It was removed from the entire history with `git filter-repo --invert-paths` (plus a text replacement as a safety net) and force-pushed. The public remote may still serve the old commit `8aaf0e2` to someone who knows its exact ID. Older local clones still contain the file in their history, so do not push from them.
 - The VPN sign-in token stays in memory inside vpn-box only. Nothing about your Purdue account is written to disk except logs (no passwords).
 - Follow Purdue's Acceptable Use Policy. OpenConnect is a third-party client. If Purdue IT asks you to use only the Cisco client, use the Cisco route described in Part E.
@@ -344,8 +393,10 @@ Nothing else was installed in Windows.
 | `tools/vpn-box/linux/vpn-box.conf` | Default settings (installed as `/etc/vpn-box.conf`). |
 | `tools/vpn-box/windows/*.cmd` | Double-click launchers. |
 | `tools/vpn-box/README.txt` | Short reference copied next to the launchers. |
-| `bat/map_server_drive_via_vpn.bat` | Maps or unmaps `Z:` through vpn-box for `clone_to_server.bat`. |
-| `bat/clone_to_server.bat` | Builds and mirrors the site to `Z:\entities\IISL`. |
+| `bat/map_server_drive_via_vpn.bat` | Maps `Z:` through vpn-box and tests write access (`off` unmaps). Exit codes: 0 writable, 5 read-only, 1 not mapped. |
+| `bat/map_server_drive_from_env.ps1` | Helper of the script above: maps `Z:` with the login from `.env` without printing it. |
+| `bat/clone_to_server.bat` | Builds and mirrors the site to `Z:\entities\IISL`; `dryrun` only lists the changes. Holds the one list of what is published. |
+| `.env` (not in Git) | The lab's share login: `IISL_SERVER_USER` and `IISL_SERVER_PASSWORD`. |
 
 ## Appendix B: How this setup was built (2026-12-06)
 
@@ -364,3 +415,13 @@ A record of what was tried, so the reasons behind each choice are not lost.
 7. **Deploy path:** port 4450 is forwarded to `tools.ecn.purdue.edu:445`. Windows 11 24H2's `net use /TCPPORT` maps the share through it, so `Z:\entities\IISL` resolves and the existing `clone_to_server.bat` works unchanged. Read-only listings and a `robocopy /L` dry run (0 deletions) confirmed it.
 8. **Repository clean-up done at the same time:** the project was re-cloned. `credential.txt` was purged from history, `.gitignore` gained secret patterns, and this documentation was added.
 9. **Reproducibility:** `install-vpn-box.ps1` was tested by building throwaway distros from scratch under PowerShell 7 and Windows PowerShell 5.1, checking them, and deleting them.
+
+## Appendix C: What went wrong on the first real publish (2026-12-09 and 2026-12-10)
+
+The new design went live on 2026-12-10, a day later than planned. Each cause below now has a fix in the scripts or in this guide.
+
+1. **The VPN kept dropping.** It was started inside an AI agent's own command, so it ended whenever that command or the agent ended, and each restart needed a new Authenticator approval. Several approvals also arrived after Purdue's sign-in window had closed. *Now:* start it detached (Section 9) and leave it running for its 7 days.
+2. **A stale sign-in relay blocked retries** ("Address in use"): `vpn-up` and `vpn-down` did not stop the old `socat` relay. *Now:* fixed in both scripts.
+3. **The wrong account was mapped.** The maintainer's personal Purdue account signs in to the share and reads it, so everything looked fine until the first write failed with "Access is denied". Agents then tried other username formats, suspected a server outage and drafted an email to ECN. The earlier publishes had used the lab's ECN web account. *Now:* the lab login is in `.env`, the map script uses it and tests write access, and it says `READ-ONLY` when the wrong account is mapped.
+4. **The documented dry-run command was out of date.** It did not have the exclusions for secret files that `clone_to_server.bat` had gained, so a copied command could have uploaded `.env`. *Now:* `bat\clone_to_server.bat dryrun` is the only dry run, and the docs no longer contain a `robocopy` command for the site.
+5. **A fresh `git clone` made every file look changed** (about 1 GB to upload). *Now:* the date fix in Troubleshooting; that publish uploaded only the files that had changed.

@@ -5,24 +5,34 @@ Do not edit or regenerate `legacy/` unless explicitly specified; it is the froze
 Do not touch `unused/` unless explicitly specified; it is quarantined content and is not part of the live IISL website.
 Do not move or replace `RTHS_Curriculum/`; the live MECH Learning Materials page (`https://mechs.designsafe-ci.org/resources/learning-materials/`) links its Curriculum item to the original IISL path `/RTHS_Curriculum/rthsCurriculum2.html`.
 
-Never commit credentials. The ECN share login lives only in the git-ignored `.env` in the repository root (or is entered at run time); `.gitignore` blocks `.env*` and `credential*` files, and neither `site/serve.mjs` nor `bat/clone_to_server.bat` exposes them. A leaked `credential.txt` was purged from the git history on 2026-12-06.
-Publishing changes the live site. Only publish when asked, and preview `clone_to_server.bat`'s `robocopy /PURGE` with a `/L` dry run first. Off campus, publish through vpn-box (see README "Publishing to the Live Site").
+Never commit credentials. The lab's ECN share login lives only in `.env` in the repository root. `.gitignore` blocks `.env*` and `credential*` files, and neither `site/serve.mjs` nor `bat/clone_to_server.bat` exposes them. Never open, print or copy `.env`: `bat\map_server_drive_via_vpn.bat` reads it for you. A leaked `credential.txt` was purged from the git history on 2026-12-06.
+Publishing changes the live site. Only publish when asked. Copy the site to the server only with `bat\clone_to_server.bat`; never write your own `robocopy` of the repository root, because the script's exclusion list is what keeps `.env` and repository-only files off the public server.
 
-### Purdue VPN & ECN Share (Agent Procedure)
-1. **Check status:** If `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-status` exits 0 (`listening`) and `Test-NetConnection 127.0.0.1 -Port 4450 -InformationLevel Quiet` is `True`, skip to step 3.
-2. **Connect VPN (detached):**
-   - Clean up: `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-down` and `wsl.exe -d vpn-box -u root --exec rm -f /tmp/sso-url`.
-   - Start detached (outside the shell/agent job object so restarts don't drop the 7-day session):
+### Publishing (agent procedure)
+Four steps, in order. Each has one command and one expected result. SETUP_PROCEDURE.md has the background and a troubleshooting table.
+
+1. **VPN.** `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-status` prints `listening` and exits 0 when connected: go to step 2. Otherwise connect:
+   - Clean up: `wsl.exe -d vpn-box -u root --exec /usr/local/bin/vpn-down`, then `wsl.exe -d vpn-box -u root --exec rm -f /tmp/sso-url`.
+   - Start it **detached**, so it survives the end of your command and agent restarts (one sign-in then lasts about 7 days):
      `Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = 'wsl.exe -d vpn-box -u root --exec env SSO_BROWSER=capture /usr/local/bin/vpn-up' }`
-     (Add `VPN_DEBUG=1` only when troubleshooting auth errors to log redacted Cisco `<error>` XML.)
-   - Open `/tmp/sso-url` once in T3 `preview_open`, enter `<careeraccount>@purdue.edu` → **Next**, send the 2-digit Authenticator code immediately via `send_to_user`, click **Yes** on "Stay signed in?" if prompted, wait until `vpn-status` reports `listening`, then close the preview tab.
-3. **Map `Z:` (write access required):**
-   - The share login is the **lab's ECN web account**, not anyone's personal Career Account. A personal account signs in and reads fine but every write fails with `Access is denied`, so do not ask the user for "their" login.
-   - Read `IISL_SERVER_USER` and `IISL_SERVER_PASSWORD` from `.env` in the repository root. Only if `.env` is missing, request the lab login via `request_secret` (`delivery: "file"`, separate `user` and `password` fields). Never print, log or commit it.
-   - If `Z:` is already mapped, test write access first (create a temp folder in `Z:\entities\IISL\`, remove it with `cmd /c rmdir`). If it is denied, run `net use Z: /delete /y` and remap.
-   - Map using `ProcessStartInfo.ArgumentList`: `net.exe use Z: \\127.0.0.1\web /TCPPORT:4450 /user:boilerad\<username> <password> /persistent:no` (strip `@purdue.edu` if present — UPN returns `System error 86`).
-   - Verify `Test-Path Z:\entities\IISL\` **and** write access before publishing.
-4. **Publish:** Run `node site/build.mjs --check`, run the read-only `robocopy /L` dry run matching `bat/clone_to_server.bat`'s exclusions, and confirm the summary with the user before writing to `Z:\entities\IISL`. A clone lists unchanged files as "Newer" (about 1 GB), so upload only what changed: new files with the same exclusions plus `/XN /XO /XC` (no `/PURGE`), then the files from `git diff --name-only <latest live-tag> HEAD`, then `publications_modern\dist`. Verify the live site, tag the commit `live-YYYY-MM-DD`, and unmap `Z:`. Leave `vpn-box` running (~7-day session) unless asked to disconnect.
+   - Read the sign-in link with `wsl.exe -d vpn-box -u root --exec cat /tmp/sso-url` and open it **once** in the agent browser (T3 `preview_open`). Enter `<careeraccount>@purdue.edu` → **Next**, then send the 2-digit number to the user at once (T3 `send_to_user`): they have about a minute to approve it in Microsoft Authenticator. Click **Yes** on "Stay signed in?". When `vpn-status` prints `listening`, close the tab.
+   - This approval is the only thing that needs the user. If sign-in fails ("Validation failure", or `XML response has no "auth" node` in `/var/log/vpn-up.log`), repeat this step from the clean-up; never reuse an old link.
+2. **Map `Z:`.** `cmd /c bat\map_server_drive_via_vpn.bat`. It maps `Z:` with the lab login from `.env` and tests write access. Expected: `Z: is mapped and writable`, exit code 0.
+   - Exit code 5 (`READ-ONLY`): `Z:` is mapped with a personal account. Run `cmd /c bat\map_server_drive_via_vpn.bat off`, then the command again.
+   - Only if `.env` does not exist: ask the user for the **lab's** ECN web share login (T3 `request_secret`, `delivery: "file"`, fields `user` and `password`) and write it to `.env` as the lines `IISL_SERVER_USER=...` and `IISL_SERVER_PASSWORD=...`, without printing it.
+3. **Dry run.** `node site/build.mjs --check`, then `cmd /c bat\clone_to_server.bat dryrun`. Nothing changes on the server. Tell the user what it lists, `New File` and `Newer` (would be uploaded) and every `*EXTRA` line (would be **deleted** from the server), and wait for their go-ahead.
+   - Expect only the files you changed, plus about 10 files of `publications_modern`, which is rebuilt every time. Hundreds of `Newer` files you did not touch mean this copy has fresh file dates: fix that first (SETUP_PROCEDURE.md, Troubleshooting).
+4. **Publish.** `cmd /c bat\clone_to_server.bat`. Expected: `Clone to server completed successfully`, exit code 0. Then:
+   - check that `https://engineering.purdue.edu/IISL/` and one changed page answer 200 (`curl.exe -s -o NUL -w "%{http_code}" <url>`);
+   - record the publish: `git tag live-YYYY-MM-DD`;
+   - unmap: `cmd /c bat\map_server_drive_via_vpn.bat off`. Leave vpn-box connected unless asked to disconnect.
+
+Do not:
+- ask the user for "their" share login or for a "write-access account". Their own Purdue account can read the share but not write to it, by design, and the lab login is already in `.env`;
+- try other username formats, or email ECN, when a write is denied. `Access is denied` means the wrong account is mapped (step 2), not a server problem;
+- start `vpn-up` in an ordinary shell command or background task. It dies with the command, and the user must approve a new sign-in;
+- read robocopy exit codes 1 to 7 as errors (they mean "files copied"). The two `.bat` scripts return 0 on success;
+- delete on `Z:` with PowerShell `Remove-Item` (it fails over this mapping). Use `cmd /c del` or `cmd /c rmdir`.
 
 Reference links:
 - Live IISL website: https://engineering.purdue.edu/IISL/

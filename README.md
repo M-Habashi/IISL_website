@@ -139,7 +139,9 @@ To share a temporary public test link (for example with Prof. Dyke), run `cloudf
 
 ## Publishing to the Live Site
 
-The live site is served from the ECN web share `\\tools.ecn.purdue.edu\web\entities\IISL`. `bat/clone_to_server.bat` rebuilds the pages from `data/` (and stops if the data has errors), builds `publications_modern`, and mirrors the repository to `Z:\entities\IISL`, so `Z:` must point at that share. Repository-only files (`data/`, `site/`, `tools/`, `bat/` and the `.md` docs at the root) are not copied to the server. The share is only reachable from the Purdue network or the Purdue VPN.
+The live site is served from the ECN web share `\\tools.ecn.purdue.edu\web\entities\IISL`. `bat/clone_to_server.bat` rebuilds the pages from `data/` (and stops if the data has errors), builds `publications_modern`, and mirrors the repository to `Z:\entities\IISL`, so `Z:` must point at that share. Repository-only files (`data/`, `site/`, `tools/`, `bat/` and the `.md` docs at the root) and secret files (`.env`, credential and key files) are not copied to the server. The share is only reachable from the Purdue network or the Purdue VPN.
+
+Writing to the share needs the **lab's ECN web account**. A personal Purdue account can sign in and read the share, but cannot write to it. Keep the lab login in a file named `.env` in the repository root (two lines: `IISL_SERVER_USER=...` and `IISL_SERVER_PASSWORD=...`). Git ignores that file, the local preview hides it, and it is never published.
 
 ### Off campus without the Cisco client (vpn-box)
 
@@ -153,15 +155,12 @@ Full step-by-step setup for a new machine, with troubleshooting: [`SETUP_PROCEDU
 Steps:
 
 1. Run `D:\wsl\vpn-box\vpn-up.cmd`. A Purdue (Microsoft) sign-in page opens. Sign in, approve the number in Microsoft Authenticator, and keep the vpn-box window open. One sign-in lasts several days.
-2. Run `bat\map_server_drive_via_vpn.bat`. It maps `Z:` to the share through port 4450 (`net use ... /TCPPORT:4450`, which needs Windows 11 24H2 or later) and asks for the ECN share login. Never commit that login to this repository.
-3. Run `bat\clone_to_server.bat` as usual.
-4. Run `bat\map_server_drive_via_vpn.bat off` to unmap `Z:`, then `D:\wsl\vpn-box\vpn-down.cmd` to disconnect.
+2. Run `bat\map_server_drive_via_vpn.bat`. It maps `Z:` to the share through port 4450 (`net use ... /TCPPORT:4450`, which needs Windows 11 24H2 or later) with the login from `.env` (it asks for the login if there is no `.env`), then tests write access. It must end with "Z: is mapped and writable".
+3. Run `bat\clone_to_server.bat dryrun`. It lists what a publish would upload (`New File`, `Newer`) and what it would delete from the server (`*EXTRA`), and changes nothing. You should see only the files you changed, plus about 10 files of `publications_modern`.
+4. Run `bat\clone_to_server.bat` to publish, then check the live site.
+5. Run `bat\map_server_drive_via_vpn.bat off` to unmap `Z:`. `D:\wsl\vpn-box\vpn-down.cmd` disconnects the VPN.
 
-`clone_to_server.bat` uses `robocopy /PURGE`, which deletes server files that are not in the local repository. Before the first publish from a new machine, preview the changes with a dry run:
-
-```powershell
-robocopy . Z:\entities\IISL /E /PURGE /L /NJH /XD .git unused node_modules dist publications_modern "$PWD\data" "$PWD\site" "$PWD\tools" "$PWD\bat" /XF "$PWD\README.md" "$PWD\AGENTS.md" "$PWD\SETUP_PROCEDURE.md" "$PWD\.gitattributes" "$PWD\.gitignore"
-```
+`clone_to_server.bat` uses `robocopy /PURGE`, which deletes server files that are not in the local repository, so always read the dry run first. Do not copy the site with a `robocopy` command of your own: the script's exclusion list is what keeps `.env` and the repository-only files off the public server.
 
 With the Cisco Secure Client connected (full tunnel), you can instead map `Z:` straight to `\\tools.ecn.purdue.edu\web` and skip vpn-box.
 
@@ -176,7 +175,7 @@ The new design went live in December 2026. The previous design is kept at `/IISL
 
 The build does not touch `legacy/`, and `clone_to_server.bat` publishes it like any other folder. It does not get new content. Two links in it were already broken on the old site: a former member's photo and `IISL_Report_007.pdf`, neither of which is in the repository.
 
-The temporary preview of the new design at `/IISL/redesign/` was retired when it went live: `clone_to_server.bat` no longer excludes that folder, so its purge removes it from the share.
+The temporary preview of the new design at `/IISL/redesign/` was removed from the server when the new design went live on 2026-12-10.
 
 ## Prof Dyke Manuscript Link Request Instructions
 
